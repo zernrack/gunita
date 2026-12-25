@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Gunita
 
-## Getting Started
+**Let your words bloom.**
 
-First, run the development server:
+Gunita is a mobile-first, Filipino-inspired memory garden. The planned experience lets someone share a garden link without registering. Visitors plant flowers containing text messages for the owner to read on New Year's Day. This repository currently serves a placeholder and provides development infrastructure.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Get started
+
+Use Bun 1.5.0 and a recent Node.js runtime for the framework CLIs (verified with Node 26.15.1). From the repository root run
+
+```sh
+bun install --frozen-lockfile
+bun run dev:vinext
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [localhost:3001](http://localhost:3001). The homepage and builds work without credentials. For the original Next.js toolchain, run `bun run dev` and open [localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The application uses Next.js App Router, strict TypeScript and Tailwind CSS. vinext and Vite target Cloudflare Workers. The existing Cloudflare configuration uses only static assets. Leave vinext prerendering, CDN and data cache adapters, and image optimization unset. Vite uses PostCSS for Tailwind. Next.js uses its Turbopack rule and may statically render the placeholder independently.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Environment and Neon isolation
 
-## Learn More
+When adding database access, copy `.env.example` to `.dev.vars` for local Workers or `.env.local` for Next.js and Bun scripts. Keep these files private. Configure each remote Worker separately with its own variables and secret.
 
-To learn more about Next.js, take a look at the following resources:
+| Server key   | Value                                                               |
+| ------------ | ------------------------------------------------------------------- |
+| APP_ENV      | Exactly development, preview or production                          |
+| APP_URL      | Public HTTP(S) origin for this instance, including its local port   |
+| DATABASE_URL | Private Neon PostgreSQL connection URL with user, host and database |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Use a development branch and role locally, an isolated branch and role per preview, and production credentials exclusively in the production runtime. Keep production secrets out of development shells, builds, tests and preview environments. Verify the branch in Neon before assigning a secret. APP_ENV cannot establish which database a URL targets.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Pass the complete Worker bindings object to `createDb(env)` in server code, or call `createDb(process.env)` in Next.js. The factory validates only that source with Zod, then constructs Drizzle over Neon serverless HTTP. Missing values fail at call time. Never merge binding sources, log connection URLs, serialize server configuration or use VITE_ or NEXT_PUBLIC_ for secrets.
 
-## Deploy on Vercel
+### Future migrations
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Once tables are approved, define them under `src/db/schema/**/*.ts`. Run `bun run db:generate`, review the SQL and metadata under `drizzle/`, and commit them with the schema. Verify the target is a disposable development branch before running `bun run db:migrate`. The local Drizzle Kit config supplies credentials only for APP_ENV=development with a valid URL. Use a separate approved release workflow for other environments. There are no tables or migrations yet.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Modular monolith
+
+Create directories as their first implementation lands. The @/* alias resolves to src/*.
+
+- `src/app/` owns routing, layouts and pages. Route handlers and Server Actions validate input and delegate.
+- `src/components/` holds shared UI. Keep feature-specific UI and behavior in `src/features/<feature>/`.
+- Features use selectors for reads, services for business rules and writes, Zod schemas for external input and contracts for internal data structures.
+- `src/db/` owns server-only database access and future table definitions. `src/lib/env/` validates configuration. Reserve `src/lib/security/` and `src/lib/validation/` for shared controls and validators.
+- `tests/unit/` uses Vitest with mocked infrastructure. Reserve `tests/integration/` for isolated integration tests. `tests/e2e/` uses Playwright.
+
+## Commands and verification
+
+Use `bun run` before each script name. In particular, `bun run test` invokes Vitest.
+
+| Script                                   | Purpose                                                             |
+| ---------------------------------------- | ------------------------------------------------------------------- |
+| dev:vinext / build:vinext / start:vinext | Run locally, build the Worker, or preview the build                 |
+| dev / build / start                      | Develop, build or serve with Next.js                                |
+| typecheck                                | Generate Next.js route types and run TypeScript                     |
+| lint                                     | Run ESLint                                                          |
+| format / format:check                    | Write formatting or check it with Prettier                          |
+| test / test:e2e                          | Run unit tests or the mobile homepage smoke test                    |
+| db:generate / db:migrate                 | Generate SQL or apply reviewed development migrations               |
+| deploy:vinext                            | Existing remote deployment script. Excluded from local verification |
+
+Run typecheck, lint, format:check and test before both builds. For browser tests, install Chromium once with `bunx --no-install playwright install chromium`, then run `bun run test:e2e`. Alternatively use `PLAYWRIGHT_CHANNEL=chrome bun run test:e2e` with installed Chrome. Playwright starts vinext on port 3199 and checks the title, headline, tagline and computed Tailwind style. No test needs a database.
