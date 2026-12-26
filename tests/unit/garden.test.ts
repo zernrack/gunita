@@ -31,11 +31,15 @@ it("fills the last spot without overwriting existing flowers or retaining privat
 
 import {
   available,
+  beds,
+  ground,
+  nearestBed,
   atRoot,
   clearing,
   inMeadow,
   sceneFlowers,
 } from "@/features/garden/model";
+import { bounded } from "@/features/garden/engine/orbit";
 import { frame, focus, world } from "@/features/garden/engine/camera";
 
 it("accepts meadow edges, rejects the foreground and snaps only to authored roots", () => {
@@ -79,13 +83,13 @@ it("projects only allowlisted public data with stable depth and no duplicate gho
   expect(scene).toHaveLength(6);
   expect(JSON.parse(JSON.stringify(scene))).toEqual(scene);
   expect(sceneFlowers({}, 3, "Rose")).toEqual([
-    { id: "3", x: 55, y: 51, species: "Rose", state: "ghost" },
+    { id: "3", ...ground({ x: 55, y: 51 }), species: "Rose", state: "ghost" },
   ]);
-  expect(scene.map((p) => p.y)).toEqual(
-    scene.map((p) => p.y).sort((a, b) => a - b),
+  expect(scene.map((p) => p.z)).toEqual(
+    scene.map((p) => p.z).sort((a, b) => a - b),
   );
   for (const p of scene)
-    expect(Object.keys(p).sort()).toEqual(["id", "species", "state", "x", "y"]);
+    expect(Object.keys(p).sort()).toEqual(["id", "species", "state", "x", "z"]);
 });
 it("keeps the point under the lens and clamps at the world edges", () => {
   const f = frame(390, 844, 9);
@@ -95,4 +99,27 @@ it("keeps the point under the lens and clamps at the world edges", () => {
   const p = world(f, 120, 310, at);
   expect(focus(f, p, at)).toEqual({ left: 120, top: 310 });
   expect(focus(f, { x: -1, y: 120 })).toEqual({ left: 0, top: f.h - f.height });
+});
+
+it("maps stable IDs to bounded XZ soil, independent of camera", () => {
+  expect(ground({ x: 51, y: 64 })).toEqual({ x: 0, z: 0 });
+  beds.forEach((p, id) => {
+    expect(nearestBed(p)).toBe(id);
+    expect(nearestBed({ ...p, x: p.x + 0.14 })).toBe(id);
+    expect(nearestBed(ground(clearing.roots[id]))).toBe(id);
+  });
+  expect(nearestBed(ground({ x: 23, y: 69 }))).toBe(-1);
+  for (const x of [NaN, Infinity, -10, 10])
+    expect(nearestBed({ x, z: 0 })).toBe(-1);
+  expect(nearestBed({ x: 0, z: 0 })).toBe(-1);
+  expect(bounded({ pitch: -2, yaw: 9, zoom: 3 })).toEqual({
+    pitch: 0.46,
+    yaw: 0.86,
+    zoom: 2,
+  });
+  expect(bounded({ pitch: 2, yaw: -3, zoom: 0 })).toEqual({
+    pitch: 1.07,
+    yaw: -0.86,
+    zoom: 0.8,
+  });
 });

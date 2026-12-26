@@ -61,9 +61,17 @@ export function Garden() {
   const count = Object.keys(flowers).length;
   const full = count === spots.length;
   const quiet = paused || !!reduced;
-  const { host, viewport, layer, controls, mode, retry } = useGarden({
+  const { canvas, viewport, layer, controls, mode, retry } = useGarden({
     flowers: sceneFlowers(flowers, position, selection),
     quiet,
+    planting: !!selection,
+    pick(index) {
+      if (index >= 0) inspect(index);
+      else if (selection) {
+        setPosition(undefined);
+        setNotice("Choose a glowing ring on the grass.");
+      } else setInspected(undefined);
+    },
     highlight: inspected?.toString(),
     latest: newSpot?.toString(),
   });
@@ -107,17 +115,21 @@ export function Garden() {
     return `Spot ${index + 1} · ${flowers[index] ? flowers[index] + " · sealed" : "available"}`;
   }
   const hint = selection
-    ? position === undefined
-      ? `Choose a + spot for your ${selection}.`
-      : `${selection} · Spot ${position + 1} · Preview`
+    ? notice ||
+      (position === undefined
+        ? `Tap a ring for your ${selection}.`
+        : `${selection} · Spot ${position + 1} · Preview`)
     : notice ||
       (full
         ? "All spots filled. Reset to try again."
-        : "Drag to explore or tap a flower.");
+        : mode === "fallback"
+          ? "Drag to explore or tap a flower."
+          : "Drag to turn or tap a flower.");
   return (
     <main
       className={styles.garden}
       data-paused={quiet}
+      data-ghost={!!selection && position !== undefined}
       data-renderer={mode}
       aria-busy={!ready}
       inert={!ready}
@@ -150,7 +162,7 @@ export function Garden() {
         </div>
         <p>Opens January 1, 2027 · Midnight in Manila</p>
       </div>
-      <div ref={host} className={styles.canvas} aria-hidden />
+
       <div
         ref={viewport}
         className={styles.camera}
@@ -167,66 +179,73 @@ export function Garden() {
           };
           if (moves[e.key]) {
             e.preventDefault();
-            e.currentTarget.scrollBy(...moves[e.key]);
+            if (controls.current?.turn) controls.current.turn(...moves[e.key]);
+            else e.currentTarget.scrollBy(...moves[e.key]);
           }
         }}
       >
-        <div ref={layer} className={styles.world}>
-          <div aria-hidden className={styles.light} />
-          {clearing.roots.map(({ x, y }, index) => {
-            const flower =
-              flowers[index] ?? (index === position ? selection : undefined);
-            return (
-              <button
-                key={index}
-                className={styles.spot}
-                style={{ left: x + "%", top: y + "%" }}
-                data-selected={
-                  (position === index && !!selection) || inspected === index
-                }
-                data-flower={!!flower}
-                data-ghost={!!flower && !flowers[index]}
-                aria-label={spotLabel(index)}
-                onClick={() => inspect(index)}
-                onFocus={(e) => {
-                  if (e.currentTarget.matches(":focus-visible")) center(index);
-                }}
-              >
-                {flower ? (
-                  <span
-                    className={styles.stem}
-                    key={flower + (flowers[index] ? "-planted" : "-draft")}
-                  >
-                    <motion.span
-                      className={styles.bud}
-                      initial={
-                        newSpot === index && !quiet && mode !== "pixi"
-                          ? { scale: 0.12, rotate: -14 }
-                          : false
-                      }
-                      animate={{ scale: 1, rotate: 0 }}
-                      transition={{
-                        duration: quiet ? 0 : 0.72,
-                        ease: [0.22, 1.45, 0.36, 1],
-                      }}
-                    >
-                      <PixelFlower flower={flower} />
-                    </motion.span>
-                  </span>
-                ) : (
-                  <span className={styles.plus}>
-                    <PixelIcon name="plus" aria-hidden />
-                  </span>
-                )}
-              </button>
-            );
-          })}
-          <div aria-hidden className={styles.grass}>
-            {[18, 29, 45, 56, 69, 78].map((x) => (
-              <i key={x} style={{ left: x + "%" }} />
-            ))}
-          </div>
+        <div aria-hidden className={styles.canvas}>
+          {canvas}
         </div>
+        {mode === "fallback" ? (
+          <div ref={layer} className={styles.world}>
+            <div aria-hidden className={styles.light} />
+            {clearing.roots.map(({ x, y }, index) => {
+              const flower =
+                flowers[index] ?? (index === position ? selection : undefined);
+              if (!flower && !selection) return null;
+              return (
+                <button
+                  key={index}
+                  data-index={index}
+                  className={styles.spot}
+                  style={{ left: x + "%", top: y + "%" }}
+                  data-selected={
+                    (position === index && !!selection) || inspected === index
+                  }
+                  data-flower={!!flower}
+                  data-ghost={!!flower && !flowers[index]}
+                  aria-label={spotLabel(index)}
+                  onClick={() => inspect(index)}
+                  onFocus={(e) => {
+                    if (e.currentTarget.matches(":focus-visible"))
+                      center(index);
+                  }}
+                >
+                  {flower ? (
+                    <span
+                      className={styles.stem}
+                      key={flower + (flowers[index] ? "-planted" : "-draft")}
+                    >
+                      <motion.span
+                        className={styles.bud}
+                        initial={
+                          newSpot === index && !quiet
+                            ? { scale: 0.12, rotate: -14 }
+                            : false
+                        }
+                        animate={{ scale: 1, rotate: 0 }}
+                        transition={{
+                          duration: quiet ? 0 : 0.72,
+                          ease: [0.22, 1.45, 0.36, 1],
+                        }}
+                      >
+                        <PixelFlower flower={flower} />
+                      </motion.span>
+                    </span>
+                  ) : (
+                    <span className={styles.ring} />
+                  )}
+                </button>
+              );
+            })}
+            <div aria-hidden className={styles.grass}>
+              {[18, 29, 45, 56, 69, 78].map((x) => (
+                <i key={x} style={{ left: x + "%" }} />
+              ))}
+            </div>
+          </div>
+        ) : null}
       </div>
       <div className={styles.load} aria-live="polite">
         {mode === "loading" ? (
@@ -238,6 +257,20 @@ export function Garden() {
         ) : null}
       </div>
       <div className={styles.tools}>
+        {mode === "three" && (
+          <Button
+            size="icon"
+            variant="secondary"
+            aria-label="Rotate garden"
+            title="Rotate garden"
+            onClick={() => {
+              const yaw = Number(viewport.current?.dataset.yaw);
+              controls.current?.turn?.(yaw >= 0.8 ? 340 : -85, 0);
+            }}
+          >
+            ↻
+          </Button>
+        )}
         <Button
           size="icon"
           variant="secondary"
@@ -347,6 +380,7 @@ export function Garden() {
                   <button
                     key={name}
                     onClick={() => {
+                      setInspected(undefined);
                       setSelection(name);
                       setPanel(undefined);
                       setNotice("");
@@ -380,7 +414,7 @@ export function Garden() {
               <DialogTitle>{viewed}</DialogTitle>
               <DialogDescription>
                 {selection
-                  ? "This spot is taken. Choose a + spot instead. "
+                  ? "This spot is taken. Choose an open ring instead. "
                   : ""}
                 Only the garden owner can open notes on {reveal}.
               </DialogDescription>

@@ -90,6 +90,7 @@ for (const [width, height] of [
     ).toBe(true);
     await fits(page);
     await button(page, /^Sampaguita/).click();
+    await button(page, "List spots").click();
     await button(page, /Spot 4 · available/).click();
     await expect(button(page, "Write a note")).toBeInViewport({ ratio: 1 });
     await button(page, "Write a note").click();
@@ -121,9 +122,11 @@ test("signed demo blooms exactly once and discards the draft", async ({
   const before = await context.storageState({ indexedDB: true });
   await button(page, "Plant a flower").click();
   await button(page, /^Rose/).click();
+  await button(page, "List spots").click();
   await button(page, /Spot 3 · Sunflower/).click();
   await expect(page.getByText(/spot is taken/)).toBeVisible();
   await button(page, "Back to garden").click();
+  await button(page, "List spots").click();
   await button(page, /Spot 4 · available/).click();
   await expect(page.getByRole("status")).toContainText("Rose · Spot 4");
   await button(page, "Write a note").click();
@@ -138,14 +141,15 @@ test("signed demo blooms exactly once and discards the draft", async ({
   await page.getByLabel("Your name").fill(name);
   await button(page, "Plant in preview").click();
   await expect(page.getByText(/7 flowers/)).toBeVisible();
+  await button(page, "List spots").click();
   const rose = button(page, /Spot 4 · Rose · sealed/);
   await expect(rose).toBeVisible();
-  const bud = rose.locator("span > span");
-  await expect(bud).toHaveCSS("transform", "none");
+  await expect(page.locator("canvas")).toHaveAttribute("data-bloom", "resting");
   await rose.click();
   await expect(page.getByText("Message sealed")).toBeVisible();
   check(await page.content());
   await page.keyboard.press("Escape");
+  await button(page, "List spots").click();
   await button(page, /Spot 2 · available/).click();
   await button(page, /^Daisy/).click();
   await button(page, "Write a note").click();
@@ -157,13 +161,18 @@ test("signed demo blooms exactly once and discards the draft", async ({
   await button(page, "Reset preview").click();
   await button(page, "Restore sample garden").click();
   await expect(page.getByText(/6 flowers/)).toBeVisible();
+  await button(page, "List spots").click();
   await expect(button(page, /Spot 4 · available/)).toBeVisible();
 });
 test("keyboard can plant anonymously without motion or scene artwork", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.route("**/clearing.webp", (route) => route.abort());
+  await page.addInitScript(() =>
+    Object.defineProperty(window, "WebGL2RenderingContext", {
+      value: undefined,
+    }),
+  );
   await page.route("**/meadow.png", (route) => route.abort());
   await page.goto(preview);
   await expect(page.getByRole("main")).toHaveAttribute("aria-busy", "false");
@@ -189,7 +198,9 @@ test("keyboard can plant anonymously without motion or scene artwork", async ({
   await page.keyboard.press("Tab");
   await page.keyboard.press("Tab");
   await page.keyboard.press("Enter");
+  await button(page, "List spots").click();
   await expect(button(page, /Spot 2 · Sunflower · sealed/)).toBeVisible();
+  await page.keyboard.press("Escape");
   expect(
     await page.evaluate(
       () =>
@@ -204,7 +215,7 @@ test("bounded drag, recenter and pause", async ({ page }) => {
   await page.goto(preview);
   await expect(page.getByRole("main")).toHaveAttribute("aria-busy", "false");
   const camera = page.getByRole("region", { name: "Garden clearing" });
-  const offset = () => camera.evaluate((el) => el.scrollLeft);
+  const offset = async () => Number(await camera.getAttribute("data-yaw"));
   await expect.poll(offset).toBeGreaterThan(0);
   const origin = await offset();
   await page.mouse.move(260, 260);
@@ -212,11 +223,10 @@ test("bounded drag, recenter and pause", async ({ page }) => {
   await page.mouse.move(10, 260, { steps: 6 });
   await page.mouse.up();
   expect(await offset()).toBeGreaterThan(origin);
-  expect(
-    await camera.evaluate(
-      (el) => el.scrollLeft + el.clientWidth <= el.scrollWidth,
-    ),
-  ).toBeTruthy();
+  expect(await offset()).toBeLessThanOrEqual(0.86);
+  await camera.focus();
+  await page.keyboard.press("ArrowRight");
+  expect(await offset()).toBeLessThan(0.86);
   await button(page, "Recenter garden").click();
   await expect.poll(offset).toBe(origin);
   await button(page, "Pause motion").click();
@@ -260,6 +270,7 @@ test("all species can fill the remaining spots and the demo stays bounded", asyn
     await button(page, "Plant in preview").click();
     await expect(page.getByText(new RegExp(`^${7 + i} flowers`))).toBeVisible();
   }
+  await button(page, "List spots").click();
   await expect(button(page, /available/)).toHaveCount(0);
   await expect(button(page, /^Spot .*sealed/)).toHaveCount(12);
   await expect(button(page, "Plant a flower")).toHaveCount(0);
