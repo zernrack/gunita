@@ -1,3 +1,4 @@
+import { character } from "@/features/garden/engine/keeper";
 import { it, expect } from "vitest";
 import {
   approach,
@@ -65,4 +66,27 @@ it("clamps focus, reverses mid-flight and skips transitions under reduced motion
   expect(approach(halfway, false, false, 1)).toBe(0);
   expect(approach(0, true, true, 0)).toBe(1);
   expect(approach(1, false, true, 0)).toBe(0);
+});
+
+it("gives each outfit distinct geometry and leaves room in the shared scenery batch", () => {
+  const shapes = new Set<string>();
+  for (const outfit of Object.keys(
+    presets.outfit,
+  ) as (keyof typeof presets.outfit)[]) {
+    const model = character({
+      ...defaultKeeper,
+      outfit,
+      eyewear: "Tortoise",
+      hair: "Braids",
+      accessory: "Salakot",
+    });
+    shapes.add(JSON.stringify(model.parts.map((p) => p.matrix.elements)));
+    // The 192-instance batch also draws 29 porch pieces, 5 chime parts, 12 wing pieces and 10 leaves.
+    expect(
+      model.parts.length +
+        model.shadow.length +
+        2 * (model.arm.length + model.leg.length),
+    ).toBeLessThanOrEqual(192 - 56);
+  }
+  expect(shapes.size).toBe(Object.keys(presets.outfit).length);
 });

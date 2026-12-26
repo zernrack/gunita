@@ -5,16 +5,57 @@ export const presets = {
     Umber: "#8a4834",
     Cocoa: "#63372d",
   },
-  hair: { Crop: "Crop", Bob: "Bob", Bun: "Bun" },
-  shade: { Ink: "#29202b", Chestnut: "#673528", Silver: "#d4c9ba" },
-  outfit: { Overalls: "Overalls", Tunic: "Tunic" },
+  hair: {
+    Crop: "Crop",
+    Bob: "Bob",
+    Bun: "Bun",
+    Braids: "Braids",
+    Curls: "Curls",
+    Pigtails: "Pigtails",
+  },
+  shade: {
+    Ink: "#29202b",
+    Chestnut: "#673528",
+    Silver: "#d4c9ba",
+    Auburn: "#bc5033",
+    Wheat: "#edb661",
+    Plum: "#744277",
+  },
+  outfit: {
+    Overalls: "Overalls",
+    Tunic: "Tunic",
+    Barong: "Barong",
+    Sundress: "Sundress",
+    Cardigan: "Cardigan",
+    Sailor: "Sailor",
+    Poncho: "Poncho",
+  },
   fabric: {
     Guava: "#c63654",
     Jade: "#157768",
     Mango: "#f6a91d",
     Indigo: "#454398",
+    Orchid: "#ac68da",
+    Calamansi: "#87b637",
+    Sky: "#53b9de",
+    Coral: "#ff7152",
+    Pearl: "#fff1d4",
   },
-  accessory: { Salakot: "Salakot", Blossom: "Blossom", None: "None" },
+  accessory: {
+    Salakot: "Salakot",
+    Blossom: "Blossom",
+    Ribbon: "Ribbon",
+    Cap: "Cap",
+    Sprout: "Sprout",
+    Beret: "Beret",
+    None: "None",
+  },
+  eyewear: {
+    None: "None",
+    Tortoise: "#67382b",
+    Ebony: "#271d30",
+    Gold: "#ffbf42",
+  },
 } as const;
 export type Appearance = { visible: boolean } & {
   [K in keyof typeof presets]: keyof (typeof presets)[K];
@@ -27,6 +68,7 @@ export const defaultKeeper: Appearance = {
   outfit: "Overalls",
   fabric: "Guava",
   accessory: "Salakot",
+  eyewear: "None",
 };
 export const fields = Object.keys(presets) as (keyof typeof presets)[];
 export function isAppearance(value: unknown): value is Appearance {

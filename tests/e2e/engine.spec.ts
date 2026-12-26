@@ -253,6 +253,10 @@ test("tapping the porch and editing the Keeper preserves orbit and placements", 
   await expect(page.getByText("— Tala")).toBeVisible();
   await button(page, "Garden Keeper · Tala").click();
   await name.fill("Ligaya");
+  await page.getByLabel("Outfit").selectOption("Barong");
+  await page.getByLabel("Glasses").selectOption("Ebony");
+  await page.getByLabel("Clothing color").selectOption("Pearl");
+  await page.getByLabel("Hair color").selectOption("Wheat");
   await page.getByLabel("Hairstyle").selectOption("Bun");
   await page.getByLabel("Accessory").selectOption("Blossom");
   await page.getByLabel("Show Keeper").uncheck();
@@ -267,6 +271,8 @@ test("tapping the porch and editing the Keeper preserves orbit and placements", 
   await expect(canvas).toHaveAttribute("data-focus", "house");
   await button(page, "Garden Keeper").click();
   await expect(name).toHaveValue("Ligaya");
+  await expect(page.getByLabel("Outfit")).toHaveValue("Barong");
+  await expect(page.getByLabel("Glasses")).toHaveValue("Ebony");
   await expect(page.getByLabel("Hairstyle")).toHaveValue("Bun");
   await page.getByLabel("Show Keeper").check();
   await button(page, "Back to garden").click();
@@ -278,6 +284,8 @@ test("tapping the porch and editing the Keeper preserves orbit and placements", 
   await button(page, "Visit bahay kubo").click();
   await button(page, "Garden Keeper").click();
   await expect(name).toHaveValue("");
+  await expect(page.getByLabel("Outfit")).toHaveValue("Overalls");
+  await expect(page.getByLabel("Glasses")).toHaveValue("None");
   await button(page, "Back to garden").click();
   await expect(page.getByText(/6 flowers total/)).toBeVisible();
 });

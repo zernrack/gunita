@@ -18,6 +18,7 @@ const labels = {
   outfit: "Outfit",
   fabric: "Clothing color",
   accessory: "Accessory",
+  eyewear: "Glasses",
 };
 export function Porch({
   keeperName,
@@ -74,18 +75,6 @@ export function Porch({
       </div>
       {editing ? (
         <>
-          <label className="block">
-            Keeper name <span className="text-sm">· Optional</span>
-            <Input
-              type="text"
-              placeholder="Garden Keeper"
-              autoComplete="off"
-              spellCheck={false}
-              maxLength={24}
-              value={keeperName}
-              onChange={(event) => rename(event.target.value)}
-            />
-          </label>
           <label className="flex min-h-11 items-center gap-2">
             <input
               className="size-5"
@@ -98,6 +87,19 @@ export function Porch({
             Show Keeper · Decorative preview
           </label>
           <div className={styles.options}>
+            <label className="block">
+              Keeper name
+              <Input
+                type="text"
+                placeholder="Optional"
+                className="block h-11"
+                autoComplete="off"
+                spellCheck={false}
+                maxLength={24}
+                value={keeperName}
+                onChange={(event) => rename(event.target.value)}
+              />
+            </label>
             {fields.map((k) => (
               <label key={k}>
                 {labels[k]}

@@ -282,7 +282,7 @@ function World(props: SceneProps & { texture: ReturnType<typeof turf> }) {
               freeH / mix(6.8, 3.3, close),
             ),
           );
-          const yaw = mix(view.yaw, 0.16),
+          const yaw = mix(view.yaw, mix(0.16, -0.52, close)),
             pitch = mix(view.pitch, mix(0.46, 0.21, close));
           const shiftX = ((width - freeW) * ease(porch)) / 2 / scale,
             shiftY = ((height - freeH) * ease(porch)) / 2 / scale;
@@ -303,6 +303,8 @@ function World(props: SceneProps & { texture: ReturnType<typeof turf> }) {
           );
           lens.lookAt(x, y, z);
           lens.zoom = scale;
+          // Clip foreground branches only during the Keeper portrait.
+          lens.near = mix(0.1, 18, close);
           lens.updateProjectionMatrix();
           lens.updateMatrixWorld();
           invalidate();
