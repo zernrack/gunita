@@ -55,7 +55,7 @@ Tagline: Let your words bloom.
 - Maintain a warm, nostalgic, magical, calm, and distinctly Filipino visual identity. Gunita should feel emotionally meaningful, not like a complex gardening simulator.
 - Make the garden the focal point. Keep creation, flower selection, message composition, planting, and reveal simple to understand.
 - Preserve the established design system, typography, and visual language. Avoid unnecessary redesigns.
-- Use Kunchen Lavish (`lavish-axi`) for significant UI/UX design, prototyping, and implementation review when available. Treat Lavish as a development tool, not a runtime dependency.
+- Use Kunchen Lavish (skill: `lavish`, CLI: `lavish-axi`) for significant UI/UX design, prototyping, and implementation review when available. Treat Lavish as a development tool, not a runtime dependency.
 - Use shadcn/ui and Tailwind for interface components, Motion for interface animations, and Zustand only when shared client state is justified.
 - Maintain keyboard operation, visible focus, descriptive labels, readable contrast, and reduced-motion support.
 - Provide meaningful loading, empty, success, and error states. Provide accessible alternatives to canvas-only interactions.
@@ -104,7 +104,7 @@ Discover available project and installed skills before implementation. Activate 
 | React and Next.js development               | vercel-react-best-practices        |
 | UI components and theming                   | shadcn                             |
 | Accessibility and UX review                 | web-design-guidelines              |
-| Visual design and significant UI/UX changes | lavish-axi (Kunchen Lavish)        |
+| Visual design and significant UI/UX changes | lavish (CLI: lavish-axi)           |
 | Gunita art direction                        | gunita-art-direction               |
 | PixiJS garden rendering and interactions    | gunita-garden-engine               |
 | Ownership and recovery                      | gunita-access-control              |
@@ -122,11 +122,28 @@ Discover available project and installed skills before implementation. Activate 
 - Prefer project-specific conventions over generic skill guidance, subject to user instructions and security requirements.
 - Avoid loading unrelated or overlapping skills unnecessarily.
 - Activate `gunita-quality-gate` for all application code changes when available. If it does not exist, run the verification procedures in this guide directly.
-- Use `lavish-axi` for significant UI/UX changes when available, including new screens, the design system, garden and flower interactions, or major animations. Prototype or review the design, implement it within the existing architecture, and review the result on mobile and desktop. Routine backend and minor nonvisual fixes do not require Lavish.
+- Use the `lavish` skill (CLI: `lavish-axi`) for significant UI/UX changes when available, including new screens, the design system, garden and flower interactions, or major animations. Prototype or review the design, implement it within the existing architecture, and review the result on mobile and desktop. Routine backend and minor nonvisual fixes do not require Lavish.
 - Use `gh-axi` for supported GitHub operations when available, including PR inspection, authorized PR creation or updates, diff review, and CI verification. Local Git commands remain suitable for local repository inspection and commits.
 - Never perform an unrelated migration simply because a migration skill is installed.
 - Never invent tool commands, skill availability, or execution results. If a relevant skill is unavailable, disclose the limitation and follow existing repository conventions. Report the skills and tools actually used.
 - Specialized tooling must not become an application runtime dependency.
+
+## Skill References and Project Documentation
+
+- Discover project-local skills under `.agents/skills/`.
+- Read the relevant `SKILL.md` and follow its reference routing before implementation.
+- Load specialized files under each skill's `references/` directory only when relevant to the assigned task.
+- Use `docs/standards/gunita-baseline.md` as the shared product and architecture baseline.
+- Use `docs/design/` for approved branding, design tokens, component conventions, and artwork specifications.
+- Use `docs/product/` for user journeys and product behavior.
+- Use `docs/architecture/` for technical decisions and system contracts.
+- Use `docs/security/` for ownership, privacy, recovery, and reveal policies.
+- Create or update documentation only when the relevant task establishes or changes a decision. Do not introduce empty placeholders or describe unimplemented features as operational.
+- Reuse established design tokens, components, contracts, and architectural decisions in subsequent tasks.
+- Keep shared decisions in their authoritative documentation rather than duplicating them across skills.
+- Resolve contradictions between documentation, skill references, and implementation before proceeding.
+- Distinguish proposed, implemented, and approved decisions. Do not invent approvals.
+- Preserve external skills and their installation configurations.
 
 ## Verification
 
