@@ -1,18 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useRef, useState, useSyncExternalStore } from "react";
-import {
-  ArrowLeft,
-  LocateFixed,
-  Pause,
-  Play,
-  Plus,
-  Minus,
-  List,
-  RotateCcw,
-  Sprout,
-  LockKeyhole,
-} from "lucide-react";
+import { PixelIcon } from "@/components/pixel-icon";
 import { motion } from "motion/react";
 import { Button } from "@/components/ui/button";
 import {
@@ -22,7 +11,7 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { Compose } from "./compose";
-import { Flower, PixelFlower } from "./flower";
+import { PixelFlower } from "./flower";
 import {
   initial,
   clearing,
@@ -137,7 +126,7 @@ export function Garden() {
         <div className="flex items-center justify-between gap-2">
           <Button variant="secondary" size="icon" asChild>
             <Link href="/" aria-label="Back to Gunita">
-              <ArrowLeft aria-hidden />
+              <PixelIcon name="back" aria-hidden />
             </Link>
           </Button>
           <h1 className="flex flex-col text-center text-xl sm:text-3xl">
@@ -156,7 +145,7 @@ export function Garden() {
             title="Reset preview"
             onClick={() => setPanel("reset")}
           >
-            <RotateCcw aria-hidden />
+            <PixelIcon name="reset" aria-hidden />
           </Button>
         </div>
         <p>Opens January 1, 2027 · Midnight in Manila</p>
@@ -221,12 +210,12 @@ export function Garden() {
                         ease: [0.22, 1.45, 0.36, 1],
                       }}
                     >
-                      <Flower flower={flower} />
+                      <PixelFlower flower={flower} />
                     </motion.span>
                   </span>
                 ) : (
                   <span className={styles.plus}>
-                    <Plus aria-hidden />
+                    <PixelIcon name="plus" aria-hidden />
                   </span>
                 )}
               </button>
@@ -256,7 +245,7 @@ export function Garden() {
           aria-label="Zoom in"
           onClick={() => controls.current?.zoom(1.25)}
         >
-          <Plus aria-hidden />
+          <PixelIcon name="plus" aria-hidden />
         </Button>
         <Button
           size="icon"
@@ -265,7 +254,7 @@ export function Garden() {
           aria-label="Zoom out"
           onClick={() => controls.current?.zoom(0.8)}
         >
-          <Minus aria-hidden />
+          <PixelIcon name="minus" aria-hidden />
         </Button>
         <Button
           size="icon"
@@ -274,7 +263,7 @@ export function Garden() {
           aria-label="Recenter garden"
           onClick={() => center()}
         >
-          <LocateFixed aria-hidden />
+          <PixelIcon name="center" aria-hidden />
         </Button>
         <Button
           size="icon"
@@ -284,7 +273,11 @@ export function Garden() {
           aria-label={paused ? "Resume motion" : "Pause motion"}
           onClick={() => setPaused(!paused)}
         >
-          {paused ? <Play aria-hidden /> : <Pause aria-hidden />}
+          {paused ? (
+            <PixelIcon name="play" aria-hidden />
+          ) : (
+            <PixelIcon name="pause" aria-hidden />
+          )}
         </Button>
       </div>
       <div className={styles.dock}>
@@ -297,7 +290,7 @@ export function Garden() {
             aria-label="List spots"
             onClick={() => setPanel("list")}
           >
-            <List aria-hidden />
+            <PixelIcon name="list" aria-hidden />
           </Button>
           <Button
             ref={action}
@@ -311,7 +304,7 @@ export function Garden() {
               )
             }
           >
-            <Sprout aria-hidden data-icon="inline-start" />
+            <PixelIcon name="sprout" aria-hidden data-icon="inline-start" />
             {full
               ? "Reset preview"
               : !selection
@@ -394,7 +387,7 @@ export function Garden() {
               <div className="flex flex-col items-center gap-3">
                 <PixelFlower flower={viewed} />
                 <span className="flex items-center gap-2 font-semibold">
-                  <LockKeyhole aria-hidden size={18} />
+                  <PixelIcon name="lock" aria-hidden size={18} />
                   Message sealed
                 </span>
               </div>

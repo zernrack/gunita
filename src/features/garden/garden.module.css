@@ -24,7 +24,8 @@
   position: relative;
   width: max(116%, 850px);
   height: 100%;
-  background: url(/art/clearing.webp) center/100% 100% no-repeat;
+  image-rendering: pixelated;
+  background: url(/art/meadow.png) center/100% 100% no-repeat;
 }
 .header,
 .dock,
@@ -71,7 +72,7 @@
   padding: 3rem 8px max(1rem, env(safe-area-inset-bottom));
   background: linear-gradient(transparent, #09251ed9 29%, #09251ef7);
   gap: 10px;
-  font-size: 0.94rem;
+  font-size: 1.0625rem;
 }
 .dock button[data-variant="default"] {
   background: var(--gold);
@@ -84,10 +85,10 @@
   display: grid;
   place-items: center;
   position: absolute;
-  translate: -50% -94.545%;
+  translate: -50% -93.75%;
   width: var(--flower, 66px);
-  height: calc(var(--flower, 66px) * 110 / 84);
-  border-radius: 40%;
+  height: calc(var(--flower, 66px) * 32 / 24);
+  border-radius: var(--radius);
   touch-action: none;
 }
 .spot:before {
@@ -101,12 +102,12 @@
 .plus {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  background: #164e3cda;
+  width: 38px;
+  height: 38px;
+  background: var(--primary);
   color: var(--background);
-  border: 2px dashed var(--background);
-  border-radius: 50%;
+  border: 2px solid var(--background);
+  border-radius: var(--radius);
   box-shadow: var(--shadow);
 }
 .spot:hover .plus,
@@ -127,7 +128,7 @@
 .spot:nth-child(odd) .stem {
   animation-delay: -3s;
 }
-.bud svg {
+.bud :is(svg, img) {
   width: var(--flower, 66px);
   height: auto;
   transition: transform var(--quick);
@@ -156,16 +157,7 @@
   bottom: 6%;
   height: 13%;
   width: 45px;
-  background: linear-gradient(#d9df63, #306e30 60%, #123c2e);
-  clip-path: polygon(
-    40% 100%,
-    0 22%,
-    39% 68%,
-    44% 0,
-    57% 75%,
-    96% 38%,
-    60% 100%
-  );
+  background: url(/art/blades.svg) center bottom / contain no-repeat;
   transform-origin: bottom;
   animation: wind 4s ease-in-out infinite alternate;
 }
@@ -192,7 +184,7 @@
 .choices {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  gap: 14px;
 }
 .choices button {
   display: flex;
@@ -213,7 +205,7 @@
 }
 .choices span {
   color: var(--muted-foreground);
-  font-size: 0.81rem;
+  font-size: 0.93rem;
   text-wrap: balance;
 }
 @media (min-width: 480px) {
@@ -324,47 +316,37 @@
     grid-column: 2;
     grid-row: 1/3;
   }
-  .dock small {
-    font-size: 0.74rem;
-  }
+
   .dock button:not([data-size="icon"]) {
     padding-inline: 12px;
     font-size: 0.85rem;
   }
 }
 
-/* A stepped edge keeps the scene controls legible over pixel foliage. */
-.garden [data-slot="button"],
-.plus,
 .choices button {
-  border-radius: 4px;
-  box-shadow:
-    0 0 0 2px var(--foreground),
-    0 4px 0 2px var(--foreground),
-    inset 0 -4px #153c3221;
+  box-shadow: var(--shadow);
 }
-.garden [data-slot="button"]:focus-visible,
 .choices button:focus-visible {
   box-shadow: 0 0 0 6px white;
-}
-.garden [data-slot="button"]:active {
-  transform: translateY(2px);
-}
-.plus {
-  width: 38px;
-  height: 38px;
-  border: 2px solid var(--background);
-  background: var(--primary);
-}
-.plus svg {
-  stroke-width: 3;
-  stroke-linecap: square;
-}
-.spot,
-.spot[data-selected="true"] {
-  border-radius: 4px;
 }
 .choices img {
   height: clamp(54px, 10dvh, 90px);
   width: auto;
+}
+.header h1 {
+  letter-spacing: -0.01em;
+}
+.header span {
+  font-size: 1rem;
+}
+.dock small {
+  font-size: clamp(0.78rem, 2svh, 0.9rem);
+}
+@media (max-width: 389px) {
+  .header h1 {
+    font-size: 1.125rem;
+  }
+  .dock small {
+    font-size: 0.8rem;
+  }
 }

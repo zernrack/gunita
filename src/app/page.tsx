@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ChevronDown, Sprout, Mail, Sunrise } from "lucide-react";
+import { PixelIcon } from "@/components/pixel-icon";
 import { Button } from "@/components/ui/button";
 import styles from "./home.module.css";
 
@@ -7,9 +7,9 @@ function Explore() {
   return (
     <Button size="lg" asChild>
       <Link href="/preview/garden" prefetch={false}>
-        <Sprout aria-hidden data-icon="inline-start" />
+        <PixelIcon name="sprout" aria-hidden data-icon="inline-start" />
         Explore the garden
-        <ArrowRight aria-hidden data-icon="inline-end" />
+        <PixelIcon name="arrow" aria-hidden data-icon="inline-end" />
       </Link>
     </Button>
   );
@@ -35,7 +35,7 @@ export default function Home() {
           href="#how"
           className="mt-2 inline-flex min-h-11 items-center gap-1 font-semibold underline-offset-4 hover:underline"
         >
-          How it works <ChevronDown size={18} aria-hidden />
+          How it works <PixelIcon name="down" size={18} aria-hidden />
         </a>
       </section>
       <section
@@ -43,28 +43,24 @@ export default function Home() {
         className="mx-auto flex max-w-5xl flex-col items-center gap-9 px-6 py-16 sm:py-24"
       >
         <h2 className="text-4xl sm:text-5xl">How Gunita works</h2>
-        <ol className="grid gap-8 sm:grid-cols-3">
+        <ol className={`${styles.steps} grid gap-8 sm:grid-cols-3`}>
           {(
             [
               [
-                Sprout,
                 "Share your garden",
                 "Invite loved ones with a link. No one needs an account.",
               ],
               [
-                Mail,
                 "Plant a note",
                 "Each guest picks a flower and leaves a sealed message, signed or anonymous.",
               ],
               [
-                Sunrise,
                 "Open the flowers",
                 "Only you can read the notes, starting January 1, 2027 at midnight in Manila.",
               ],
             ] as const
-          ).map(([Icon, title, copy]) => (
+          ).map(([title, copy]) => (
             <li key={title} className="flex flex-col items-center gap-3">
-              <Icon aria-hidden className="text-petal" size={32} />
               <h3 className="text-2xl">{title}</h3>
               <p className="max-w-xs text-muted-foreground">{copy}</p>
             </li>
