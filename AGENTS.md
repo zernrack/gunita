@@ -32,7 +32,8 @@ Tagline: Let your words bloom.
 - Enforce ownership verification and New Year's Day message restrictions on the server. Only authorized owners may read unlocked messages.
 - For the initial 2027 season, default to January 1, 2027, at midnight in Asia/Manila. Keep the reveal instant configurable, store it in UTC, and compare it with trusted server time.
 - Keep previews honest. Do not present unfinished functionality, simulated submissions, or placeholder data as operational.
-- Do not introduce uploads, albums, traditional user accounts, separate mailboxes, wishing ponds, social feeds, direct messaging, real-time multiplayer, payments, avatars, or unrelated game mechanics within the MVP.
+- Do not introduce uploads, albums, traditional user accounts, separate mailboxes, wishing ponds, social feeds, direct messaging, real-time multiplayer, payments, controllable players, or unrelated game mechanics within the MVP.
+- The bahay kubo, decorative Garden Keeper and environmental reactions support planting. Never imply online presence, grant access through scenery or add farming, progression, multiplayer or profile requirements.
 - Implement only the requested task scope. Do not prematurely introduce persistence, recovery, or other future functionality.
 
 ## Architecture and Style
@@ -73,6 +74,7 @@ Tagline: Let your words bloom.
 - Respect reduced-motion preferences and provide controls for nonessential ongoing animation where appropriate.
 - Do not send private messages, sender identities that should remain sealed, or owner credentials in public scene data.
 - Ensure crowded gardens remain usable and performant; do not render an unlimited number of expensive effects at once.
+- Preserve nine areas and 200 planting locations. Keep interactive landmarks and preset-based Garden Keeper customization in serializable public contracts. Bound paths and reaction states, reuse mobile-friendly low-poly geometry and materials, and provide keyboard, fallback and reduced-motion equivalents. See `docs/design/living-garden.md`.
 - Follow the `dearbloom-garden-engine` skill when available.
 
 ## Database, Infrastructure, and Security

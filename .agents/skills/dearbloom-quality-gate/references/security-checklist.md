@@ -21,3 +21,8 @@ Read `docs/standards/dearbloom-baseline.md` for shared product/security constrai
 Check public cache eligibility field by field. Inspect framework cache entries as well as HTML, RSC and HTTP headers. Exclude private data and decisions. Exercise stale or missing KV data and verify Neon transactions, ownership checks and trusted-time reveal remain independent of it. See `docs/architecture/cache-policy.md`.
 
 Allowlist 3D visual DTOs. Inspect meshes, hit targets, labels and diagnostics for private data. Treat camera state and bloom as presentation only.
+
+
+## Living garden
+
+Reject extra identity properties in appearance. The fictional welcome note, door, calendar and decorative Keeper convey neither ownership nor online status. Inspect scene props for private fields and verify local-only preview behavior.

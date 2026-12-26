@@ -79,6 +79,7 @@ test("WebGL ghost opens once and settles at the same root", async ({
   await button(page, "Plant in preview").click();
   const canvas = page.locator("canvas");
   await expect(canvas).toHaveAttribute("data-bloom", "opening");
+  await expect(canvas).toHaveAttribute("data-keeper", "celebrate");
   await expect(canvas).toHaveAttribute("data-bloom", "resting");
   await button(page, "List spots").click();
   await expect(button(page, /Spot 4 · Lavender · sealed/)).toHaveCount(1);
@@ -220,4 +221,173 @@ test("two fingers zoom without selecting a spot and reduced motion skips bloom",
   await button(page, "Plant in preview").click();
   await expect(page.getByText(/7 flowers/)).toBeVisible();
   await expect(page.locator("canvas")).toHaveAttribute("data-bloom", "resting");
+});
+
+test("tapping the porch and editing the Keeper preserves orbit and placements", async ({
+  page,
+}) => {
+  await page.goto(url);
+  await ready(page);
+  const canvas = page.locator("canvas");
+  await page.mouse.click(157, 227);
+  await expect(canvas).toHaveAttribute("data-focus", "house");
+  await expect(page.getByText(/Fictional greeting/)).toBeVisible();
+  await button(page, "Calendar").click();
+  await expect(
+    page.getByText(/door stays sealed.*January 1, 2027/),
+  ).toBeVisible();
+  await button(page, "Lantern on").click();
+  await expect(button(page, "Lantern off")).toHaveAttribute(
+    "aria-pressed",
+    "false",
+  );
+  await button(page, "Wind chime").click();
+  await expect(page.getByText(/little breeze/)).toBeVisible();
+  await button(page, "Garden Keeper").click();
+  await expect(canvas).toHaveAttribute("data-focus", "keeper");
+  const name = page.getByLabel(/Keeper name/);
+  await name.fill("  Tala  ");
+  await button(page, "Return to porch").click();
+  await expect(button(page, "Garden Keeper · Tala")).toBeVisible();
+  await page.getByRole("button", { name: "Welcome note", exact: true }).click();
+  await expect(page.getByText("— Tala")).toBeVisible();
+  await button(page, "Garden Keeper · Tala").click();
+  await name.fill("Ligaya");
+  await page.getByLabel("Outfit").selectOption("Barong");
+  await page.getByLabel("Glasses").selectOption("Ebony");
+  await page.getByLabel("Clothing color").selectOption("Pearl");
+  await page.getByLabel("Hair color").selectOption("Wheat");
+  await page.getByLabel("Hairstyle").selectOption("Bun");
+  await page.getByLabel("Accessory").selectOption("Blossom");
+  await page.getByLabel("Show Keeper").uncheck();
+  await expect(canvas).toHaveAttribute("data-keeper", "hidden");
+  await page.keyboard.press("Escape");
+  await expect(canvas).toHaveAttribute("data-focus", "garden");
+  await button(page, "Zoom in").click();
+  await button(page, "Rotate garden").click();
+  const yaw = await camera(page).getAttribute("data-yaw");
+  await button(page, "Visit bahay kubo").focus();
+  await page.keyboard.press("Enter");
+  await expect(canvas).toHaveAttribute("data-focus", "house");
+  await button(page, "Garden Keeper").click();
+  await expect(name).toHaveValue("Ligaya");
+  await expect(page.getByLabel("Outfit")).toHaveValue("Barong");
+  await expect(page.getByLabel("Glasses")).toHaveValue("Ebony");
+  await expect(page.getByLabel("Hairstyle")).toHaveValue("Bun");
+  await page.getByLabel("Show Keeper").check();
+  await button(page, "Back to garden").click();
+  await expect(canvas).toHaveAttribute("data-focus", "garden");
+  await expect(camera(page)).toHaveAttribute("data-zoom", "1.25");
+  await expect(camera(page)).toHaveAttribute("data-yaw", yaw!);
+  await button(page, "Reset preview").click();
+  await button(page, "Restore sample garden").click();
+  await button(page, "Visit bahay kubo").click();
+  await button(page, "Garden Keeper").click();
+  await expect(name).toHaveValue("");
+  await expect(page.getByLabel("Outfit")).toHaveValue("Overalls");
+  await expect(page.getByLabel("Glasses")).toHaveValue("None");
+  await button(page, "Back to garden").click();
+  await expect(page.getByText(/6 flowers total/)).toBeVisible();
+});
+test.describe("Touch exploration", () => {
+  test.use({ hasTouch: true });
+  test("Keeper touch target, camera drag and planting taps stay separate with reduced motion", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(url);
+    await ready(page);
+    await page.mouse.move(157, 227);
+    await page.mouse.down();
+    await page.mouse.move(210, 245);
+    await page.mouse.up();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await button(page, "Recenter garden").click();
+    await page.touchscreen.tap(194, 300);
+    await expect(page.locator("canvas")).toHaveAttribute(
+      "data-focus",
+      "keeper",
+    );
+    await button(page, "Back to garden").click();
+    await button(page, "Plant a flower").click();
+    await button(page, /^Daisy/).click();
+    await page.mouse.click(157, 227);
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await expect(page.locator("canvas")).toHaveAttribute("data-keeper", "idle");
+  });
+});
+test("porch information and presets are keyboard accessible in the simple view", async ({
+  page,
+}) => {
+  await page.addInitScript(() =>
+    Object.defineProperty(window, "WebGL2RenderingContext", {
+      value: undefined,
+    }),
+  );
+  await page.goto(url);
+  await expect(page.locator("main")).toHaveAttribute(
+    "data-renderer",
+    "fallback",
+  );
+  await button(page, "Visit bahay kubo").press("Enter");
+  await expect(page.getByText(/Fictional greeting/)).toBeVisible();
+  await button(page, "Calendar").press("Enter");
+  await expect(page.getByText(/door stays sealed/)).toBeVisible();
+  await button(page, "Garden Keeper").press("Enter");
+  await page.getByLabel(/Keeper name/).fill("Bituin");
+  await button(page, "Return to porch").press("Enter");
+  await button(page, "Garden Keeper · Bituin").press("Enter");
+  await page.getByLabel(/Keeper name/).fill("   ");
+  await button(page, "Return to porch").press("Enter");
+  await page
+    .getByRole("button", { name: "Garden Keeper", exact: true })
+    .press("Enter");
+  await page.getByLabel("Show Keeper").press("Space");
+  await expect(page.getByLabel("Show Keeper")).not.toBeChecked();
+  await page.keyboard.press("Escape");
+  await expect(button(page, "Visit bahay kubo")).toBeFocused();
+  await expect(button(page, "Plant a flower")).toBeVisible();
+});
+
+test("welcome edits stay local, follow the Keeper name and restore the default", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto(url);
+  await ready(page);
+  const edit = button(page, "Edit welcome note");
+  const input = page.getByLabel(/Public greeting/);
+  const apply = button(page, "Apply to preview");
+  const requests: string[] = [];
+  page.on("request", (req) => {
+    if ((req.url() + (req.postData() ?? "")).includes("TuloySample"))
+      requests.push(req.method());
+  });
+  await button(page, "Visit bahay kubo").click();
+  await edit.click();
+  await input.fill("x".repeat(301));
+  await expect(input).toHaveValue("x".repeat(300));
+  await expect(page.getByText("300 / 300")).toBeVisible();
+  await input.fill("TuloySample <b>hello</b>");
+  await apply.click();
+  const greeting = page.getByText("TuloySample <b>hello</b>", { exact: true });
+  await expect(greeting).toBeVisible();
+  await button(page, "Garden Keeper").click();
+  await page.getByLabel(/Keeper name/).fill("Tala");
+  await button(page, "Return to porch").click();
+  await expect(page.getByText("— Tala")).toBeVisible();
+  await button(page, "Calendar").click();
+  await expect(greeting).toHaveCount(0);
+  await page.getByRole("button", { name: "Welcome note", exact: true }).click();
+  await edit.click();
+  await button(page, "Use default").click();
+  await button(page, "Cancel").click();
+  await button(page, "Back to garden").click();
+  await button(page, "Visit bahay kubo").click();
+  await expect(greeting).toBeVisible();
+  await edit.click();
+  await input.fill("   ");
+  await apply.click();
+  await expect(page.getByText(/Fictional greeting/)).toBeVisible();
+  expect(requests).toEqual([]);
 });

@@ -14,3 +14,8 @@
 Use the palette and typography approved in `docs/design/brand-guidelines.md` and implementation tokens in `src/app/globals.css`; use `docs/design/design-system.md` for component semantics. Candidate colors and themes in this reference are proposals only. Task 2 establishes actual tokens with contrast evidence and marks alternatives rejected or deferred. The asset catalog should record path, intended theme/species, role, dimensions, source/license and fallback for each approved asset. Avoid duplicating colors in per-screen CSS or exporting private data in image assets.
 
 Use an original 3D riverside clearing with low-poly botanical silhouettes, detailed pixel textures, warm sunlight, cooler foliage shadows and visible ground contact. Check near and distant layers from several angles.
+
+
+## Living garden
+
+Frame the bahay kubo with warm capiz panes and bamboo. Use an original pixel-scale Keeper with a readable silhouette and culturally grounded details such as a woven salakot. Keep accents subordinate to flowers.

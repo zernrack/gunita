@@ -19,3 +19,7 @@ Use locally bundled Pixelify Sans throughout with Plus Jakarta Sans as a glyph f
 Use short invitations and name the next action. “Write a note” is enough. Treat flower meanings as prompts. Avoid countdown pressure and assumptions about family, loss or romance. Use plain language for privacy and give the date and location. “Preview only” stays visible during planting. Never say “sent” or “saved” for simulated actions.
 
 Probinsya and Midnight Dream remain future candidates. No alternate palettes or production sprites are approved.
+
+## Porch hospitality
+
+Use “Tuloy po!” as a gentle invitation at the bahay kubo. Layer capiz panes, terracotta pots and amber light around the entrance. The Garden Keeper's woven hat and botanical accents echo the flowers. Avoid activity badges or language suggesting a person is online.

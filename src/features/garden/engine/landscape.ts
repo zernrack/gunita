@@ -1,3 +1,4 @@
+import { house } from "../sanctuary";
 import { CanvasTexture, NearestFilter, SRGBColorSpace } from "three";
 import { beds } from "../model";
 import { blocks } from "./botany";
@@ -290,8 +291,7 @@ export function landscape(area: number) {
   palm(4.4, -6.8);
   if (area === 0) {
     // Nipa house on stilts, slatted walls, capiz panes, roof courses and a shaded porch
-    const cx = -2.6,
-      cz = -9.15;
+    const { x: cx, z: cz } = house;
     shadow(cx, cz, 3);
     for (const x of [-2, 2])
       for (const z of [-1.45, 1.45])
