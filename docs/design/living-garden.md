@@ -12,6 +12,8 @@ In Home meadow, visit with the house button, tap the building or tap the visible
 
 ## Garden Keeper
 
+The optional Keeper name signs the fictional greeting and labels the porch button. It uses a 24-character input limit. Blank names restore “Garden Keeper”. This nickname lives only in the preview DOM state, separate from scene data and owner identity. Reset or reload clears it.
+
 The [public preset contract](../../src/features/garden/sanctuary.ts) accepts a boolean visible flag and six allowlisted string keys. Skin selects the tone, hair selects the cut, shade selects the hair color, outfit selects overalls or a tunic, fabric selects the clothing color and accessory selects a salakot, blossom or none. No gender, identity, credential or image fields. Edits are immediate and temporary. Restore sample garden returns to the default outfit, visibility and lantern.
 
 Each mounted scene gets one opening wave of up to 2.2 seconds. The Keeper pauses at the path, walks out and back for eight seconds after 18 seconds of rest, and returns to the porch for visits. A new confirmed local root triggers a 1.65-second celebration. Two butterflies approach the flower for 2.4 seconds. A canceled draft, ghost, or rejected placement does not produce a new root. Quiet mode ends reactions and keeps text feedback. Area switches clear the current bloom and keep the appearance.

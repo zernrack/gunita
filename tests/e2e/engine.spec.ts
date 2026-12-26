@@ -245,6 +245,14 @@ test("tapping the porch and editing the Keeper preserves orbit and placements", 
   await expect(page.getByText(/little breeze/)).toBeVisible();
   await button(page, "Garden Keeper").click();
   await expect(canvas).toHaveAttribute("data-focus", "keeper");
+  const name = page.getByLabel(/Keeper name/);
+  await name.fill("  Tala  ");
+  await button(page, "Return to porch").click();
+  await expect(button(page, "Garden Keeper · Tala")).toBeVisible();
+  await button(page, "Welcome note").click();
+  await expect(page.getByText("— Tala")).toBeVisible();
+  await button(page, "Garden Keeper · Tala").click();
+  await name.fill("Ligaya");
   await page.getByLabel("Hairstyle").selectOption("Bun");
   await page.getByLabel("Accessory").selectOption("Blossom");
   await page.getByLabel("Show Keeper").uncheck();
@@ -258,12 +266,19 @@ test("tapping the porch and editing the Keeper preserves orbit and placements", 
   await page.keyboard.press("Enter");
   await expect(canvas).toHaveAttribute("data-focus", "house");
   await button(page, "Garden Keeper").click();
+  await expect(name).toHaveValue("Ligaya");
   await expect(page.getByLabel("Hairstyle")).toHaveValue("Bun");
   await page.getByLabel("Show Keeper").check();
   await button(page, "Back to garden").click();
   await expect(canvas).toHaveAttribute("data-focus", "garden");
   await expect(camera(page)).toHaveAttribute("data-zoom", "1.25");
   await expect(camera(page)).toHaveAttribute("data-yaw", yaw!);
+  await button(page, "Reset preview").click();
+  await button(page, "Restore sample garden").click();
+  await button(page, "Visit bahay kubo").click();
+  await button(page, "Garden Keeper").click();
+  await expect(name).toHaveValue("");
+  await button(page, "Back to garden").click();
   await expect(page.getByText(/6 flowers total/)).toBeVisible();
 });
 test.describe("Touch exploration", () => {
@@ -311,6 +326,14 @@ test("porch information and presets are keyboard accessible in the simple view",
   await button(page, "Calendar").press("Enter");
   await expect(page.getByText(/door stays sealed/)).toBeVisible();
   await button(page, "Garden Keeper").press("Enter");
+  await page.getByLabel(/Keeper name/).fill("Bituin");
+  await button(page, "Return to porch").press("Enter");
+  await button(page, "Garden Keeper · Bituin").press("Enter");
+  await page.getByLabel(/Keeper name/).fill("   ");
+  await button(page, "Return to porch").press("Enter");
+  await page
+    .getByRole("button", { name: "Garden Keeper", exact: true })
+    .press("Enter");
   await page.getByLabel("Show Keeper").press("Space");
   await expect(page.getByLabel("Show Keeper")).not.toBeChecked();
   await page.keyboard.press("Escape");

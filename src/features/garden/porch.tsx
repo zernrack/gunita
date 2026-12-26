@@ -6,6 +6,7 @@ import {
   type RefObject,
   type SetStateAction,
 } from "react";
+import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { fields, presets, isAppearance, type Sanctuary } from "./sanctuary";
 import { reveal } from "./model";
@@ -19,11 +20,15 @@ const labels = {
   accessory: "Accessory",
 };
 export function Porch({
+  keeperName,
+  rename,
   state,
   update,
   simple,
   restore,
 }: {
+  keeperName: string;
+  rename: (name: string) => void;
   state: Sanctuary;
   update: Dispatch<SetStateAction<Sanctuary>>;
   simple: boolean;
@@ -32,6 +37,7 @@ export function Porch({
   const dialog = useRef<HTMLDialogElement>(null);
   const [calendar, setCalendar] = useState(false);
   const { keeper, visit, lit, chime } = state;
+  const nickname = keeperName.trim();
   const editing = visit === "keeper";
   useEffect(() => {
     const node = dialog.current!;
@@ -68,6 +74,18 @@ export function Porch({
       </div>
       {editing ? (
         <>
+          <label className="block">
+            Keeper name <span className="text-sm">· Optional</span>
+            <Input
+              type="text"
+              placeholder="Garden Keeper"
+              autoComplete="off"
+              spellCheck={false}
+              maxLength={24}
+              value={keeperName}
+              onChange={(event) => rename(event.target.value)}
+            />
+          </label>
           <label className="flex min-h-11 items-center gap-2">
             <input
               className="size-5"
@@ -132,6 +150,11 @@ export function Porch({
               <>
                 <b>Fictional greeting</b> · Tuloy po! I saved you a sunny spot
                 among the flowers. Stay a little while.
+                {nickname && (
+                  <span className="block wrap-anywhere">
+                    — <bdi>{nickname}</bdi>
+                  </span>
+                )}
               </>
             )}
           </p>
@@ -160,7 +183,15 @@ export function Porch({
             className="mt-3 w-full"
             onClick={() => change({ visit: "keeper" })}
           >
-            Garden Keeper
+            <span className="wrap-anywhere">
+              Garden Keeper
+              {nickname && (
+                <>
+                  {" "}
+                  · <bdi>{nickname}</bdi>
+                </>
+              )}
+            </span>
           </Button>
         </>
       )}
