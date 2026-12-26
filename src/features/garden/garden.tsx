@@ -10,6 +10,8 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
+import { Porch } from "./porch";
+import { initialSanctuary, type Visit } from "./sanctuary";
 import { Compose } from "./compose";
 import { PixelFlower } from "./flower";
 import {
@@ -46,7 +48,13 @@ function useReady() {
 }
 type Panel = "areas" | "choose" | "list" | "compose" | "sealed" | "reset";
 export function Garden() {
+  const [sanctuary, setSanctuary] = useState(initialSanctuary);
+  function enter(visit: Visit) {
+    if (!selection && !panel && !area)
+      setSanctuary((prev) => ({ ...prev, visit }));
+  }
   const ready = useReady();
+  const entrance = useRef<HTMLButtonElement>(null);
   const action = useRef<HTMLButtonElement>(null);
   const [garden, setGarden] = useState<GardenMap>({ 0: initial });
   const [area, setArea] = useState(0);
@@ -75,6 +83,8 @@ export function Garden() {
   const quiet = paused || !!reduced;
   const { canvas, viewport, layer, controls, mode, retry } = useGarden({
     area,
+    sanctuary,
+    enter,
     flowers: sceneFlowers(flowers, position, selection, area),
     quiet,
     planting: !!selection,
@@ -157,6 +167,7 @@ export function Garden() {
   return (
     <main
       className={styles.garden}
+      data-visiting={!!sanctuary.visit}
       data-paused={quiet}
       data-ghost={!!selection && position !== undefined}
       data-renderer={mode}
@@ -390,6 +401,18 @@ export function Garden() {
                     ? "Change flower"
                     : "Write a note"}
           </Button>
+          {!selection && area === 0 && (
+            <Button
+              variant="secondary"
+              size="icon"
+              ref={entrance}
+              aria-label="Visit bahay kubo"
+              title="Visit bahay kubo"
+              onClick={() => enter("house")}
+            >
+              <PixelIcon name="house" />
+            </Button>
+          )}
           {selection ? (
             <Button variant="secondary" onClick={cancel}>
               Cancel
@@ -398,6 +421,14 @@ export function Garden() {
         </div>
         <small>Preview only · Nothing is sent or saved</small>
       </div>
+      {sanctuary.visit && (
+        <Porch
+          state={sanctuary}
+          update={setSanctuary}
+          restore={entrance}
+          simple={mode === "fallback"}
+        />
+      )}
       <Dialog
         open={!!panel}
         onOpenChange={(open) => {
@@ -515,6 +546,7 @@ export function Garden() {
                   center();
                   setInspected(undefined);
                   setArea(0);
+                  setSanctuary(initialSanctuary);
                   setGarden({ 0: initial });
                   setNewSpot(undefined);
                   setNotice("Preview reset to six sample flowers.");

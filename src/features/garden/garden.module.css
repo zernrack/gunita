@@ -362,3 +362,75 @@
     margin-top: 0;
   }
 }
+
+.porch {
+  position: fixed;
+  inset: auto 0 max(8px, env(safe-area-inset-bottom));
+  margin: auto;
+  width: min(390px, 96vw);
+  max-width: 96vw;
+  max-height: min(56dvh, 440px);
+  padding: 12px;
+  background: var(--background);
+  color: var(--foreground);
+  border-radius: var(--radius);
+  border-bottom: 5px solid var(--gold);
+  font-size: 1rem;
+  line-height: 1.2;
+  overscroll-behavior: contain;
+}
+.porch::backdrop {
+  background: linear-gradient(transparent 35%, #09251e55);
+}
+.porch button {
+  padding: 6px;
+  min-height: 44px;
+  font-size: 1rem;
+}
+.notes,
+.options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.options select {
+  display: block;
+  background: white;
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--input);
+  padding: 4px;
+}
+.options select:focus-visible {
+  outline: 3px solid var(--primary);
+}
+.garden[data-visiting="true"] :is(.tools, .dock, .header, .load) {
+  visibility: hidden;
+}
+@media (min-width: 560px) and (min-aspect-ratio: 1/1) {
+  .porch {
+    inset: 0 12px 0 auto;
+    width: min(390px, 46vw);
+    max-height: 94dvh;
+  }
+}
+.porch h2 {
+  line-height: 1.05;
+}
+@media (max-width: 360px), (max-height: 480px) {
+  .porch {
+    padding: 8px;
+  }
+  .porch h2 {
+    font-size: 1.125rem;
+  }
+  .porch button {
+    font-size: 0.94rem;
+  }
+  .porch label {
+    font-size: 0.9rem;
+  }
+  .porch p {
+    margin-block: 8px;
+  }
+}

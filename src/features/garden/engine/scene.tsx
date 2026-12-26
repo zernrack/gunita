@@ -8,6 +8,7 @@ import {
 } from "react";
 import {
   BoxGeometry,
+  Box3,
   Group,
   InstancedMesh,
   MeshLambertMaterial,
@@ -31,7 +32,17 @@ import { landscape, turf } from "./landscape";
 import { blossom } from "./botany";
 import { orbit, type Controls } from "./orbit";
 
+import { Living } from "./living";
+import {
+  approach,
+  house,
+  keeperPath,
+  type Sanctuary,
+  type Visit,
+} from "../sanctuary";
 export type SceneProps = {
+  sanctuary: Sanctuary;
+  enter: (visit: Visit) => void;
   area: number;
   el: HTMLElement;
   controls: RefObject<Controls | null>;
@@ -232,6 +243,9 @@ function World(props: SceneProps & { texture: ReturnType<typeof turf> }) {
   useLayoutEffect(() => {
     garden.reserve(flowers);
   }, [flowers, garden]);
+  const keeperX = useRef<number>(keeperPath.start);
+  // Keep the orbit untouched while framing the visit in the space beside the dialog.
+  const transition = useRef({ porch: 0, detail: 0 });
   const resize = useRef<() => void>(() => {});
   useLayoutEffect(() => {
     const lens = camera as OrthographicCamera;
@@ -239,24 +253,56 @@ function World(props: SceneProps & { texture: ReturnType<typeof turf> }) {
       plane = new Plane(new Vector3(0, 1, 0), 0);
     const point = new Vector3(),
       target = new Sphere();
+    const hut = new Box3(
+      new Vector3(house.x - 2.42, 0, house.z - 2),
+      new Vector3(house.x + 2.42, 4.35, house.z + 2),
+    );
     const controller = orbit(
       el,
       (view, index) => {
         function place() {
           const focus =
             index === undefined || view.zoom <= 1 ? undefined : beds[index];
-          const x = focus?.x ?? 0,
-            z = focus?.z ?? 0;
-          const { pitch, yaw, zoom } = view;
+          const { porch, detail } = transition.current;
+          const ease = (v: number) => v * v * (3 - 2 * v);
+          const mix = (a: number, b: number, w = ease(porch)) =>
+            a + (b - a) * w;
+          const close = ease(detail);
+          const width = el.clientWidth,
+            height = el.clientHeight;
+          const wide = width >= 560 && width >= height;
+          const freeW = wide ? width - Math.min(390, width * 0.46) - 12 : width;
+          const freeH = wide
+            ? height
+            : height - Math.min(440, height * 0.56) - 8;
+          const scale = mix(
+            view.zoom * Math.min(width / 12, height / 14.5),
+            Math.min(
+              freeW / mix(7.7, 3.4, close),
+              freeH / mix(6.8, 3.3, close),
+            ),
+          );
+          const yaw = mix(view.yaw, 0.16),
+            pitch = mix(view.pitch, mix(0.46, 0.21, close));
+          const shiftX = ((width - freeW) * ease(porch)) / 2 / scale,
+            shiftY = ((height - freeH) * ease(porch)) / 2 / scale;
+          const x =
+              mix(focus?.x ?? 0, mix(house.x, keeperPath.start, close)) +
+              shiftX * Math.cos(yaw) +
+              shiftY * Math.sin(pitch) * Math.sin(yaw),
+            y = mix(0.55, mix(2.29, 0.95, close)) - shiftY * Math.cos(pitch),
+            z =
+              mix(focus?.z ?? 0, mix(house.z + 1.3, keeperPath.z, close)) -
+              shiftX * Math.sin(yaw) +
+              shiftY * Math.sin(pitch) * Math.cos(yaw);
           const d = 24 * Math.cos(pitch);
           lens.position.set(
             x + Math.sin(yaw) * d,
-            0.55 + 24 * Math.sin(pitch),
+            y + 24 * Math.sin(pitch),
             z + d * Math.cos(yaw),
           );
-          lens.lookAt(x, 0.55, z);
-          lens.zoom =
-            zoom * Math.min(el.clientWidth / 12, el.clientHeight / 14.5);
+          lens.lookAt(x, y, z);
+          lens.zoom = scale;
           lens.updateProjectionMatrix();
           lens.updateMatrixWorld();
           invalidate();
@@ -278,6 +324,16 @@ function World(props: SceneProps & { texture: ReturnType<typeof turf> }) {
               id = Number(flower.id);
             }
           }
+        }
+        if (transition.current.porch > 0) return;
+        if (id < 0 && !live.current.area && !live.current.planting) {
+          target.center.set(keeperX.current, 1, keeperPath.z);
+          if (
+            live.current.sanctuary.keeper.visible &&
+            ray.ray.intersectsSphere(target)
+          )
+            return live.current.enter("keeper");
+          if (ray.ray.intersectsBox(hut)) return live.current.enter("house");
         }
         if (id < 0 && ray.ray.intersectPlane(plane, point)) {
           const index = nearestBed(point, live.current.area);
@@ -326,8 +382,32 @@ function World(props: SceneProps & { texture: ReturnType<typeof turf> }) {
       document.removeEventListener("visibilitychange", update);
     };
   }, [el, invalidate]);
-  useFrame((_, delta) => {
+  useFrame(({ gl }, delta) => {
     const dt = Math.min(delta, 0.05);
+    const focus = transition.current;
+    const porch = approach(focus.porch, !!props.sanctuary.visit, quiet, dt);
+    const detail = approach(
+      focus.detail,
+      props.sanctuary.visit === "keeper",
+      quiet,
+      dt,
+    );
+    if (porch !== focus.porch || detail !== focus.detail) {
+      focus.porch = porch;
+      focus.detail = detail;
+      resize.current();
+    }
+    const destination = props.sanctuary.visit;
+    const phase =
+      porch === 0
+        ? "garden"
+        : porch === 1 &&
+            destination &&
+            detail === Number(destination === "keeper")
+          ? destination
+          : "moving";
+    if (gl.domElement.dataset.focus !== phase)
+      gl.domElement.dataset.focus = phase;
     const b = bloom.current;
     if (moving.current && !quiet) {
       clock.current += dt;
@@ -347,22 +427,36 @@ function World(props: SceneProps & { texture: ReturnType<typeof turf> }) {
       <hemisphereLight args={["#fff7ed", "#ffc1a1", 1.75]} />
       <directionalLight position={[-8, 14, 5]} color="#fff5d7" intensity={2} />
       <Country area={props.area} texture={props.texture} />
-      <primitive object={garden.group} />
-      <Shadows flowers={flowers} />
-      {flowers
-        .filter((f) => f.state === "ghost" || f.id === highlight)
-        .map((f) => (
-          <group
-            key={f.id}
-            position={[f.x, 0.025, f.z]}
-            rotation-x={-Math.PI / 2}
-          >
-            <mesh>
-              <ringGeometry args={[0.61, 0.69, 24]} />
-              <meshBasicMaterial color="#fff5a0" />
-            </mesh>
-          </group>
-        ))}
+      <Living
+        state={props.sanctuary}
+        area={props.area}
+        clock={clock}
+        quiet={quiet}
+        latest={latest}
+        flowers={flowers}
+        track={(x) => {
+          keeperX.current = x;
+        }}
+      />
+      <group visible={props.sanctuary.visit !== "keeper"}>
+        <primitive object={garden.group} />
+        <Shadows flowers={flowers} />
+      </group>
+      {!props.sanctuary.visit &&
+        flowers
+          .filter((f) => f.state === "ghost" || f.id === highlight)
+          .map((f) => (
+            <group
+              key={f.id}
+              position={[f.x, 0.025, f.z]}
+              rotation-x={-Math.PI / 2}
+            >
+              <mesh>
+                <ringGeometry args={[0.61, 0.69, 24]} />
+                <meshBasicMaterial color="#fff5a0" />
+              </mesh>
+            </group>
+          ))}
       {planting &&
         beds.map(({ x, z }, i) =>
           !clearings[props.area].slots.includes(i) ||

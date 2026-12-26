@@ -1,5 +1,6 @@
 import type { SVGProps } from "react";
 const glyphs = {
+  house: "M1 7h2V5h2V3h2V1h2v2h2v2h2v2h2v2h-2v6H9v-5H7v5H3V9H1Z",
   arrow: "M2 7h9V5H9V3h2v2h2v2h2v2h-2v2h-2v2H9v-2h2V9H2z",
   down: "M2 5h2v2h2v2h4V7h2V5h2v2h-2v2h-2v2H6V9H4V7H2z",
   back: "M14 7H5V5h2V3H5v2H3v2H1v2h2v2h2v2h2v-2H5V9h9Z",
