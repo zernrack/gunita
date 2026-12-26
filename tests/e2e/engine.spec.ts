@@ -41,6 +41,27 @@ test("WebGL survives zoom, wheel, drag from a flower, resize and recenter", asyn
   await expect(page.getByRole("heading", { name: "Sunflower" })).toBeVisible();
   await expect(page.getByText("Message sealed")).toBeVisible();
 });
+test("the house and stream rows accept direct planting previews", async ({
+  page,
+}) => {
+  await page.goto(url);
+  await ready(page);
+  await button(page, "Plant a flower").click();
+  await button(page, /^Rose/).click();
+  // Outer rings in the default 390 × 844 view.
+  await page.mouse.click(97, 338);
+  await expect(page.getByRole("status")).toContainText(
+    "Rose · Spot 13 · Preview",
+  );
+  await page.mouse.click(279, 536);
+  await expect(page.getByRole("status")).toContainText(
+    "Rose · Spot 24 · Preview",
+  );
+  await button(page, "Cancel").click();
+  await expect(page.getByText(/6 flowers/)).toBeVisible();
+  await button(page, "List spots").click();
+  await expect(button(page, /available/)).toHaveCount(18);
+});
 test("WebGL ghost opens once and settles at the same root", async ({
   page,
 }) => {

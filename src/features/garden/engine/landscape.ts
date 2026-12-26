@@ -10,9 +10,9 @@ function randomStream() {
   };
 }
 const path = (x: number, z: number) =>
-  Math.abs(z + 3.95 + 0.48 * Math.sin(x * 0.8)) < 0.73 ||
-  Math.abs(x - 5.75 + 0.55 * Math.cos(z)) < 0.72 ||
-  (z > 3.25 && Math.abs(x - 0.8 - Math.sin(z)) < 0.9);
+  Math.abs(z + 5.84 + 0.25 * Math.sin(x * 0.8)) < 0.73 ||
+  Math.abs(x - 6.15 + 0.45 * Math.cos(z)) < 0.72 ||
+  (z > 4.95 && Math.abs(x - 0.8 - Math.sin(z)) < 0.9);
 // Paint a local texel grid only once. The continuous surface ends at the riverbank.
 export function turf() {
   const canvas = document.createElement("canvas");
@@ -29,7 +29,7 @@ export function turf() {
         0.37 * Math.sin(x * 3 + Math.sin(z * 4)) +
         0.26 * Math.sin(z * 5 + x) +
         0.3 * Math.cos(z * 1.7 - x * 2);
-      const shade = Math.hypot(x * 0.8, z);
+      const shade = Math.hypot(x * 0.78, z * 0.64);
       const palette = path(x + rand() * 0.17, z + rand() * 0.16)
         ? ["#ca8855", "#e3a762", "#f3bd77", "#ffd891"]
         : shade < 4.1 + noise * 0.62
@@ -291,7 +291,7 @@ export function landscape() {
   palm(4.4, -6.8);
   // Nipa house on stilts, slatted walls, capiz panes, roof courses and a shaded porch
   const cx = -2.6,
-    cz = -8;
+    cz = -9.15;
   shadow(cx, cz, 3);
   for (const x of [-2, 2])
     for (const z of [-1.45, 1.45])
@@ -375,15 +375,14 @@ export function landscape() {
       r = 7.5 + rand() * 1.4;
     const x = Math.cos(a) * r,
       z = Math.sin(a) * r * 0.67;
-    if (path(x, z) || Math.abs(x) < 3.55 || (z > 0 && Math.abs(x) < 4.9))
-      continue;
+    if (path(x, z) || Math.abs(x) < 5.65) continue;
     crown(x, 0.45, z, 0.54 + rand() * 0.46, false, true);
   }
   // split bamboo fences and amber lanterns
   for (const side of [-1, 1]) {
     for (let i = 0; i < 6; i++) {
-      const x = side * (2.58 + i * 0.72),
-        z = 4.58 - i * 0.15;
+      const x = side * (3.4 + i * 0.72),
+        z = 5.78 - i * 0.15;
       box(wood, x, 0.49, z, 0.19, 1.04, 0.18);
       box("#ffbf65", x, 0.99, z, 0.2, 0.08, 0.19);
       if (i < 5)
@@ -412,7 +411,7 @@ export function landscape() {
       z = rand() * 16 - 10;
     if (path(x, z) || beds.some((p) => Math.hypot(x - p.x, z - p.z) < 0.56))
       continue;
-    const edge = Math.abs(x) > 4.65 || Math.abs(z) > 3;
+    const edge = Math.abs(x) > 4.65 || Math.abs(z) > 4.8;
     const h = (0.05 + rand() * 0.13) * (edge ? 1.55 : 1);
     const color = pick(["#5e9b30", "#7fb136", "#b8d94b", "#d5e765"]);
     box(color, x, h / 2, z, 0.065, h, 0.06, 0, 0, 0.3);

@@ -10,13 +10,17 @@ Drag horizontally to orbit or vertically to change elevation. Focus the clearing
 
 1. Choose Plant a flower, then a species. Open roots gain small ground rings. Tap the soil near one or choose List spots. A smaller model and bright ring identify the proposed location. Tap elsewhere to change it. Invalid soil gives guidance. Occupied locations show the sealed dialog. Cancel drops the selection.
 2. Write a note opens the existing accessible sheet. A note needs nonblank text up to 500 UTF-16 units. Anonymous is the default. Signing requires a name of up to 48 units. Invalid fields receive focus. Escape closes and discards the draft.
-3. Plant in preview clears the draft and inserts one local flower. The stem grows for 850ms, with a small overshoot. The count and live status update even with motion disabled. The twelve occupied roots remain visible when full. Reset restores six fictional entries.
+3. Plant in preview clears the draft and inserts one local flower. The stem grows for 850ms, with a small overshoot. The count and live status update even with motion disabled. All 24 roots stay available for inspection when full. Reset restores six fictional entries.
 
 ## Alternative views
 
 List spots exposes numbered locations, species and occupancy, including offscreen or overlapping flowers. It also allows choosing a root first. Keyboard users can complete the entire flow without gestures. The illustrated fallback pans instead of orbiting and retains the same picker, composition, inspection, reset and pause controls. Reduced motion skips growth and continuous movement.
 
-## Review evidence
+## Expanded planting area
+
+The [phone](review/expanded390.png) and [desktop](review/expanded1440.png) captures show the two new rows. Spots 13–18 face the house and spots 19–24 face the stream. The path and fence sit beyond them. The illustrated fallback maps the extended root range into the existing meadow so the new row stays above the action bar. All twelve new ring centers were exercised in Chrome at six viewport sizes.
+
+## Review evidence before expansion
 
 The initial Lavish riverside study prompted a request for richer detail. The implementation adds layered foliage, pixel-scale ground variation, glints on the stream and hand-built botanical silhouettes. The follow-up compared [previous](review/dearbloom-scene390.png), [phone](review/river390.png), [desktop](review/river1440.png), [rotated](review/turn.png), [empty](review/density0.png) and [crowded](review/density200.png) captures. Density fixtures bypass the preview allocator for rendering measurements. See [soil](review/soil.png), [ghost](review/ghost.png), [opening](review/opening.png) and [settled](review/planted.png). Browser interaction tests independently exercise the controls.
 

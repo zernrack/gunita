@@ -214,11 +214,13 @@
     font-size: 14px;
   }
 }
-@media (max-height: 710px) {
+@media (max-height: 710px), (max-width: 600px) {
   .tools {
     display: flex;
     top: 6.75rem;
   }
+}
+@media (max-height: 710px) {
   .dock {
     gap: 4px;
     padding-top: 2rem;
@@ -256,7 +258,7 @@
 .load:not(:empty):not(:has(button)) {
   padding: 8px;
 }
-@media (max-height: 710px) {
+@media (max-height: 710px), (max-width: 600px) {
   .load {
     top: 10rem;
   }

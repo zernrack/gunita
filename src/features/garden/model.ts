@@ -21,6 +21,19 @@ export const spots = [
   [60, 64],
   [72, 72],
   [82, 62],
+  // Append the house and river rows so existing keys keep their roots.
+  [22, 35],
+  [33, 35],
+  [44, 35],
+  [55, 35],
+  [66, 35],
+  [77, 35],
+  [22, 84],
+  [33, 84],
+  [44, 84],
+  [55, 84],
+  [66, 84],
+  [77, 84],
 ] as const;
 export type Planting = Partial<Record<number, Species>>;
 export const initial: Planting = {
@@ -57,11 +70,11 @@ export function spritePath(name: Species) {
   return `/art/flowers/${name.toLowerCase()}.svg`;
 }
 export const clearing = {
-  version: 2,
+  version: 3,
   theme: "enchanted",
   width: 100,
   height: 100,
-  meadow: { left: 18, right: 84, top: 49, bottom: 79 },
+  meadow: { left: 18, right: 84, top: 37, bottom: 92 },
   exclusions: [{ left: 18, right: 23, top: 69, bottom: 79 }],
   lights: 12,
   roots: spots.map(([x, y]) => ({ x, y: y + 5 })),

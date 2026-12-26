@@ -188,7 +188,9 @@ test("keyboard can plant anonymously without motion or scene artwork", async ({
   await page.keyboard.press("Enter");
   await page.keyboard.press("Tab");
   await expect(
-    page.getByRole("dialog").getByRole("button", { name: /Spot 2/ }),
+    page
+      .getByRole("dialog")
+      .getByRole("button", { name: "Spot 2 · available", exact: true }),
   ).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(button(page, "Write a note")).toBeFocused();
@@ -256,7 +258,9 @@ test("all species can fill the remaining spots and the demo stays bounded", asyn
     "Lavender",
     "Daisy",
   ];
-  for (const [i, name] of options.entries()) {
+  test.setTimeout(60000);
+  for (let i = 0; i < 18; i++) {
+    const name = options[i % options.length];
     await button(page, "Plant a flower").click();
     await page.getByRole("dialog").getByText(name, { exact: true }).click();
     await button(page, "List spots").click();
@@ -272,6 +276,6 @@ test("all species can fill the remaining spots and the demo stays bounded", asyn
   }
   await button(page, "List spots").click();
   await expect(button(page, /available/)).toHaveCount(0);
-  await expect(button(page, /^Spot .*sealed/)).toHaveCount(12);
+  await expect(button(page, /^Spot .*sealed/)).toHaveCount(24);
   await expect(button(page, "Plant a flower")).toHaveCount(0);
 });

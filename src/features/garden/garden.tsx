@@ -199,7 +199,7 @@ export function Garden() {
                   key={index}
                   data-index={index}
                   className={styles.spot}
-                  style={{ left: x + "%", top: y + "%" }}
+                  style={{ left: x + "%", top: (y - 40) * 0.69 + 43 + "%" }}
                   data-selected={
                     (position === index && !!selection) || inspected === index
                   }

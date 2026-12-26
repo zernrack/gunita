@@ -5,7 +5,7 @@ The [baseline](../standards/dearbloom-baseline.md) defines the product. This des
 - The Next.js App Router serves a public landing page and a fictional preview at `/preview/garden`. The vinext/Vite build targets Workers. Standard Next.js remains the fallback. The home link disables prefetch and only a mounted garden requests [the engine](garden-engine.md).
 - The Worker renders the same public shell for every visitor. Workers Static Assets serves the locally bundled art, fonts and browser code. The existing vinext adapter uses `VINEXT_KV_CACHE` under the [cache policy](cache-policy.md). No garden snapshots, sprites, input or preview mutations go through application KV code.
 - In the browser, Garden owns the picker, dialogs, selection, count and temporary species map. Compose owns the form fields. It validates locally, resets the form and calls a zero-argument confirmation. Only the chosen species and fixed slot participate in planting. Nothing submits, logs or stores a note. Closing the sheet discards the draft. Reset restores the six fictional entries.
-- A pure projection supplies public flower records with version 2 XZ positions to a lazy Three.js and React Three Fiber renderer. HTML controls stay available across renderer failures. Neither renderer nor model imports infrastructure. The date label confers no access.
+- A pure projection supplies public flower records with version 3 XZ positions to a lazy Three.js and React Three Fiber renderer. HTML controls stay available across renderer failures. Neither renderer nor model imports infrastructure. The date label confers no access.
 
 ## Persistence handoff
 

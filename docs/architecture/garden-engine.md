@@ -4,11 +4,11 @@ Task 3.2 replaces the flat PixiJS renderer with Three.js 0.188.0 and React Three
 
 ## Model and placement
 
-[model.ts](../../src/features/garden/model.ts) retains the 12 zero-based spot IDs for the six sample flowers and six available locations. The normalized 100 × 100 layout still drives the DOM fallback. Each marker (u, v) gives a root (u, v + 5). Version 2 converts the root to X = (u − 51) × 0.14 and Z = (v + 5 − 64) × 0.17. Plantable ground is level at Y = 0. Y increases upward. Terrain beyond the beds includes a recessed stream and raised bridge.
+[model.ts](../../src/features/garden/model.ts) retains the original 12 zero-based spot IDs and appends six beds toward the house and six toward the stream. Six sample flowers leave 18 open roots. The normalized 100 × 100 layout still drives the DOM fallback. Each marker (u, v) gives a root (u, v + 5). Version 3 preserves the conversion from the root to X = (u − 51) × 0.14 and Z = (v + 5 − 64) × 0.17. Plantable ground is level at Y = 0. Y increases upward. Terrain beyond the beds includes a recessed stream and raised bridge.
 
 A public flower contains only id, x, z, species and sealed or ghost state. Phase and yaw derive from world position. Ghost is local only. No Three objects, input, identity, database entities, session data or access decisions enter this projection. The fixture map permits a single species per root. Root order and numeric IDs remain stable when sorted by depth. Rendering never reallocates positions.
 
-[Picking](../../src/features/garden/engine/scene.tsx) casts an orthographic ray through the pointer. Intersect the closest flower volume first (radius 0.66 centered 0.96 above its foot), then the Y = 0 plane. In planting mode the inverse map rejects non-finite points and positions outside normalized bounds [18,84] × [49,79] or inside [18,23] × [69,79]. Snap within 1.25 units to the nearest authored root in original order. Reject an occupied bed without moving to another. This bounds spacing even for repeated taps. Outside planting, tapping empty terrain clears inspection. Use the numbered list for overlap and offscreen objects. Twelve is a demonstration constraint.
+[Picking](../../src/features/garden/engine/scene.tsx) casts an orthographic ray through the pointer. Intersect the closest flower volume first (radius 0.66 centered 0.96 above its foot), then the Y = 0 plane. In planting mode the inverse map rejects non-finite points and positions outside normalized bounds [18,84] × [37,92] or inside [18,23] × [69,79]. Snap within 1.25 units to the nearest authored root in original order. Reject an occupied bed without moving to another. This bounds spacing even for repeated taps. Outside planting, tapping empty terrain clears inspection. Use the numbered list for overlap and offscreen objects. The 24-spot limit is a demonstration constraint.
 
 ## View and rendering
 
@@ -24,7 +24,7 @@ Fiber manages the canvas and declarative nodes. The scene disposes its generated
 
 Removed the PixiJS dependency, engine/renderer.ts, the previous use-garden.ts lifecycle, overlay rules, sprite decoding and old empty plus controls. The scroll camera remains solely for DOM fallback. Original WebP studies moved outside public to docs/design/review for the offline walkthrough. Worker Static Assets still serves the remaining artwork. No changes to Neon, vinext or [KV](cache-policy.md).
 
-## Local rendering observations
+## Local rendering observations before the planting area expansion
 
 Chrome on Apple M2 via ANGLE Metal, 390 × 844 CSS pixels, Vite development server. A Playwright response override injected regular arrays of public flowers directly into the renderer without changing the application allocator. The first terrain batch draw was timed from navigation. One large instanced scenery draw per frame was sampled for about 1.7 seconds, discarding the first four draws. Values are rounded. The first visit included module warm-up.
 

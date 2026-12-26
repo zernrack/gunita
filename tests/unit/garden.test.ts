@@ -6,8 +6,8 @@ it("keeps fixed spots distinct and within the clearing", () => {
   for (const [x, y] of spots) {
     expect(x).toBeGreaterThanOrEqual(20);
     expect(x).toBeLessThanOrEqual(82);
-    expect(y).toBeGreaterThanOrEqual(46);
-    expect(y).toBeLessThanOrEqual(73);
+    expect(y).toBeGreaterThanOrEqual(35);
+    expect(y).toBeLessThanOrEqual(84);
   }
 });
 it.each([-1, 0, 2, 1.5, NaN, spots.length])(
@@ -43,14 +43,14 @@ import { bounded } from "@/features/garden/engine/orbit";
 import { frame, focus, world } from "@/features/garden/engine/camera";
 
 it("accepts meadow edges, rejects the foreground and snaps only to authored roots", () => {
-  expect(inMeadow({ x: 84, y: 79 })).toBe(true);
-  expect(inMeadow({ x: 18, y: 49 })).toBe(true);
+  expect(inMeadow({ x: 84, y: 92 })).toBe(true);
+  expect(inMeadow({ x: 18, y: 37 })).toBe(true);
   for (const point of [
     { x: 23, y: 69 },
-    { x: 18, y: 80 },
+    { x: 18, y: 93 },
     { x: NaN, y: 50 },
     { x: Infinity, y: 64 },
-    { x: 50, y: 48 },
+    { x: 50, y: 36 },
   ]) {
     expect(inMeadow(point)).toBe(false);
     expect(atRoot(point)).toBe(-1);
@@ -65,11 +65,13 @@ it("accepts meadow edges, rejects the foreground and snaps only to authored root
 });
 it("keeps the last free spot in stable order and declines overflow", () => {
   let garden = initial;
-  expect(available(garden)).toEqual([1, 3, 5, 6, 8, 11]);
+  expect(available(garden)).toEqual([
+    1, 3, 5, 6, 8, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23,
+  ]);
   for (const i of available(garden).slice(0, -1))
     garden = plant(garden, i, "Rose");
-  expect(available(garden)).toEqual([11]);
-  expect(available(plant(garden, 11, "Daisy"))).toEqual([]);
+  expect(available(garden)).toEqual([23]);
+  expect(available(plant(garden, 23, "Daisy"))).toEqual([]);
 });
 it("projects only allowlisted public data with stable depth and no duplicate ghost", () => {
   const extra = {
@@ -102,6 +104,9 @@ it("keeps the point under the lens and clamps at the world edges", () => {
 });
 
 it("maps stable IDs to bounded XZ soil, independent of camera", () => {
+  expect(beds).toHaveLength(24);
+  expect(beds[12].z).toBeCloseTo(-4.08);
+  expect(beds[23].z).toBeCloseTo(4.25);
   expect(ground({ x: 51, y: 64 })).toEqual({ x: 0, z: 0 });
   beds.forEach((p, id) => {
     expect(nearestBed(p)).toBe(id);
