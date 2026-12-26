@@ -1,1 +1,109 @@
-@import "tailwindcss";
+@import "tailwindcss" source("../");
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource-variable/plus-jakarta-sans/wght-italic.css";
+
+:root {
+  --background: #fff9ec;
+  --popover: #fffdf6;
+  --foreground: #153c32;
+  --muted-foreground: #4b6256;
+  --primary: #164e3c;
+  --primary-foreground: #fffbea;
+  --secondary: #f5e9cf;
+  --rose: #a33750;
+  --gold: #ffcb65;
+  --border: #c9d1b9;
+  --input: #728578;
+  --ring: #833369;
+  --success: #22603f;
+  --warning: #884906;
+  --destructive: #a42837;
+  --radius: 1rem;
+  --shadow: 0 8px 26px #1f372536, 0 2px 4px #2b311629;
+  --quick: 180ms;
+  --bloom: 720ms;
+  --ease-garden: cubic-bezier(0.22, 1, 0.36, 1);
+}
+@theme inline {
+  --font-sans: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-popover: var(--popover);
+  --color-foreground: var(--foreground);
+  --color-popover-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--secondary);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--foreground);
+  --color-destructive: var(--destructive);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-petal: var(--rose);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --radius-lg: var(--radius);
+  --shadow-garden: var(--shadow);
+}
+@layer base {
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-balance;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    font-weight: 700;
+  }
+  button:not(:disabled),
+  a {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+}
+:where(a, button, input, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px white;
+}
+[data-slot="dialog-overlay"] {
+  background: #09251e73;
+}
+[data-slot="dialog-content"] {
+  max-width: 30rem;
+  padding: 1.6rem;
+  max-height: 92dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: 1.65rem;
+  box-shadow: var(--shadow);
+}
+[data-slot="dialog-title"] {
+  font-size: 1.8rem;
+  padding-right: 2rem;
+}
+[data-slot="dialog-description"] {
+  font-size: 1rem;
+}
+@media (max-width: 639px) {
+  [data-slot="dialog-content"] {
+    top: auto;
+    bottom: 0;
+    translate: -50% 0;
+    border-radius: 1.5rem 1.5rem 0 0;
+    padding: 1.25rem 1rem calc(1.25rem + env(safe-area-inset-bottom));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
