@@ -1,0 +1,19 @@
+# Scene architecture and client boundaries
+
+## Start with the existing architecture
+
+Read AGENTS.md, task scope, accepted art-direction decisions, relevant source/tests, and package.json. Check the installed PixiJS version and its documentation before using APIs; do not assume APIs across major versions. Use the existing Next.js App Router / vinext + Vite / Cloudflare Workers setup and Bun. Use PixiJS for the 2.5D environment, Motion for surrounding DOM interactions, and Zustand only if meaningful shared client state requires it.
+
+Use `gunita-art-direction` and discover `lavish` (using the `lavish-axi` CLI) for significant visual or interaction changes. Do not replace the approved identity. If engine-only task scope does not include persistence or real submission, keep fixtures clearly marked as simulations.
+
+## Rendering architecture
+
+- Load PixiJS only on the garden experience; keep the landing page and unrelated routes free of canvas imports and initialization. Place browser-only code behind a focused Client Component boundary and avoid reading DOM/WebGL APIs at module evaluation time.
+- Keep React responsible for accessible DOM UI, authorization-derived view state, and composition. Keep Pixi responsible for visual scene objects, layers, hit testing, and animations. Keep services, selectors, validation, and database access outside the renderer.
+- Use serializable config for themes, flower types, public placement, and scene dimensions (no textures, DOM nodes, credentials, or private messages). Prefer a small renderer adapter with explicit mount/update/resize/dispose lifecycle, rather than recreating the entire scene for each React render.
+- Compose backdrop, ground/path, flowers, optional foreground and bounded decorative effects in predictable layers. Separate deterministic world coordinates from viewport transforms.
+- Preserve authored asset aspect ratios. Prefer optimized statically bundled, original/appropriately licensed sprites; reuse textures and sprites where practical. Keep loading progress/error states visible, and provide a DOM fallback if assets or the renderer fail.
+
+## Scene contract
+
+Use a small serializable public view model rather than database entities. Establish renderer initialization, resize, update and disposal boundaries. Treat existing implementation and PixiJS version documentation as authoritative; do not introduce APIs or runtime dependencies based on old examples. Use `gunita-art-direction` and the official `lavish` skill (CLI `lavish-axi`) for significant interaction changes.

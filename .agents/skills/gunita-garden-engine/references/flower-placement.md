@@ -1,0 +1,14 @@
+# Flower placement and public contracts
+
+## Flower model and placement
+
+Define a public renderer DTO separately from contribution storage. For example, a public flower can have an opaque visual ID, validated species, normalized position, style/variant, and a safe visual state. Omit message text, email, private sender identity, credentials, and other private fields. Do not pass the entire ORM entity or owner DTO into the public scene.
+
+- Keep positions stable across resizing, reloads, and different screens. Use normalized world coordinates or a documented placement grid from the actual source of truth. Deterministic ordering and bounded collision handling beat random placement each render.
+- Establish valid planting areas with margins and nonplantable zones. Make placement rules explicit; clamp or reject invalid values as appropriate. Render placement from the persisted result when persistence is implemented.
+- Preserve existing flowers, maintain legible overlap, and define a graceful crowded-garden policy (cluster, bounded visual subset, paginated/list access if approved). Never silently drop or delete contributions to solve a rendering issue.
+- Use original assets for rose, sunflower, tulip, sampaguita, lavender, and daisy if approved. Avoid generating more variants than the assigned task needs. Keep serializable theme configuration independent of rendering and business logic.
+
+## Placement requirements
+
+Document world-space coordinate units, supported species and themes, valid bounds/obstacles, stable ordering and collision fallback, deterministic allocation strategy, and the server's authoritative placement result when persistence exists. Write pure placement tests with seeded or fixed inputs, including invalid coordinates, near-capacity conditions and repeated renders. Do not invent a persisted schema or capacity cap until the assigned implementation approves it. Reference the same flower/asset definitions used by the design system.
