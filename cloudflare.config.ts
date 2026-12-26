@@ -35,7 +35,7 @@ function cacheBinding({ isPreview, mode }: ConfigContext) {
 
 export default defineConfig((context) => ({
   worker: defineWorker({
-    name: "gunita",
+    name: "dearbloom",
     entrypoint: "vinext/server/fetch-handler",
     compatibilityDate: "2026-12-25",
     assets: {
