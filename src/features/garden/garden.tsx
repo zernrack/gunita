@@ -20,7 +20,11 @@ import {
   plant,
   reveal,
   species,
-  spots,
+  clearings,
+  capacity,
+  available,
+  nextOpen,
+  type GardenMap,
   type Species,
 } from "./model";
 import { useGarden } from "./use-garden";
@@ -40,11 +44,14 @@ function useReady() {
     () => false,
   );
 }
-type Panel = "choose" | "list" | "compose" | "sealed" | "reset";
+type Panel = "areas" | "choose" | "list" | "compose" | "sealed" | "reset";
 export function Garden() {
   const ready = useReady();
   const action = useRef<HTMLButtonElement>(null);
-  const [flowers, setFlowers] = useState(initial);
+  const [garden, setGarden] = useState<GardenMap>({ 0: initial });
+  const [area, setArea] = useState(0);
+  const current = clearings[area];
+  const flowers = garden[area] ?? {};
   const [selection, setSelection] = useState<Species>();
   const [position, setPosition] = useState<number>();
   const [panel, setPanel] = useState<Panel>();
@@ -58,11 +65,17 @@ export function Garden() {
     () => window.matchMedia(motionQuery).matches,
     () => false,
   );
-  const count = Object.keys(flowers).length;
-  const full = count === spots.length;
+  const count = Object.values(garden).reduce(
+    (total, plot) => total + Object.keys(plot ?? {}).length,
+    0,
+  );
+  const full = count === capacity;
+  const localCount = Object.keys(flowers).length;
+  const localFull = localCount === current.slots.length;
   const quiet = paused || !!reduced;
   const { canvas, viewport, layer, controls, mode, retry } = useGarden({
-    flowers: sceneFlowers(flowers, position, selection),
+    area,
+    flowers: sceneFlowers(flowers, position, selection, area),
     quiet,
     planting: !!selection,
     pick(index) {
@@ -78,7 +91,19 @@ export function Garden() {
   function center(i?: number) {
     controls.current?.center(i);
   }
+  function visit(id: number) {
+    setPanel(undefined);
+    if (id === area) return;
+    center();
+    setArea(id);
+    setInspected(undefined);
+    setNewSpot(undefined);
+    setPosition(undefined);
+    setNotice("");
+    if (!available(garden[id] ?? {}, id).length) setSelection(undefined);
+  }
   function inspect(index: number) {
+    if (!current.slots.includes(index)) return;
     const existing = flowers[index];
     setNotice("");
     if (existing) {
@@ -100,13 +125,13 @@ export function Garden() {
   }
   function confirm() {
     if (!selection || position === undefined) return;
-    const next = plant(flowers, position, selection);
+    const next = plant(flowers, position, selection, area);
     cancel();
     if (next === flowers) {
       setNotice("That spot is taken. Choose another.");
       return;
     }
-    setFlowers(next);
+    setGarden({ ...garden, [area]: next });
     setNewSpot(position);
     setNotice(`${selection} planted in preview. Note discarded.`);
     center(position);
@@ -122,9 +147,13 @@ export function Garden() {
     : notice ||
       (full
         ? "All spots filled. Reset to try again."
-        : mode === "fallback"
-          ? "Drag to explore or tap a flower."
-          : "Drag to turn or tap a flower.");
+        : localFull
+          ? "This area is full."
+          : localCount === 0
+            ? "Plant the first flower here."
+            : mode === "fallback"
+              ? "Drag to explore or tap a flower."
+              : "Drag to turn or tap a flower.");
   return (
     <main
       className={styles.garden}
@@ -142,12 +171,19 @@ export function Garden() {
             </Link>
           </Button>
           <h1 className="flex flex-col text-center text-xl sm:text-3xl">
-            Garden preview
+            <button
+              className={styles.area}
+              aria-label={`Change garden area · ${current.name}`}
+              aria-haspopup="dialog"
+              onClick={() => setPanel("areas")}
+            >
+              {current.name} <span aria-hidden>▾</span>
+            </button>
             <span
               className="font-sans text-sm font-semibold tracking-normal"
               aria-live="polite"
             >
-              {count} flowers · Sealed
+              {count} flowers total · {localCount} here
             </span>
           </h1>
           <Button
@@ -190,7 +226,8 @@ export function Garden() {
         {mode === "fallback" ? (
           <div ref={layer} className={styles.world}>
             <div aria-hidden className={styles.light} />
-            {clearing.roots.map(({ x, y }, index) => {
+            {current.slots.map((index) => {
+              const { x, y } = clearing.roots[index];
               const flower =
                 flowers[index] ?? (index === position ? selection : undefined);
               if (!flower && !selection) return null;
@@ -327,24 +364,31 @@ export function Garden() {
           </Button>
           <Button
             ref={action}
-            onClick={() =>
+            onClick={() => {
+              if (localFull && !full) {
+                const next = nextOpen(garden, area);
+                if (next !== undefined) visit(next);
+                return;
+              }
               setPanel(
                 full
                   ? "reset"
                   : selection && position !== undefined
                     ? "compose"
                     : "choose",
-              )
-            }
+              );
+            }}
           >
             <PixelIcon name="sprout" aria-hidden data-icon="inline-start" />
             {full
               ? "Reset preview"
-              : !selection
-                ? "Plant a flower"
-                : position === undefined
-                  ? "Change flower"
-                  : "Write a note"}
+              : localFull
+                ? "Next area"
+                : !selection
+                  ? "Plant a flower"
+                  : position === undefined
+                    ? "Change flower"
+                    : "Write a note"}
           </Button>
           {selection ? (
             <Button variant="secondary" onClick={cancel}>
@@ -369,6 +413,32 @@ export function Garden() {
             action.current?.focus({ preventScroll: true });
           }}
         >
+          {panel === "areas" && (
+            <>
+              <DialogTitle>Choose a garden area</DialogTitle>
+              <DialogDescription>
+                {capacity - count} open spots · {capacity} total. Notes stay
+                sealed.
+              </DialogDescription>
+              <div className="grid gap-2">
+                {clearings.map(({ name, id }) => {
+                  const free = available(garden[id] ?? {}, id).length;
+                  return (
+                    <Button
+                      variant={id === area ? "secondary" : "outline"}
+                      key={id}
+                      aria-current={id === area ? "true" : undefined}
+                      className="justify-between"
+                      onClick={() => visit(id)}
+                    >
+                      {name}
+                      <span>{free ? free + " open" : "Full"}</span>
+                    </Button>
+                  );
+                })}
+              </div>
+            </>
+          )}
           {panel === "choose" ? (
             <>
               <DialogTitle>Choose a flower</DialogTitle>
@@ -401,7 +471,7 @@ export function Garden() {
                 Choose an open spot or inspect a sealed flower.
               </DialogDescription>
               <div className="grid gap-2">
-                {spots.map((_, i) => (
+                {current.slots.map((i) => (
                   <Button key={i} variant="outline" onClick={() => inspect(i)}>
                     {spotLabel(i)}
                   </Button>
@@ -444,7 +514,8 @@ export function Garden() {
                   cancel();
                   center();
                   setInspected(undefined);
-                  setFlowers(initial);
+                  setArea(0);
+                  setGarden({ 0: initial });
                   setNewSpot(undefined);
                   setNotice("Preview reset to six sample flowers.");
                 }}

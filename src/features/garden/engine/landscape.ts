@@ -2,8 +2,7 @@ import { CanvasTexture, NearestFilter, SRGBColorSpace } from "three";
 import { beds } from "../model";
 import { blocks } from "./botany";
 
-function randomStream() {
-  let seed = 127;
+function randomStream(seed = 127) {
   return () => {
     seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
     return seed / 4294967296;
@@ -66,9 +65,9 @@ export function turf() {
   return texture;
 }
 
-export function landscape() {
+export function landscape(area: number) {
   const { box, parts } = blocks(),
-    rand = randomStream();
+    rand = randomStream(127 + area * 731);
   const pick = (a: string[]) => a[Math.floor(rand() * a.length)];
   const wood = "#814530",
     bamboo = "#d68c47";
@@ -289,75 +288,143 @@ export function landscape() {
   tree(9, 2, 3.85);
   palm(-6, -8);
   palm(4.4, -6.8);
-  // Nipa house on stilts, slatted walls, capiz panes, roof courses and a shaded porch
-  const cx = -2.6,
-    cz = -9.15;
-  shadow(cx, cz, 3);
-  for (const x of [-2, 2])
-    for (const z of [-1.45, 1.45])
-      box(wood, cx + x, 1.7, cz + z, 0.21, 3.4, 0.21);
-  box(wood, cx, 0.95, cz, 4.7, 0.24, 3.75);
-  box("#b96237", cx, 2.12, cz - 0.18, 4.15, 2.15, 2.65);
-  for (let i = -10; i <= 10; i++)
-    box(
-      i % 3 ? bamboo : "#e69c50",
-      cx + i * 0.2,
-      2.1,
-      cz + 1.17,
-      0.183,
-      2.12,
-      0.1,
-    );
-  box("#61332b", cx, 2, cz + 1.26, 0.85, 1.93, 0.1);
-  for (const side of [-1, 1]) {
-    const x = cx + side * 1.24;
-    box(wood, x, 2.22, cz + 1.25, 1.14, 1.26, 0.15);
-    for (let j = 0; j < 9; j++)
+  if (area === 0) {
+    // Nipa house on stilts, slatted walls, capiz panes, roof courses and a shaded porch
+    const cx = -2.6,
+      cz = -9.15;
+    shadow(cx, cz, 3);
+    for (const x of [-2, 2])
+      for (const z of [-1.45, 1.45])
+        box(wood, cx + x, 1.7, cz + z, 0.21, 3.4, 0.21);
+    box(wood, cx, 0.95, cz, 4.7, 0.24, 3.75);
+    box("#b96237", cx, 2.12, cz - 0.18, 4.15, 2.15, 2.65);
+    for (let i = -10; i <= 10; i++)
       box(
-        j % 2 ? "#fff2a2" : "#ffc448",
-        x + ((j % 3) - 1) * 0.34,
-        1.88 + Math.floor(j / 3) * 0.34,
-        cz + 1.34,
-        0.28,
-        0.28,
+        i % 3 ? bamboo : "#e69c50",
+        cx + i * 0.2,
+        2.1,
+        cz + 1.17,
+        0.183,
+        2.12,
         0.1,
       );
-    box(bamboo, x, 1.52, cz + 1.71, 1.67, 0.1, 0.1);
-    for (let i = 0; i < 7; i++)
-      box(wood, x - 0.7 + i * 0.23, 1.27, cz + 1.71, 0.08, 0.55, 0.08);
-  }
-  for (let i = 0; i < 5; i++)
-    box(
-      i % 2 ? bamboo : wood,
-      cx,
-      0.91 - i * 0.21,
-      cz + 1.98 + i * 0.27,
-      1.2,
-      0.19,
-      0.34,
-    );
-  for (let i = 0; i < 13; i++) {
-    const w = 5.3 - i * 0.25,
-      d = 4.4 - i * 0.33;
-    box(
-      ["#8b4431", "#aa5032", "#ce6737"][i % 3],
-      cx,
-      3 + i * 0.16,
-      cz,
-      w,
-      0.24,
-      d,
-    );
-    for (let j = 0; j < Math.floor(w * 5); j++)
+    box("#61332b", cx, 2, cz + 1.26, 0.85, 1.93, 0.1);
+    for (const side of [-1, 1]) {
+      const x = cx + side * 1.24;
+      box(wood, x, 2.22, cz + 1.25, 1.14, 1.26, 0.15);
+      for (let j = 0; j < 9; j++)
+        box(
+          j % 2 ? "#fff2a2" : "#ffc448",
+          x + ((j % 3) - 1) * 0.34,
+          1.88 + Math.floor(j / 3) * 0.34,
+          cz + 1.34,
+          0.28,
+          0.28,
+          0.1,
+        );
+      box(bamboo, x, 1.52, cz + 1.71, 1.67, 0.1, 0.1);
+      for (let i = 0; i < 7; i++)
+        box(wood, x - 0.7 + i * 0.23, 1.27, cz + 1.71, 0.08, 0.55, 0.08);
+    }
+    for (let i = 0; i < 5; i++)
       box(
-        pick(["#ffa745", "#e28640", "#bf5d2f"]),
-        cx - w / 2 + j * 0.2,
-        3.04 + i * 0.16,
-        cz + d * 0.5,
-        0.18,
-        0.21,
-        0.21,
+        i % 2 ? bamboo : wood,
+        cx,
+        0.91 - i * 0.21,
+        cz + 1.98 + i * 0.27,
+        1.2,
+        0.19,
+        0.34,
       );
+    for (let i = 0; i < 13; i++) {
+      const w = 5.3 - i * 0.25,
+        d = 4.4 - i * 0.33;
+      box(
+        ["#8b4431", "#aa5032", "#ce6737"][i % 3],
+        cx,
+        3 + i * 0.16,
+        cz,
+        w,
+        0.24,
+        d,
+      );
+      for (let j = 0; j < Math.floor(w * 5); j++)
+        box(
+          pick(["#ffa745", "#e28640", "#bf5d2f"]),
+          cx - w / 2 + j * 0.2,
+          3.04 + i * 0.16,
+          cz + d * 0.5,
+          0.18,
+          0.21,
+          0.21,
+        );
+    }
+  } else {
+    // Named landmarks keep the active clearing recognizable from the same camera.
+    const backdrop = -8.4;
+    if (area === 1) {
+      for (const x of [-3.7, -1.7, 1.6]) palm(x, backdrop + Math.sin(x));
+    } else if (area === 2) {
+      for (const x of [-3.6, 0.4]) {
+        tree(x, backdrop, 3.4);
+        for (let i = 0; i < 16; i++)
+          box(
+            "#ffb527",
+            x + Math.sin(i * 4) * 1.53,
+            2.5 + rand(),
+            backdrop + 1.18 + rand() * 0.54,
+            0.18,
+            0.29,
+            0.17,
+          );
+      }
+    } else if (area === 3) {
+      box("#368e98", -1, 0.04, backdrop, 7, 0.11, 3.2);
+      for (let i = 0; i < 22; i++) {
+        const x = rand() * 6 - 4.1,
+          z = backdrop + rand() * 2.5 - 1.25;
+        box("#78bf47", x, 0.12, z, 0.6, 0.05, 0.5, 0, i);
+        if (i % 3 === 0) box("#ffbbd5", x, 0.26, z, 0.3, 0.22, 0.3, 0, i);
+      }
+    } else if (area === 4) {
+      for (let i = 0; i < 32; i++) {
+        const x = rand() * 9 - 5,
+          z = backdrop + rand() * 2 - 1;
+        const h = 2 + rand() * 3;
+        box(i % 2 ? "#76a439" : "#396937", x, h / 2, z, 0.15, h, 0.15);
+        for (let y = 0.6; y < h; y += 0.8)
+          box("#abd155", x, y, z, 0.18, 0.08, 0.18);
+        crown(x, h, z, 0.62, false, true);
+      }
+    } else if (area === 5) {
+      for (let i = 0; i < 32; i++) {
+        const x = rand() * 9 - 5,
+          z = backdrop + rand() * 2 - 1,
+          h = 1 + rand();
+        box("#447739", x, h / 2, z, 0.09, h, 0.09);
+        box("#ffb626", x, h, z, 0.59, 0.58, 0.18, 0.3);
+        box("#87431d", x, h, z + 0.11, 0.29, 0.29, 0.1, 0.3);
+      }
+    } else if (area === 6) {
+      for (const x of [-4, 0, 3]) tree(x, backdrop, 3, true);
+      for (let i = 0; i < 20; i++)
+        crown(rand() * 8 - 5, 1, backdrop + 1, 0.42, true, true);
+    } else if (area === 7) {
+      for (let i = 0; i < 36; i++)
+        crown(
+          rand() * 9 - 5,
+          rand() * 1.25,
+          backdrop + rand() * 2,
+          1,
+          false,
+          true,
+        );
+    } else {
+      for (let i = 0; i < 5; i++)
+        tree(i * 2 - 5, backdrop + Math.cos(i), 2.6 + rand(), true);
+    }
+    for (const x of [-4.05, 3.64])
+      crown(x, 0.36, 4.25, 0.53, area % 2 === 0, true);
   }
   for (let i = 0; i < 36; i++) {
     const x = i % 2 ? -6.8 - rand() * 9 : 7.4 + rand() * 9,

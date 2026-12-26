@@ -128,3 +128,37 @@ it("maps stable IDs to bounded XZ soil, independent of camera", () => {
     zoom: 0.8,
   });
 });
+
+import {
+  capacity,
+  clearings,
+  nextOpen,
+  type GardenMap,
+} from "@/features/garden/model";
+it("uses 200 independent slots, blocks scenery and skips full clearings", () => {
+  const map: GardenMap = { 0: initial };
+  expect(capacity).toBe(200);
+  expect(nextOpen(map, 0)).toBe(1);
+  expect(nextOpen(map, 8)).toBe(0);
+  expect(plant(initial, 18, "Rose", 1)).toBe(initial);
+  expect(plant(initial, 1, "Rose", 99)).toBe(initial);
+  expect(nearestBed(beds[23], 1)).toBe(-1);
+  for (const area of clearings) {
+    let local = map[area.id] ?? {};
+    for (const slot of available(local, area.id)) {
+      expect(nearestBed(beds[slot], area.id)).toBe(slot);
+      local = plant(local, slot, "Rose", area.id);
+      expect(plant(local, slot, "Tulip", area.id)).toBe(local);
+    }
+    expect(sceneFlowers(local, undefined, undefined, area.id)).toHaveLength(
+      area.slots.length,
+    );
+    map[area.id] = local;
+  }
+  expect(nextOpen(map, 0)).toBeUndefined();
+  expect(
+    Object.values(map).flatMap((section) => Object.keys(section!)),
+  ).toHaveLength(200);
+  expect(map[0]?.[0]).toBe("Lavender");
+  expect(map[1]?.[0]).toBe("Rose");
+});

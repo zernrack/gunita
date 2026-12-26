@@ -277,5 +277,43 @@ test("all species can fill the remaining spots and the demo stays bounded", asyn
   await button(page, "List spots").click();
   await expect(button(page, /available/)).toHaveCount(0);
   await expect(button(page, /^Spot .*sealed/)).toHaveCount(24);
-  await expect(button(page, "Plant a flower")).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await button(page, "Next area").click();
+  await expect(button(page, /Change garden area · Palm bend/)).toBeVisible();
+  await expect(page.getByText("24 flowers total · 0 here")).toBeVisible();
+  await expect(button(page, "Plant a flower")).toBeVisible();
+});
+
+test("switching clearings keeps distinct flowers and reset restores the whole preview", async ({
+  page,
+}) => {
+  await page.goto(preview);
+  await button(page, "Plant a flower").click();
+  await button(page, /^Rose/).click();
+  await button(page, /Change garden area/).click();
+  await expect(page.getByText(/194 open spots/)).toBeVisible();
+  await button(page, /Palm bend/).click();
+  await button(page, "List spots").click();
+  await expect(button(page, /available/)).toHaveCount(22);
+  await button(page, /Spot 1 · available/).click();
+  await button(page, "Write a note").click();
+  await page.getByLabel(/Your message/).fill("Local preview");
+  await button(page, "Plant in preview").click();
+  await expect(page.getByText(/7 flowers/)).toBeVisible();
+  await button(page, /Change garden area/).click();
+  await expect(button(page, /Palm bend/)).toContainText("21 open");
+  await button(page, /Home meadow/).click();
+  await button(page, "List spots").click();
+  await expect(button(page, /Spot 1 · Lavender/)).toBeVisible();
+  await page.keyboard.press("Escape");
+  await button(page, /Change garden area/).click();
+  await button(page, /Palm bend/).click();
+  await button(page, "List spots").click();
+  await expect(button(page, /Spot 1 · Rose/)).toBeVisible();
+  await page.keyboard.press("Escape");
+  await button(page, "Reset preview").click();
+  await button(page, "Restore sample garden").click();
+  await expect(button(page, /Change garden area · Home meadow/)).toBeVisible();
+  await button(page, /Change garden area/).click();
+  await expect(button(page, /Palm bend/)).toContainText("22 open");
 });

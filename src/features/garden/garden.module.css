@@ -340,3 +340,25 @@
     font-size: 0.8rem;
   }
 }
+
+.area {
+  min-height: 44px;
+  padding: 0 6px;
+  cursor: pointer;
+  color: var(--background);
+  line-height: 1.1;
+}
+.area span {
+  color: var(--gold);
+}
+@media (max-height: 559px) and (min-width: 560px) {
+  .header .area {
+    margin-left: 0;
+    min-width: 44px;
+    text-align: left;
+    padding: 0;
+  }
+  .header p {
+    margin-top: 0;
+  }
+}
