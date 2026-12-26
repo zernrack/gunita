@@ -12,7 +12,9 @@ In Home meadow, visit with the house button, tap the building or tap the visible
 
 ## Garden Keeper
 
-The optional Keeper name signs the fictional greeting and labels the porch button. It uses a 24-character input limit. Blank names restore “Garden Keeper”. This nickname lives only in the preview DOM state, separate from scene data and owner identity. Reset or reload clears it.
+Edit welcome note simulates an owner editing a public greeting. Type up to 300 characters, review the signed text, then choose Apply to preview. Cancel or leaving discards edits. Use default or apply blank text to restore the fictional greeting. The local preview has no real owner role. Future garden creation and edits must validate the greeting separately from sealed notes and require server authorization for changes.
+
+The optional Keeper name signs the public greeting and labels the porch button. It uses a 24-character input limit. Blank names restore “Garden Keeper”. This nickname lives only in the preview DOM state, separate from scene data and owner identity. Reset or reload clears it.
 
 The [public preset contract](../../src/features/garden/sanctuary.ts) accepts a boolean visible flag and seven allowlisted string keys. Skin selects the tone, hair selects the cut, shade selects the hair color, outfit selects the silhouette, fabric selects the clothing color, accessory selects headwear and eyewear selects optional glasses. Overalls, tunic, barong, sundress, cardigan, sailor and poncho each have distinct geometry. Caps, ribbons and berets take their color from the outfit. No gender, identity, credential or image fields. Edits are immediate and temporary. Restore sample garden returns to the default outfit, visibility and lantern.
 

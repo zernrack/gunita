@@ -21,4 +21,4 @@ After merge, the owner can rename the repository to `dearbloom` in GitHub Settin
 
 ## Decorative sanctuary
 
-Garden owns the in-memory [visit and appearance](../design/living-garden.md). The porch DOM owns fictional public copy. The single canvas receives preset IDs, local effects and visual flowers. No identity, auth data or draft crosses this boundary. Future persistence must validate approved public presets independently of owner access and preserve atomic placement uniqueness by garden, plan version, area and root. The preview adds no Worker binding, storage, API or KV cache entry.
+Garden owns the in-memory [visit and appearance](../design/living-garden.md). Garden holds the preview greeting separately from scene data. The porch DOM owns its uncommitted draft. The single canvas receives preset IDs, local effects and visual flowers. No identity, auth data or draft crosses this boundary. Future persistence must validate approved public presets independently of owner access and preserve atomic placement uniqueness by garden, plan version, area and root. The preview adds no Worker binding, storage, API or KV cache entry.

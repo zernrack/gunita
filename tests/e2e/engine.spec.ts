@@ -249,7 +249,7 @@ test("tapping the porch and editing the Keeper preserves orbit and placements", 
   await name.fill("  Tala  ");
   await button(page, "Return to porch").click();
   await expect(button(page, "Garden Keeper · Tala")).toBeVisible();
-  await button(page, "Welcome note").click();
+  await page.getByRole("button", { name: "Welcome note", exact: true }).click();
   await expect(page.getByText("— Tala")).toBeVisible();
   await button(page, "Garden Keeper · Tala").click();
   await name.fill("Ligaya");
@@ -347,4 +347,47 @@ test("porch information and presets are keyboard accessible in the simple view",
   await page.keyboard.press("Escape");
   await expect(button(page, "Visit bahay kubo")).toBeFocused();
   await expect(button(page, "Plant a flower")).toBeVisible();
+});
+
+test("welcome edits stay local, follow the Keeper name and restore the default", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto(url);
+  await ready(page);
+  const edit = button(page, "Edit welcome note");
+  const input = page.getByLabel(/Public greeting/);
+  const apply = button(page, "Apply to preview");
+  const requests: string[] = [];
+  page.on("request", (req) => {
+    if ((req.url() + (req.postData() ?? "")).includes("TuloySample"))
+      requests.push(req.method());
+  });
+  await button(page, "Visit bahay kubo").click();
+  await edit.click();
+  await input.fill("x".repeat(301));
+  await expect(input).toHaveValue("x".repeat(300));
+  await expect(page.getByText("300 / 300")).toBeVisible();
+  await input.fill("TuloySample <b>hello</b>");
+  await apply.click();
+  const greeting = page.getByText("TuloySample <b>hello</b>", { exact: true });
+  await expect(greeting).toBeVisible();
+  await button(page, "Garden Keeper").click();
+  await page.getByLabel(/Keeper name/).fill("Tala");
+  await button(page, "Return to porch").click();
+  await expect(page.getByText("— Tala")).toBeVisible();
+  await button(page, "Calendar").click();
+  await expect(greeting).toHaveCount(0);
+  await page.getByRole("button", { name: "Welcome note", exact: true }).click();
+  await edit.click();
+  await button(page, "Use default").click();
+  await button(page, "Cancel").click();
+  await button(page, "Back to garden").click();
+  await button(page, "Visit bahay kubo").click();
+  await expect(greeting).toBeVisible();
+  await edit.click();
+  await input.fill("   ");
+  await apply.click();
+  await expect(page.getByText(/Fictional greeting/)).toBeVisible();
+  expect(requests).toEqual([]);
 });

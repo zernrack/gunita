@@ -30,4 +30,4 @@ Open decisions include final artwork, crowd grouping, production placement densi
 
 ## Implemented sanctuary preview
 
-From Home meadow, Visit bahay kubo opens a fictional public greeting. View Calendar, switch the lantern or stir the silent wind chime. Garden Keeper opens temporary preset controls including visibility. Return with Escape or Back to garden. Confirming a simulated flower can trigger a celebration in any area. See [Living garden](../design/living-garden.md). None of these gestures identifies an owner or grants access.
+From Home meadow, Visit bahay kubo opens a fictional public greeting. Edit welcome note previews a signed public greeting locally until reset or reload. View Calendar, switch the lantern or stir the silent wind chime. Garden Keeper opens temporary preset controls including visibility. Return with Escape or Back to garden. Confirming a simulated flower can trigger a celebration in any area. See [Living garden](../design/living-garden.md). None of these gestures identifies an owner or grants access.

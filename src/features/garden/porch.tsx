@@ -6,6 +6,7 @@ import {
   type RefObject,
   type SetStateAction,
 } from "react";
+import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { fields, presets, isAppearance, type Sanctuary } from "./sanctuary";
@@ -20,7 +21,23 @@ const labels = {
   accessory: "Accessory",
   eyewear: "Glasses",
 };
+const limit = 300;
+const defaultGreeting =
+  "Tuloy po! I saved you a sunny spot among the flowers. Stay a little while.";
+function Greeting({ text, signature }: { text: string; signature: string }) {
+  return (
+    <p className="my-3 whitespace-pre-wrap wrap-anywhere">
+      <b>{text ? "Public greeting" : "Fictional greeting"}</b> ·{" "}
+      <bdi>{text || defaultGreeting}</bdi>
+      <span className="block">
+        — <bdi>{signature || "Garden Keeper"}</bdi>
+      </span>
+    </p>
+  );
+}
 export function Porch({
+  welcome,
+  applyWelcome,
   keeperName,
   rename,
   state,
@@ -28,6 +45,8 @@ export function Porch({
   simple,
   restore,
 }: {
+  welcome: string;
+  applyWelcome: (text: string) => void;
   keeperName: string;
   rename: (name: string) => void;
   state: Sanctuary;
@@ -36,6 +55,8 @@ export function Porch({
   restore: RefObject<HTMLButtonElement | null>;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const [draft, setDraft] = useState<string>();
+  const writing = draft !== undefined;
   const [calendar, setCalendar] = useState(false);
   const { keeper, visit, lit, chime } = state;
   const nickname = keeperName.trim();
@@ -51,7 +72,7 @@ export function Porch({
   }, [restore]);
   useEffect(() => {
     dialog.current?.querySelector("h2")?.focus();
-  }, [editing]);
+  }, [editing, writing]);
   function change(patch: Partial<Sanctuary>) {
     update((prev) => ({ ...prev, ...patch }));
   }
@@ -67,13 +88,55 @@ export function Porch({
     >
       <div className="flex items-center justify-between gap-2">
         <h2 tabIndex={-1} id="porch-heading" className="text-xl">
-          {editing ? "Garden Keeper" : "Bahay kubo"}
+          {writing ? "Welcome note" : editing ? "Garden Keeper" : "Bahay kubo"}
         </h2>
         <Button variant="ghost" onClick={leave}>
           Back to garden
         </Button>
       </div>
-      {editing ? (
+      {writing ? (
+        <>
+          <label className="block font-semibold" htmlFor="welcome-message">
+            Public greeting · Optional
+          </label>
+          <p id="welcome-help" className="my-2 text-sm">
+            Owner preview only. Everyone visiting a shared garden could read
+            this, even before New Year. Leave blank for the default.
+          </p>
+          <Textarea
+            id="welcome-message"
+            className="max-h-32"
+            aria-describedby="welcome-help welcome-count"
+            value={draft}
+            maxLength={limit}
+            onChange={(e) => setDraft(e.target.value)}
+            autoComplete="off"
+            placeholder="Tuloy po! …"
+          />
+          <div className="flex items-center justify-between">
+            <Button variant="ghost" onClick={() => setDraft("")}>
+              Use default
+            </Button>
+            <small id="welcome-count">
+              {draft.length} / {limit}
+            </small>
+          </div>
+          <div className={styles.notes}>
+            <Button variant="outline" onClick={() => setDraft(undefined)}>
+              Cancel
+            </Button>
+            <Button
+              onClick={() => {
+                applyWelcome(draft.trim());
+                setDraft(undefined);
+              }}
+            >
+              Apply to preview
+            </Button>
+          </div>
+          <Greeting text={draft.trim()} signature={nickname} />
+        </>
+      ) : editing ? (
         <>
           <label className="flex min-h-11 items-center gap-2">
             <input
@@ -142,24 +205,25 @@ export function Porch({
               Calendar
             </Button>
           </div>
-          <p aria-live="polite" className="my-3">
+          <div aria-live="polite">
             {calendar ? (
-              <>
+              <p className="my-3">
                 The door stays sealed. Only the garden owner can open memories
                 on {reveal}.
-              </>
+              </p>
             ) : (
-              <>
-                <b>Fictional greeting</b> · Tuloy po! I saved you a sunny spot
-                among the flowers. Stay a little while.
-                {nickname && (
-                  <span className="block wrap-anywhere">
-                    — <bdi>{nickname}</bdi>
-                  </span>
-                )}
-              </>
+              <Greeting text={welcome} signature={nickname} />
             )}
-          </p>
+          </div>
+          {!calendar && (
+            <Button
+              className="mb-3 w-full"
+              variant="outline"
+              onClick={() => setDraft(welcome)}
+            >
+              Edit welcome note
+            </Button>
+          )}
           <div className={styles.notes}>
             <Button
               variant="outline"

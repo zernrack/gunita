@@ -54,6 +54,7 @@ export function Garden() {
       setSanctuary((prev) => ({ ...prev, visit }));
   }
   const ready = useReady();
+  const [welcome, setWelcome] = useState("");
   const [keeperName, setKeeperName] = useState("");
   const entrance = useRef<HTMLButtonElement>(null);
   const action = useRef<HTMLButtonElement>(null);
@@ -424,6 +425,8 @@ export function Garden() {
       </div>
       {sanctuary.visit && (
         <Porch
+          welcome={welcome}
+          applyWelcome={setWelcome}
           keeperName={keeperName}
           rename={setKeeperName}
           state={sanctuary}
@@ -551,6 +554,7 @@ export function Garden() {
                   setArea(0);
                   setSanctuary(initialSanctuary);
                   setKeeperName("");
+                  setWelcome("");
                   setGarden({ 0: initial });
                   setNewSpot(undefined);
                   setNotice("Preview reset to six sample flowers.");
