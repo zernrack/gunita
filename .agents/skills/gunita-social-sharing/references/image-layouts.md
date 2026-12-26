@@ -13,3 +13,7 @@
 ## Layout contract and handoff
 
 Use the approved brand and design tokens, asset catalog, and appropriate dimensions for the assigned export. Specify safe areas, maximum text lengths/fallback behavior, font availability, and approved public content inputs. Keep example sizes as starting points, verify current target-platform constraints, inspect actual rendered output, and do not introduce file uploads or object storage. Record accepted templates and image-generation compatibility in design documentation.
+
+## Shared cache policy
+
+Cache only reviewed deterministic public sharing assets. Exclude private content and owner-specific exports from KV and other shared caches even after explicit export consent. Refresh affected public image versions after authorized changes. See `docs/architecture/cache-policy.md`.

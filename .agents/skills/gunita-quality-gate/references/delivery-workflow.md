@@ -25,3 +25,7 @@ Never claim production readiness or deployability if blocking checks, privacy re
 ## Delivery evidence
 
 Record the branch/diff review, exact checks and outcomes, any missing skills or environments, and actual PR/CI status when authorized. Use the installed `gh-axi` instructions; do not invent CLI flags or automatically merge/deploy. Note if changes are local-only. Do not include real private data or credentials in PRs or screenshots.
+
+## Shared cache policy
+
+Report dry-run scope and failures, local binding evidence, namespace isolation and any missing or unverified bindings. Record remote provisioning and deployment separately. A local simulation or argument check cannot confirm remote readiness. Never provision or deploy without separate authorization. See `docs/architecture/cache-policy.md`.

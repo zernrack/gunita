@@ -28,3 +28,7 @@ Use the installed framework's time/serialization APIs. Confirm timezone display 
 ## Single source of truth
 
 The shared baseline records the approved initial default; use the persisted UTC reveal instant and trusted server clock as the actual source of truth. Do not duplicate date literals in views or use a client countdown as access control. Link feature-specific implementation decisions to `docs/security/privacy-boundaries.md` and `docs/security/reveal-policy.md` when established.
+
+## Shared cache policy
+
+Use trusted server time and the authoritative Neon reveal instant. Verify ownership independently of public garden snapshots. Cached countdowns never control access. Keep both locked and unlocked private content outside KV, framework caches and shared responses. See `docs/architecture/cache-policy.md`.

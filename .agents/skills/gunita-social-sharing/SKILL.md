@@ -28,6 +28,7 @@ Read only the references needed for the task, starting with the indicated primar
 
 ## Shared project documents
 
+- `docs/architecture/cache-policy.md` — shared caching boundaries and verification.
 - `docs/design/brand-guidelines.md`, `docs/design/design-system.md`, `docs/design/asset-catalog.md` — actual approved identity and assets.
 - `docs/design/social-image-templates.md` — approved image layouts when implemented.
 - `docs/security/privacy-boundaries.md` — safe public data contract.

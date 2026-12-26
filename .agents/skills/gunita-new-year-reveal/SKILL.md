@@ -26,6 +26,7 @@ Read only the references needed for the task, starting with the indicated primar
 
 ## Shared project documents
 
+- `docs/architecture/cache-policy.md` — shared caching boundaries and verification.
 - `docs/standards/gunita-baseline.md` — initial season policy.
 - `docs/security/privacy-boundaries.md` and `docs/security/reveal-policy.md` — approved data/access and reveal contracts when established.
 - Existing schema and authorization services — persisted reveal timestamps and owner sessions.

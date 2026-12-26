@@ -11,3 +11,7 @@ Define an explicit allowlist of safe share-card/metadata fields (for example app
 ## Cache and data separation
 
 Build invite metadata from explicitly public fields; never serialize entire garden/flower entities. Check canonical origin, malformed slugs, private routes, query parameters and personalized content. After reveal, default public Open Graph images remain public-only. Explicit owner-selected private exports require authorization and preview/consent; do not put private content in a public metadata URL or shared cache. Reference the actual reveal and ownership policy; test both locked and unlocked public states.
+
+## Shared cache policy
+
+Only deterministic allowlisted public metadata and public assets qualify for cache review. Invalidate affected previews after authorized changes commit. Revealed messages remain private unless the authorized owner explicitly selects an export. That export remains outside shared caches. See `docs/architecture/cache-policy.md`.

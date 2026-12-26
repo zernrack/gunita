@@ -28,3 +28,7 @@ Run applicable quality gates using nonproduction data only. Report any untested 
 ## Recovery boundaries
 
 Reserve verified email for optional recovery; do not add mandatory registration. Include request enumeration, one-use atomic exchange, expiry, replay, mail delivery errors and session rotation in accepted recovery tests. Use only development/mocked mail delivery when running automated tests. Document actual providers and configuration; do not claim a live email or Turnstile check without verification.
+
+## Shared cache policy
+
+Keep recovery email, tokens, digests, and exchange state out of KV and shared caches. Use authoritative atomic consumption and bypass shared caching for recovery responses, including errors. See `docs/architecture/cache-policy.md`.

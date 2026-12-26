@@ -28,6 +28,7 @@ Read only the references needed for the task, starting with the indicated primar
 
 ## Shared project documents
 
+- `docs/architecture/cache-policy.md` — shared caching boundaries and verification.
 - `docs/architecture/system-architecture.md` — deployed/implemented versus planned components.
 - `docs/architecture/data-model.md` — actual schema contracts when available.
 - `docs/design/design-system.md` — approved UI conventions.

@@ -82,7 +82,9 @@ Tagline: Let your words bloom.
 - Use separate development, preview, and production database credentials. Never fall back to production or access production databases during development or testing.
 - Keep builds independent of live database access. Use version-controlled migrations, review generated SQL, and never rewrite previously applied migrations.
 - Use database constraints and appropriate indexes to enforce integrity and support actual query patterns. Design retryable writes to avoid duplicate contributions.
-- Use Cloudflare Workers Static Assets for bundled garden artwork. Do not introduce D1, R2, KV, Redis, Durable Objects, Queues, Cloudflare Images, or separate backend infrastructure without justification and explicit approval.
+- Neon PostgreSQL remains authoritative. Cloudflare Workers KV is approved only for the vinext persistent cache adapter and explicitly reviewed, non-sensitive public data. Treat it as disposable and eventually consistent. Isolate development, preview, and production namespaces with no production fallback.
+- Keep private messages, sender details, owner credentials, sessions, recovery tokens, personalized responses, and authorization or reveal decisions out of all shared caches. Bypass framework caching on private paths and verify every private operation against authoritative state.
+- Use Cloudflare Workers Static Assets for bundled garden artwork. Do not introduce D1, R2, Redis, Durable Objects, Queues, Cloudflare Images, or additional infrastructure without justification and explicit approval.
 - Use Resend for verified email recovery, Cloudflare Turnstile and rate limiting for abuse prevention, and Satori/Resvg for social sharing when those features are implemented.
 - Treat private flower messages, recovery tokens, and owner credentials as sensitive. Never send sealed content through HTML, RSC payloads, client props, API responses, cached previews, or scene data before authorized reveal.
 - Keep messages private to verified owners after reveal. Public invite links do not grant owner access.
@@ -136,6 +138,7 @@ Discover available project and installed skills before implementation. Activate 
 - Use `docs/standards/gunita-baseline.md` as the shared product and architecture baseline.
 - Use `docs/design/` for approved branding, design tokens, component conventions, and artwork specifications.
 - Use `docs/product/` for user journeys and product behavior.
+- Use `docs/architecture/cache-policy.md` for cache eligibility, KV isolation, invalidation, and deployment verification.
 - Use `docs/architecture/` for technical decisions and system contracts.
 - Use `docs/security/` for ownership, privacy, recovery, and reveal policies.
 - Create or update documentation only when the relevant task establishes or changes a decision. Do not introduce empty placeholders or describe unimplemented features as operational.
@@ -165,6 +168,7 @@ For applicable changes:
 - Add Vitest coverage for new business rules under `tests/unit`; isolate data used by integration and Playwright tests.
 - Test invalid inputs, authorization failures, token expiry and revocation, duplicate submissions, and abuse controls when those features are implemented.
 - Test message access immediately before, at, and after the configured reveal instant, including timezone conversion and attempts by unauthorized users.
+- Verify the vinext KV adapter and VINEXT_KV_CACHE binding, isolated local, preview, and production targets, and rejection of production fallback. Exercise hits, misses, expiry, and invalidation where applicable. Verify private responses bypass shared caches and caching never decides ownership or reveal access.
 - Check public and private response/cache boundaries. Verify that public scene data and social images contain no unauthorized private content.
 - Verify live database connectivity only against an explicitly configured nonproduction environment. Keep mock and live test results distinct.
 

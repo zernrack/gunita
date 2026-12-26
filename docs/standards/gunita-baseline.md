@@ -16,7 +16,8 @@ This document records the agreed project constraints for the six local Gunita sk
 
 - Existing foundation: Next.js App Router with vinext/Vite for Cloudflare Workers, traditional Next.js fallback, strict TypeScript, Bun, Tailwind, modular feature organization, Neon PostgreSQL, Drizzle and the Neon HTTP driver.
 - Introduce PixiJS for the 2.5D garden, Motion for DOM animation, Zustand only when shared state is justified, shadcn/ui where needed. Introduce Resend, Turnstile and Satori/Resvg only as relevant tasks implement recovery, anti-abuse and sharing.
-- No D1, R2, KV, Redis, Durable Objects or additional infrastructure without explicit approval. Use static bundled licensed/original assets. No photo-upload subsystem.
+- Neon is authoritative. Workers KV is approved only as the vinext persistent cache backend and for explicitly reviewed, non-sensitive public data. Isolate development, preview and production. Treat cache state as disposable and eventually consistent. Keep authorization, recovery, sessions and reveal decisions outside shared caches. The adapter and binding are implemented and verified locally. Remote namespace provisioning and deployment remain unverified.
+- No D1, R2, Redis, Durable Objects, Queues, Cloudflare Images or additional infrastructure without explicit approval. Use static bundled licensed/original assets. No photo-upload subsystem.
 - Keep database access, private credentials, input validation and authorization server-side. Never use production data or credentials in local tests and previews. Keep production migration/deployment actions separately authorized.
 - Public URLs, HTML/RSC, API responses, scene DTOs, logs, analytics, share images and shared caches must not leak private text, credentials or recovery tokens. Owner-only exports require explicit authorization and consent.
 - Use one canonical public/owner contract per feature; use UTC and trusted server time rather than browser clocks; use database integrity and retry-safe writes as implementation needs.
@@ -36,6 +37,7 @@ Create/update the following only when the relevant task establishes the decision
 | `docs/design/brand-guidelines.md` | Approved logo, art, palette, typography, tone | Task 2 |
 | `docs/design/design-system.md` | Token semantics, component/state conventions | Task 2 |
 | `docs/design/asset-catalog.md` | Asset paths, species/themes, source/license, dimensions and fallbacks | Tasks 2–3 |
+| `docs/architecture/cache-policy.md` | KV scope, isolation, data boundaries, deployment and verification | Task 2.1 |
 | `docs/architecture/system-architecture.md` | Actual architecture and boundaries; distinguish planned from implemented | Tasks 3–4 and later |
 | `docs/architecture/garden-engine.md` | Renderer lifecycle, model and placement decisions | Task 3 |
 | `docs/architecture/data-model.md` | Approved schema, migration and public DTO contracts | Task 4 |

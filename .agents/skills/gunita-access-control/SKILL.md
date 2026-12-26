@@ -28,6 +28,7 @@ Read only the references needed for the task, starting with the indicated primar
 
 ## Shared project documents
 
+- `docs/architecture/cache-policy.md` — shared caching boundaries and verification.
 - `docs/architecture/data-model.md` — actual schema and constraints.
 - `docs/security/privacy-boundaries.md` — approved public/private data matrix.
 - `docs/security/ownership-and-recovery.md` — approved decisions and lifecycle once relevant tasks implement them.

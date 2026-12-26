@@ -28,6 +28,7 @@ Read only the references needed for the task, starting with the indicated primar
 
 ## Shared project documents
 
+- `docs/architecture/cache-policy.md` — shared caching boundaries and verification.
 - `docs/design/brand-guidelines.md` — approved visual identity.
 - `docs/design/design-system.md` — token and reusable component conventions.
 - `docs/design/asset-catalog.md` — original/licensed assets and constraints.
