@@ -37,11 +37,7 @@ export function world(
   return { x: ((at.x + left) * 100) / f.w, y: ((at.y + top) * 100) / f.h };
 }
 
-export function camera(
-  el: HTMLDivElement,
-  layer: HTMLDivElement,
-  draw: (f: Frame) => void,
-) {
+export function camera(el: HTMLDivElement, layer: HTMLDivElement) {
   let f = frame(el.clientWidth, el.clientHeight, 1);
   function place(scale: number, point: Point, at?: Point) {
     f = frame(el.clientWidth, el.clientHeight, scale);
@@ -50,7 +46,6 @@ export function camera(
     layer.style.setProperty("--flower", f.flower + "px");
     el.dataset.zoom = String(f.scale);
     el.scrollTo(focus(f, point, at));
-    draw(f);
   }
   function zoom(by: number, at?: Point) {
     place(f.scale * by, world(f, el.scrollLeft, el.scrollTop, at), at);
@@ -58,7 +53,9 @@ export function camera(
   function center(index?: number) {
     if (index === undefined) place(1, { x: 50, y: 50 });
     else {
-      const button = layer.querySelectorAll("button")[index];
+      const button = layer.querySelector<HTMLButtonElement>(
+        `[data-index="${index}"]`,
+      );
       if (button)
         el.scrollTo(
           focus(f, {
@@ -127,14 +124,12 @@ export function camera(
   window.addEventListener("pointercancel", end, { signal });
   el.addEventListener("click", click, { capture: true, signal });
   el.addEventListener("wheel", wheel, { passive: false, signal });
-  el.addEventListener("scroll", () => draw(f), { passive: true, signal });
   const observer = new ResizeObserver(() => zoom(1));
   observer.observe(el);
   center();
   return {
     zoom,
     center,
-    refresh: () => draw(f),
     dispose() {
       events.abort();
       observer.disconnect();

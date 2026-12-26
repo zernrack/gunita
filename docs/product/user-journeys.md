@@ -5,7 +5,7 @@ The [shared baseline](../standards/dearbloom-baseline.md) defines privacy and se
 ## Implemented
 
 - **Visitor at /** reads the invitation and follows How it works or Explore the garden. The latter opens `/preview/garden`. There is no creation submission.
-- **Guest in the preview** explores six sample flowers, opens the picker, chooses a species and previews a position. List spots works with the keyboard and without a visible landscape. The composition drawer becomes a centered dialog on larger screens. An empty message or missing signature focuses the invalid field. A taken spot explains why the guest must choose another. Confirmation simulates a bloom and increments the count. Reload or reset restores the sample arrangement.
+- **Guest in the preview** orbits six sample flowers, opens the picker, chooses a species and taps a soil ring to preview a rooted model. Write a note confirms the location. Cancel clears the preview. When WebGL fails the illustrated view supports the same flow. List spots works with the keyboard and without a visible landscape. The composition drawer becomes a centered dialog on larger screens. An empty message or missing signature focuses the invalid field. A taken spot explains why the guest must choose another. Confirmation simulates a bloom and increments the count. Reload or reset restores the sample arrangement.
 - **Public inspection** shows species, count, sealed state and the date. The preview never retains message or name after submission. Its reveal label is explanatory only. No device clock can unlock a flower.
 
 ## Design study only

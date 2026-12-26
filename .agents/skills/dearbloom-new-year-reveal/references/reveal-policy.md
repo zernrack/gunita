@@ -32,3 +32,5 @@ The shared baseline records the approved initial default; use the persisted UTC 
 ## Shared cache policy
 
 Use trusted server time and the authoritative Neon reveal instant. Verify ownership independently of public garden snapshots. Cached countdowns never control access. Keep both locked and unlocked private content outside KV, framework caches and shared responses. See `docs/architecture/cache-policy.md`.
+
+Any future 3D opening animation is presentation only. The server must authorize each read independently of the renderer.

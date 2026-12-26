@@ -6,7 +6,7 @@
 2. Support click/tap with deliberate targets. Keep page scrolling usable and avoid capturing gestures outside the garden. Use DOM buttons/list or equivalent keyboard-accessible controls labeled by flower type and state. Keep selected IDs synchronized between canvas and DOM; do not emit private details as visual labels.
 3. When the task implements planting, make the server authoritative for validation, creation, and returned placement. Disable duplicate submissions and make retries safe. On success animate that returned flower once; on failure restore/retain the form and show an honest error. Never count an unconfirmed write as success. For a prototype, distinguish local simulation from persisted data.
 4. Make effects short, bounded, and interruptible. Reduced motion should use a static state change, not an alternate continuous animation. Provide pause or reduced-motion behavior for ongoing decorative motion.
-5. Dispose of owned event subscriptions, observers, tickers, timers, sprites, and renderer resources on teardown. Handle async loads completing after unmount; do not destroy textures shared with a still-mounted scene. Remove stale listeners when the input model changes.
+5. Dispose of owned event subscriptions, observers, render loops, timers, geometry, materials, textures, and renderer resources on teardown. Handle async loads completing after unmount; do not destroy textures shared with a still-mounted scene. Remove stale listeners when the input model changes.
 
 ## Performance and verification
 
@@ -18,4 +18,8 @@
 
 ## Review evidence
 
-For Task 3, record the renderer's actual initialization/disposal behavior, asset loading strategy, resize/mobile and reduced-motion evidence, fallback behavior, and representative sparse/crowded scene measurements where practical. Establish performance budgets from measured results, not arbitrary guarantees. Do not require backend features that the current task excludes. Add approved technical decisions to the system-architecture or garden-engine documentation.
+For the 3D garden, record the renderer's actual initialization/disposal behavior, asset loading strategy, resize/mobile and reduced-motion evidence, fallback behavior, and representative sparse/crowded scene measurements where practical. Establish performance budgets from measured results, not arbitrary guarantees. Do not require backend features that the current task excludes. Add approved technical decisions to the system-architecture or garden-engine documentation.
+
+## Mobile 3D review
+
+Bound pixel ratio, batch repeated geometry and profile overdraw and draw calls. Prefer vertex colors, nearest filtering and contact shadows to post-processing. Stop frames offscreen and under reduced motion. Test lost contexts, texture failure and remounts. Dispose manually owned resources and let Fiber release declarative ones. Measure empty, 10, 50, 100 and crowded fixtures. Separate desktop evidence from hardware phone results.

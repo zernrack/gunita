@@ -4,19 +4,19 @@
 
 | File                                    | Native size     | Use                                                         |
 | --------------------------------------- | --------------- | ----------------------------------------------------------- |
-| `public/art/dawn.webp`                  | 1672 × 941      | Original landscape study, superseded on home                |
-| `public/art/portrait.webp`              | 863 × 1823      | Original portrait study, superseded on home                 |
-| `public/art/clearing.webp`              | 1672 × 941      | Opaque clearing behind the scrollable garden                |
+| `docs/design/review/dawn.webp`          | 1672 × 941      | Original landscape study, superseded on home                |
+| `docs/design/review/portrait.webp`      | 863 × 1823      | Original portrait study, superseded on home                 |
+| `docs/design/review/clearing.webp`      | 1672 × 941      | Archived walkthrough clearing                               |
 | `src/app/icon.svg`                      | 20 × 20 viewBox | Transparent mark, favicon and wordmark companion            |
 | `src/features/garden/garden.module.css` | Responsive      | Radial light layer, pixel grass, shadows and planting rings |
 
 The new static scenes are original pixel artwork drawn for Dearbloom with seeded shapes, layered ridges, individually placed palms, a stilt house and flowering branches. The indexed PNGs and 16 × 16 action glyphs in `src/components/pixel-icon.tsx` use the repository MIT license. The CSS backgrounds scale with pixelated sampling. No scene script runs on the homepage.
 
-| File                         | Pixels    | Role                                           |
-| ---------------------------- | --------- | ---------------------------------------------- |
-| `public/art/valley.png`      | 480 × 300 | Wide landing scene                             |
-| `public/art/valley-tall.png` | 192 × 392 | Portrait landing scene                         |
-| `public/art/meadow.png`      | 336 × 200 | Static clearing during load and WebGL fallback |
+| File                         | Pixels    | Role                                 |
+| ---------------------------- | --------- | ------------------------------------ |
+| `public/art/valley.png`      | 480 × 300 | Wide landing scene                   |
+| `public/art/valley-tall.png` | 192 × 392 | Portrait landing scene               |
+| `public/art/meadow.png`      | 336 × 200 | Static clearing for the DOM fallback |
 
 The three original paintings were generated for this project with OpenAI image generation, then encoded locally as WebP. The portrait uses the original dawn composition as its reference. No artwork from the experience reference was imported. The icon, CSS shapes and botanical vectors were authored in this repository. Original project contributions are distributed under the repository MIT license to the extent rights apply. No exclusivity is claimed for generated artwork. Task 3 retains a flattened distant landscape and terrain. Independent warm light, sprites and foreground blades supply depth.
 
@@ -35,10 +35,16 @@ All six are original inline SVG drawings in [flower.tsx](../../src/features/gard
 | Lavender   | Peace and comfort            | Three violet spires with lilac tips            | Florets brighten from base to tip    |
 | Daisy      | Happiness and new beginnings | Slender white rays and a bright amber button   | Rays spread into a flat fan          |
 
-## Task 3 textures
+## Picker and fallback art
 
-The six original pixel SVGs in `public/art/flowers/` are `rose.svg`, `sunflower.svg`, `tulip.svg`, `sampaguita.svg`, `lavender.svg` and `daisy.svg`. Each uses an authored 24 × 32 pixel grid with a dark botanical outline and normalized stem anchor (0.5, 30/32). Draw at integer coordinates using crisp edges and nearest-neighbor sampling. The same assets appear in the picker and sealed dialog. Preserve transparent margins. The DOM garden also uses pixel sprites. If an individual image fails, its original inline drawing replaces it. Each renderer decodes one image per species and all flowers of that type reuse its texture.
+The six original pixel SVGs in `public/art/flowers/` are `rose.svg`, `sunflower.svg`, `tulip.svg`, `sampaguita.svg`, `lavender.svg` and `daisy.svg`. Each uses an authored 24 × 32 pixel grid with a dark botanical outline and normalized stem anchor (0.5, 30/32). Draw at integer coordinates using crisp edges and nearest-neighbor sampling. The same assets appear in the picker and sealed dialog. Preserve transparent margins. The DOM garden also uses pixel sprites. If an individual image fails, its original inline drawing replaces it.
 
-The original `public/art/blades.svg` is a 18 × 20 transparent tuft anchored at bottom center. These vectors use the same project license. [renderer.ts](../../src/features/garden/engine/renderer.ts) creates two 128 × 128 radial textures for light and shadow. The WebGL scene files total 479,360 bytes before transport compression, including 446,420 bytes for clearing.webp. The renderer samples the landscape to 336 × 200 once, quantizes RGB channels in steps of 16 and scales with nearest sampling. The raw RGBA scene textures occupy about 410 KiB, excluding the original decoded painting, view buffer, driver and browser overhead. All files ship via Workers Static Assets.
+The original `public/art/blades.svg` is a transparent tuft for the DOM fallback. The three WebP studies now live beside the offline walkthrough, outside Worker Static Assets. Their relative links still resolve.
 
-The shared tilt and scale bloom needs no frame sheet. Species-specific frames in the table remain proposals. Consider an atlas with padding and pivot metadata only if physical profiling warrants it. No alternate theme or new licensing claim.
+## Riverside scene
+
+All procedural art below was authored for Dearbloom under the project license. The supplied references informed detail density and camera readability only. There are no model downloads or imported game textures.
+
+- [landscape.ts](../../src/features/garden/engine/landscape.ts) builds the stepped banks, stream, house, bridge, trees, flowering shrubs and bamboo fence. Seeded texels on a 768 × 480 sRGB canvas cover a 48 × 30 ground plane with nearest filtering and no mip chain. Raw RGBA is 1,474,560 bytes before browser copies. Geometry and material color supply the remaining details.
+- [botany.ts](../../src/features/garden/engine/botany.ts) creates six opaque vertex-colored models in local Y-up units. Roots are (0, 0, 0). The sunflower head is at 1.58, daisy at 1.02 and the other stems reach 1.24. Lavender adds three spires. Shapes follow the silhouettes above. Each model merges its petals, leaves and stem for instancing. No animated texture sheets or downloaded mesh files are required.
+- [scene.tsx](../../src/features/garden/engine/scene.tsx) owns the simple ground shadow, ring highlights, daylight, fog and moving pollen. No remote assets, audio, shadow maps or compositing passes.

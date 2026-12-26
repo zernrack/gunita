@@ -23,3 +23,5 @@ For each approved flow, record actor, entry, primary action, success/failure sta
 ## Shared cache policy
 
 Future public previews may lag behind Neon. Present counts as snapshots and show planting success only after a confirmed write. Keep simulated planting labeled. Owner reveal UI must wait for fresh server authorization, regardless of cached display state. See `docs/architecture/cache-policy.md`.
+
+Keep garden controls in readable DOM type above the 3D view. Review occlusion at the orbit limits and zoom on small screens. Favor direct soil interaction with planting-only rings and a keyboard list.

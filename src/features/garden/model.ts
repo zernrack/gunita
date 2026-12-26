@@ -21,6 +21,19 @@ export const spots = [
   [60, 64],
   [72, 72],
   [82, 62],
+  // Append the house and river rows so existing keys keep their roots.
+  [22, 35],
+  [33, 35],
+  [44, 35],
+  [55, 35],
+  [66, 35],
+  [77, 35],
+  [22, 84],
+  [33, 84],
+  [44, 84],
+  [55, 84],
+  [66, 84],
+  [77, 84],
 ] as const;
 export type Planting = Partial<Record<number, Species>>;
 export const initial: Planting = {
@@ -46,9 +59,9 @@ export function plant(
 }
 export const reveal = "January 1, 2027 at midnight in Manila";
 
-// Percentages of the painted clearing. The original marker sits 5 units above the root.
+// Normalized plan retained for stable keys and the illustrated fallback.
 export type Point = { x: number; y: number };
-export type PublicFlower = Point & {
+export type PublicFlower = Ground & {
   id: string;
   species: Species;
   state: "sealed" | "ghost";
@@ -57,19 +70,13 @@ export function spritePath(name: Species) {
   return `/art/flowers/${name.toLowerCase()}.svg`;
 }
 export const clearing = {
-  version: 1,
+  version: 3,
   theme: "enchanted",
   width: 100,
   height: 100,
-  landscape: "/art/clearing.webp",
-  foreground: "/art/blades.svg",
-  meadow: { left: 18, right: 84, top: 49, bottom: 79 },
+  meadow: { left: 18, right: 84, top: 37, bottom: 92 },
   exclusions: [{ left: 18, right: 23, top: 69, bottom: 79 }],
-  effects: { lights: 7, breeze: true },
-  definitions: species.map((name) => ({
-    name,
-    src: spritePath(name),
-  })),
+  lights: 12,
   roots: spots.map(([x, y]) => ({ x, y: y + 5 })),
 } as const;
 
@@ -106,11 +113,29 @@ export function sceneFlowers(
     if (name && species.includes(name))
       result.push({
         id: String(i),
-        x,
-        y,
+        ...ground({ x, y }),
         species: name,
         state: garden[i] ? "sealed" : "ghost",
       });
   });
-  return result.sort((a, b) => a.y - b.y || Number(a.id) - Number(b.id));
+  return result.sort((a, b) => a.z - b.z || Number(a.id) - Number(b.id));
+}
+
+export type Ground = { x: number; z: number };
+export function ground({ x, y }: Point): Ground {
+  return { x: (x - 51) * 0.14, z: (y - 64) * 0.17 };
+}
+export const beds = clearing.roots.map(ground);
+export function nearestBed({ x, z }: Ground) {
+  if (!inMeadow({ x: x / 0.14 + 51, y: z / 0.17 + 64 })) return -1;
+  let nearest = -1,
+    distance = 1.25;
+  beds.forEach((bed, i) => {
+    const d = Math.hypot(bed.x - x, bed.z - z);
+    if (d < distance) {
+      nearest = i;
+      distance = d;
+    }
+  });
+  return nearest;
 }

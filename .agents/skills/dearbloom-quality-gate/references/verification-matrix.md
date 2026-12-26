@@ -31,3 +31,5 @@ Run actual scripts in the order required by AGENTS.md and package.json. A script
 ## Shared cache policy
 
 Verify kvDataAdapter() and VINEXT_KV_CACHE in Worker output. Exercise local simulation, separate preview and production IDs, and rejection of missing or equal IDs. Test hits, misses, stale reads, expiry and invalidation when applicable. Check public and private boundaries with isolated fixtures. Run both deployment dry runs from the cache policy. See `docs/architecture/cache-policy.md`.
+
+Exercise actual WebGL orbit, zoom, raycasting, validated XZ placement, context loss and DOM fallback. Inspect geometry and texture release. Check renderer isolation on home, mobile GPU costs and Worker asset delivery under vinext.

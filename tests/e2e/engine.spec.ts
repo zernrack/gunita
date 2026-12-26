@@ -7,7 +7,7 @@ const button = (page: Page, name: string | RegExp) =>
 async function ready(page: Page) {
   await expect(page.getByRole("main")).toHaveAttribute(
     "data-renderer",
-    "pixi",
+    "three",
     {
       timeout: 15000,
     },
@@ -20,8 +20,7 @@ test("WebGL survives zoom, wheel, drag from a flower, resize and recenter", asyn
 }) => {
   await page.goto(url);
   await ready(page);
-  const point = await button(page, /Spot 3 · Sunflower/).boundingBox();
-  await page.mouse.move(point!.x + 25, point!.y + 25);
+  await page.mouse.move(161, 401);
   await page.mouse.down();
   await page.mouse.move(12, 240, { steps: 5 });
   await page.mouse.up();
@@ -38,25 +37,53 @@ test("WebGL survives zoom, wheel, drag from a flower, resize and recenter", asyn
   await button(page, "Recenter").click();
   await expect(camera(page)).toHaveAttribute("data-zoom", "1");
   await expect(page.locator("canvas")).toHaveCSS("width", "667px");
-  await button(page, /Spot 3 · Sunflower/).click();
+  await page.mouse.click(304, 169);
+  await expect(page.getByRole("heading", { name: "Sunflower" })).toBeVisible();
   await expect(page.getByText("Message sealed")).toBeVisible();
+});
+test("the house and stream rows accept direct planting previews", async ({
+  page,
+}) => {
+  await page.goto(url);
+  await ready(page);
+  await button(page, "Plant a flower").click();
+  await button(page, /^Rose/).click();
+  // Outer rings in the default 390 × 844 view.
+  await page.mouse.click(97, 338);
+  await expect(page.getByRole("status")).toContainText(
+    "Rose · Spot 13 · Preview",
+  );
+  await page.mouse.click(279, 536);
+  await expect(page.getByRole("status")).toContainText(
+    "Rose · Spot 24 · Preview",
+  );
+  await button(page, "Cancel").click();
+  await expect(page.getByText(/6 flowers/)).toBeVisible();
+  await button(page, "List spots").click();
+  await expect(button(page, /available/)).toHaveCount(18);
 });
 test("WebGL ghost opens once and settles at the same root", async ({
   page,
 }) => {
   await page.goto(url);
   await ready(page);
-  await button(page, /Spot 4 · available/).click();
+  await button(page, "Plant a flower").click();
   await button(page, /^Lavender/).click();
-  await expect(page.locator("[data-ghost=true]")).toHaveCount(1);
+  await page.mouse.click(130, 580);
+  await expect(page.getByRole("status")).toContainText("Choose a glowing ring");
+  await page.mouse.click(229, 396);
+  await expect(page.getByRole("status")).toContainText("Spot 4");
+  await expect(page.locator("main[data-ghost=true]")).toHaveCount(1);
   await button(page, "Write a note").click();
   await page.getByLabel(/Your message/).fill("Sample");
   await button(page, "Plant in preview").click();
   const canvas = page.locator("canvas");
   await expect(canvas).toHaveAttribute("data-bloom", "opening");
   await expect(canvas).toHaveAttribute("data-bloom", "resting");
+  await button(page, "List spots").click();
   await expect(button(page, /Spot 4 · Lavender · sealed/)).toHaveCount(1);
-  await expect(page.locator("[data-ghost=true]")).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(page.locator("main[data-ghost=true]")).toHaveCount(0);
   await expect(page.getByText(/7 flowers/)).toBeVisible();
 });
 test("unavailable WebGL retains the interactive fallback", async ({ page }) => {
@@ -72,6 +99,7 @@ test("unavailable WebGL retains the interactive fallback", async ({ page }) => {
   });
   await page.goto(url);
   await expect(button(page, /Simple view/)).toBeVisible();
+  await button(page, "List spots").click();
   await button(page, /Spot 4 · available/).click();
   await button(page, /^Daisy/).click();
   await button(page, "Write a note").click();
@@ -83,13 +111,32 @@ test("unavailable WebGL retains the interactive fallback", async ({ page }) => {
 test("asset failure and context loss recover without losing the form", async ({
   page,
 }) => {
+  await page.addInitScript(() => {
+    const get = HTMLCanvasElement.prototype.getContext;
+
+    Object.defineProperty(HTMLCanvasElement.prototype, "getContext", {
+      value: function (type: string, ...rest: unknown[]) {
+        if (
+          type === "2d" &&
+          this.width === 768 &&
+          this.height === 480 &&
+          !document.body.dataset.retry
+        ) {
+          throw Error("texture unavailable");
+        }
+        return Reflect.apply(get, this, [type, ...rest]);
+      },
+    });
+  });
   await page.route("**/flowers/rose.svg", (r) => r.abort());
   await page.goto(url);
   await expect(button(page, /Simple view/)).toBeVisible({ timeout: 15000 });
   await expect(button(page, /Spot 8 · Rose/).locator("svg")).toBeVisible();
   await page.unroute("**/flowers/rose.svg");
+  await page.evaluate(() => (document.body.dataset.retry = "yes"));
   await button(page, /Simple view/).click();
   await ready(page);
+  await button(page, "List spots").click();
   await button(page, /Spot 4 · available/).click();
   await button(page, /^Rose/).click();
   await button(page, "Write a note").click();
@@ -123,7 +170,7 @@ test("ten visits release the canvas and keep the landing page clear", async ({
       performance
         .getEntriesByType("resource")
         .some((e) =>
-          /pixi|clearing\.webp|meadow\.png|blades\.svg|flowers\/(?!rose\.svg|sunflower\.svg|sampaguita\.svg)/.test(
+          /three|engine\/scene|meadow\.png|blades\.svg|flowers\/(?!rose\.svg|sunflower\.svg|sampaguita\.svg)/.test(
             e.name,
           ),
         ),
@@ -165,6 +212,7 @@ test("two fingers zoom without selecting a spot and reduced motion skips bloom",
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(page.getByRole("main")).toHaveAttribute("data-paused", "true");
   await button(page, "Recenter").click();
+  await button(page, "List spots").click();
   await button(page, /Spot 4 · available/).click();
   await button(page, /^Tulip/).click();
   await button(page, "Write a note").click();

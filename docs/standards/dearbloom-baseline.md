@@ -7,7 +7,7 @@ This document records the agreed project constraints for the six local Dearbloom
 - Dearbloom is a mobile-first, Filipino-inspired interactive memory garden. Tagline: Let your words bloom.
 - One primary action: plant a chosen virtual flower with a heartfelt text message. Memories, gratitude, affection, encouragement and wishes are optional prompts, not separate modules.
 - Garden creation and guest participation are account-free. Verified email is optional owner recovery only.
-- Text-only contributions can be signed or anonymous. No image/video uploads, separate mailboxes, ponds, social feeds, direct messaging, full 3D, real-time multiplayer or payments in the MVP.
+- Text-only contributions can be signed or anonymous. No image/video uploads, separate mailboxes, ponds, social feeds, direct messaging, real-time multiplayer or payments in the MVP.
 - Six initial flower choices: rose, sunflower, tulip, sampaguita, lavender and daisy.
 - Initial reveal default: January 1, 2027, 00:00 Asia/Manila, equivalent to December 31, 2026, 16:00 UTC. Store an authoritative configurable UTC timestamp for each garden. Never change existing scheduled instants silently.
 - A public invite ID is not a private credential. Only the verified, authorized garden owner may read their message contents after the reveal. Before reveal, private text is inaccessible even to the owner. Public access remains restricted to approved visual data afterward.
@@ -15,7 +15,7 @@ This document records the agreed project constraints for the six local Dearbloom
 ## Architecture and privacy boundaries
 
 - Existing foundation: Next.js App Router with vinext/Vite for Cloudflare Workers, traditional Next.js fallback, strict TypeScript, Bun, Tailwind, modular feature organization, Neon PostgreSQL, Drizzle and the Neon HTTP driver.
-- Introduce PixiJS for the 2.5D garden, Motion for DOM animation, Zustand only when shared state is justified, shadcn/ui where needed. Introduce Resend, Turnstile and Satori/Resvg only as relevant tasks implement recovery, anti-abuse and sharing.
+- Use Three.js and React Three Fiber for the bounded 3D garden with an accessible DOM fallback, Motion for DOM animation, Zustand only when shared state is justified, shadcn/ui where needed. Introduce Resend, Turnstile and Satori/Resvg only as relevant tasks implement recovery, anti-abuse and sharing.
 - Neon is authoritative. Workers KV is approved only as the vinext persistent cache backend and for explicitly reviewed, non-sensitive public data. Isolate development, preview and production. Treat cache state as disposable and eventually consistent. Keep authorization, recovery, sessions and reveal decisions outside shared caches. The adapter and binding are implemented and verified locally. Remote namespace provisioning and deployment remain unverified.
 - No D1, R2, Redis, Durable Objects, Queues, Cloudflare Images or additional infrastructure without explicit approval. Use static bundled licensed/original assets. No photo-upload subsystem.
 - Keep database access, private credentials, input validation and authorization server-side. Never use production data or credentials in local tests and previews. Keep production migration/deployment actions separately authorized.
@@ -39,7 +39,7 @@ Create/update the following only when the relevant task establishes the decision
 | `docs/design/asset-catalog.md` | Asset paths, species/themes, source/license, dimensions and fallbacks | Tasks 2–3 |
 | `docs/architecture/cache-policy.md` | KV scope, isolation, data boundaries, deployment and verification | Task 2.1 |
 | `docs/architecture/system-architecture.md` | Actual architecture and boundaries; distinguish planned from implemented | Tasks 3–4 and later |
-| `docs/architecture/garden-engine.md` | Renderer lifecycle, model and placement decisions | Task 3 |
+| `docs/architecture/garden-engine.md` | Renderer lifecycle, model and placement decisions | Task 3.2 |
 | `docs/architecture/data-model.md` | Approved schema, migration and public DTO contracts | Task 4 |
 | `docs/security/privacy-boundaries.md` | Feature-specific data allowlists and visibility rules | Tasks 4–8 and later |
 | `docs/security/ownership-and-recovery.md` | Approved session/recovery lifecycle | Tasks 5 and 10 |

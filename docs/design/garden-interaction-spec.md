@@ -1,24 +1,30 @@
 # Enchanted Garden interaction
 
-Task 3 implements a local preview at `/preview/garden`. [Engine details](../architecture/garden-engine.md) define coordinates, ownership of resources and measurements. This is a design implementation awaiting review.
+The [garden engine](../architecture/garden-engine.md) runs only on `/preview/garden`. The stack migration is approved. The riverside composition is implemented and open to review.
 
 ## Explore
 
-- Drag with a mouse or one finger inside the clearing. A six-pixel threshold separates a click from a drag. Pinch and wheel adjust zoom around the pointer between 1× and 2×. Browser Ctrl/Command zoom remains available. The zoom buttons work from the center. Recenter restores the whole starting view. Keyboard users can focus the clearing and pan with arrows, tab to individual spots, or use List spots.
-- Every spot has an HTML hit target at the projected root and a name with its number and occupancy. Free marks are raised square plus buttons. An occupied spot highlights its flower and opens only the species, sealed status and Manila date. The list also reaches flowers outside the crop. No message or sender is in the scene.
-- The preview begins with six flowers. An empty fixture has all twelve plus signs. A full fixture retains all twelve flowers and offers reset. This demo density has no bearing on future contribution limits.
+Drag horizontally to orbit or vertically to change elevation. Focus the clearing and use the arrow keys for the same movement. Wheel, pinch or use the zoom controls. Rotate garden steps through views. Recenter restores the original framing. A flower opens a sealed status sheet with species and reveal information. It never shows draft contents or an identity.
 
 ## Plant
 
-1. Choose any of the six named flowers and tap a plus, or start from a plus and choose a species. A translucent flower, dashed outline and spot number preview the position. A taken spot explains the conflict without replacing either flower. Select another open spot to move the ghost.
+1. Choose Plant a flower, then a species. Open roots gain small ground rings. Tap the soil near one or choose List spots. A smaller model and bright ring identify the proposed location. Tap elsewhere to change it. Invalid soil gives guidance. Occupied locations show the sealed dialog. Cancel drops the selection.
 2. Write a note opens the existing accessible sheet. A note needs nonblank text up to 500 UTF-16 units. Anonymous is the default. Signing requires a name of up to 48 units. Invalid fields receive focus. Escape closes and discards the draft.
-3. Plant in preview resets the fields and confirms one local species at that slot. A stem-rooted rise and tilt settles in 720ms. Count and status announce the result, including when motion is disabled. No network submission or reveal check occurs. Restore sample garden resets only this demonstration.
+3. Plant in preview clears the draft and inserts one local flower. The stem grows for 850ms, with a small overshoot. The count and live status update even with motion disabled. All 24 roots stay available for inspection when full. Reset restores six fictional entries.
 
 ## Alternative views
 
-Pause or system reduced motion stops decorative animation and skips bloom. The accessible controls, dialogs and focus restoration stay in React. During loading or failure the Task 2 DOM scene remains usable, including inline SVG flowers independent of the sprite requests. Simple view offers retry. If the painting is unavailable a green background and List spots remain. At short landscape heights the controls share compact rows so planting remains reachable.
+List spots exposes numbered locations, species and occupancy, including offscreen or overlapping flowers. It also allows choosing a root first. Keyboard users can complete the entire flow without gestures. The illustrated fallback pans instead of orbiting and retains the same picker, composition, inspection, reset and pause controls. Reduced motion skips growth and continuous movement.
 
-## Visual review
+## Expanded planting area
+
+The [phone](review/expanded390.png) and [desktop](review/expanded1440.png) captures show the two new rows. Spots 13–18 face the house and spots 19–24 face the stream. The path and fence sit beyond them. The illustrated fallback maps the extended root range into the existing meadow so the new row stays above the action bar. All twelve new ring centers were exercised in Chrome at six viewport sizes.
+
+## Review evidence before expansion
+
+The initial Lavish riverside study prompted a request for richer detail. The implementation adds layered foliage, pixel-scale ground variation, glints on the stream and hand-built botanical silhouettes. The follow-up compared [previous](review/dearbloom-scene390.png), [phone](review/river390.png), [desktop](review/river1440.png), [rotated](review/turn.png), [empty](review/density0.png) and [crowded](review/density200.png) captures. Density fixtures bypass the preview allocator for rendering measurements. See [soil](review/soil.png), [ghost](review/ghost.png), [opening](review/opening.png) and [settled](review/planted.png). Browser interaction tests independently exercise the controls.
+
+## Historical Task 3 review
 
 [Local Lavish comparison](review/pixi-lavish.jpg) used the existing Plus Jakarta Sans, ivory and green design system. Review session `14a76db0289ccf08` originally paired Task 2 captures with the smooth WebGL draft. The subsequent request for a retro pixel feel led to the latest Worker views at [390px](review/pixi-390.jpg) and [1440px](review/pixi-1440.jpg). The painting, labels and picker remain familiar. Foreground scale, ground anchors, zoom buttons and the [translucent placement](review/pixi-placement.jpg) are deliberate changes. The first landscape capture clipped the dock, so [667 × 375](review/pixi-667.jpg) now uses compact rows. Chrome captures at 320, 375 and 768px also retained the scene and controls. Physical touch ergonomics and owner approval remain unverified.
 

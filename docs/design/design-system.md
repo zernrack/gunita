@@ -22,7 +22,7 @@ Calculated sRGB contrast ratios are 11.61 for page text, 6.49 for muted dialog t
 - Display and titles use 700 weight, body text 400–500. Form inputs use 18px. Dates and supporting text are secondary to the action.
 - Use the local shadcn Radix sources in `src/components/ui`. Links navigate and buttons change state. Keep a title, description, close control and focus containment in each dialog. Use Field labels and associate errors with inputs. Escape closes the sheet and drops any draft.
 - At narrow widths, dialogs rest against the bottom with safe area padding and a scrollable 92dvh limit. At 640px they center. The picker changes from two to three columns at 480px. Portrait landing art has separate framing. Use List spots if the scene is hard to interpret or cannot load.
-- Keep transform and opacity effects bounded. The one-shot Motion bloom uses 0.72s and a slight overshoot. CSS wind and light loops reverse every 4–6s. Pause stops the loops and skips future blooms. System reduced motion disables the loops, entrance and bloom. The count and status carry the result without animation.
+- Keep transform and opacity effects bounded. Use the existing DOM scale, focus and contrast tokens over the canvas. Only the 3D scene uses reduced pixel resolution. The anchored WebGL bloom lasts 0.85s. The fallback Motion bloom uses 0.72s and a slight overshoot. CSS wind and light loops reverse every 4–6s. Pause stops the loops and skips future blooms. System reduced motion disables the loops, entrance and bloom. The count and status carry the result without animation.
 
 ## Review findings
 

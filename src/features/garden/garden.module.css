@@ -99,20 +99,12 @@
   background: radial-gradient(ellipse, #19371a9c, transparent 69%);
   bottom: -3px;
 }
-.plus {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  background: var(--primary);
-  color: var(--background);
-  border: 2px solid var(--background);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-}
-.spot:hover .plus,
-.spot:focus-visible .plus {
-  background: var(--foreground);
+.ring {
+  width: 34px;
+  height: 24px;
+  border-radius: 50%;
+  border: 3px solid var(--gold);
+  box-shadow: 0 1px 6px var(--primary);
 }
 .stem,
 .bud {
@@ -222,11 +214,13 @@
     font-size: 14px;
   }
 }
-@media (max-height: 710px) {
+@media (max-height: 710px), (max-width: 600px) {
   .tools {
     display: flex;
     top: 6.75rem;
   }
+}
+@media (max-height: 710px) {
   .dock {
     gap: 4px;
     padding-top: 2rem;
@@ -239,12 +233,8 @@
   inset: 0;
   pointer-events: none;
 }
-.garden[data-renderer="pixi"]:has(canvas) .world {
-  background: none;
-}
-.garden[data-renderer="pixi"]:has(canvas) :is(.grass, .light, .stem),
-.garden[data-renderer="pixi"]:has(canvas) .spot::before {
-  display: none;
+.canvas canvas {
+  image-rendering: pixelated;
 }
 .spot[data-ghost="true"] .stem {
   opacity: 0.65;
@@ -255,7 +245,7 @@
 .spot[data-flower="false"] {
   width: 48px;
   height: 48px;
-  translate: -50% calc(-50% - var(--flower, 66px) * 0.58);
+  translate: -50% -50%;
 }
 .load {
   position: absolute;
@@ -268,7 +258,7 @@
 .load:not(:empty):not(:has(button)) {
   padding: 8px;
 }
-@media (max-height: 710px) {
+@media (max-height: 710px), (max-width: 600px) {
   .load {
     top: 10rem;
   }
