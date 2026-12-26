@@ -9,8 +9,8 @@
 .camera {
   position: absolute;
   inset: 0;
-  overflow-x: auto;
-  overflow-y: hidden;
+  overflow: hidden;
+  touch-action: none;
   scrollbar-width: none;
   cursor: grab;
   user-select: none;
@@ -84,11 +84,11 @@
   display: grid;
   place-items: center;
   position: absolute;
-  translate: -50% -50%;
-  width: 64px;
-  height: 78px;
+  translate: -50% -94.545%;
+  width: var(--flower, 66px);
+  height: calc(var(--flower, 66px) * 110 / 84);
   border-radius: 40%;
-  touch-action: pan-x pan-y pinch-zoom;
+  touch-action: none;
 }
 .spot:before {
   position: absolute;
@@ -96,7 +96,7 @@
   width: 72px;
   height: 20px;
   background: radial-gradient(ellipse, #19371a9c, transparent 69%);
-  bottom: -5px;
+  bottom: -3px;
 }
 .plus {
   display: grid;
@@ -128,7 +128,7 @@
   animation-delay: -3s;
 }
 .bud svg {
-  width: clamp(66px, 7vw, 102px);
+  width: var(--flower, 66px);
   height: auto;
   transition: transform var(--quick);
 }
@@ -240,7 +240,131 @@
     padding-top: 2rem;
     padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
   }
-  .bud svg {
-    width: 60px;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.garden[data-renderer="pixi"]:has(canvas) .world {
+  background: none;
+}
+.garden[data-renderer="pixi"]:has(canvas) :is(.grass, .light, .stem),
+.garden[data-renderer="pixi"]:has(canvas) .spot::before {
+  display: none;
+}
+.spot[data-ghost="true"] .stem {
+  opacity: 0.65;
+}
+.spot[data-flower="true"]:hover {
+  background: #fff9ec36;
+}
+.spot[data-flower="false"] {
+  width: 48px;
+  height: 48px;
+  translate: -50% calc(-50% - var(--flower, 66px) * 0.58);
+}
+.load {
+  position: absolute;
+  left: 12px;
+  top: 7.5rem;
+  background: var(--primary);
+  border-radius: var(--radius);
+  font-size: 0.8rem;
+}
+.load:not(:empty):not(:has(button)) {
+  padding: 8px;
+}
+@media (max-height: 710px) {
+  .load {
+    top: 10rem;
   }
+}
+@media (max-height: 559px) and (min-width: 560px) {
+  .garden {
+    min-height: 320px;
+  }
+  .header {
+    padding: 6px 8px 2rem;
+  }
+  .header > div {
+    justify-content: flex-start;
+  }
+  .header h1 {
+    font-size: 1rem;
+    text-align: left;
+  }
+  .header p {
+    justify-self: start;
+    margin: 4px 0 0 52px;
+    font-size: 0.78rem;
+  }
+  .header button {
+    margin-left: auto;
+  }
+  .tools {
+    top: 6px;
+    right: 60px;
+    gap: 6px;
+  }
+  .load {
+    top: 54px;
+    right: 8px;
+    left: auto;
+  }
+  .dock {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+    gap: 0 6px;
+    padding: 24px 8px 4px;
+    font-size: 0.8rem;
+  }
+  .dock > div {
+    grid-column: 2;
+    grid-row: 1/3;
+  }
+  .dock small {
+    font-size: 0.74rem;
+  }
+  .dock button:not([data-size="icon"]) {
+    padding-inline: 12px;
+    font-size: 0.85rem;
+  }
+}
+
+/* A stepped edge keeps the scene controls legible over pixel foliage. */
+.garden [data-slot="button"],
+.plus,
+.choices button {
+  border-radius: 4px;
+  box-shadow:
+    0 0 0 2px var(--foreground),
+    0 4px 0 2px var(--foreground),
+    inset 0 -4px #153c3221;
+}
+.garden [data-slot="button"]:focus-visible,
+.choices button:focus-visible {
+  box-shadow: 0 0 0 6px white;
+}
+.garden [data-slot="button"]:active {
+  transform: translateY(2px);
+}
+.plus {
+  width: 38px;
+  height: 38px;
+  border: 2px solid var(--background);
+  background: var(--primary);
+}
+.plus svg {
+  stroke-width: 3;
+  stroke-linecap: square;
+}
+.spot,
+.spot[data-selected="true"] {
+  border-radius: 4px;
+}
+.choices img {
+  height: clamp(54px, 10dvh, 90px);
+  width: auto;
 }

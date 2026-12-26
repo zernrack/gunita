@@ -28,3 +28,71 @@ it("fills the last spot without overwriting existing flowers or retaining privat
   expect(plant(full, 1, "Daisy")).toBe(full);
   expect(Object.keys(initial)).toHaveLength(6);
 });
+
+import {
+  available,
+  atRoot,
+  clearing,
+  inMeadow,
+  sceneFlowers,
+} from "@/features/garden/model";
+import { frame, focus, world } from "@/features/garden/engine/camera";
+
+it("accepts meadow edges, rejects the foreground and snaps only to authored roots", () => {
+  expect(inMeadow({ x: 84, y: 79 })).toBe(true);
+  expect(inMeadow({ x: 18, y: 49 })).toBe(true);
+  for (const point of [
+    { x: 23, y: 69 },
+    { x: 18, y: 80 },
+    { x: NaN, y: 50 },
+    { x: Infinity, y: 64 },
+    { x: 50, y: 48 },
+  ]) {
+    expect(inMeadow(point)).toBe(false);
+    expect(atRoot(point)).toBe(-1);
+  }
+  expect(atRoot({ x: 42, y: 51 })).toBe(-1);
+  clearing.roots.forEach((p, i) => {
+    expect(atRoot(p)).toBe(i);
+    expect(inMeadow(p)).toBe(true);
+    for (const other of clearing.roots.slice(i + 1))
+      expect(Math.hypot(p.x - other.x, p.y - other.y)).toBeGreaterThan(10);
+  });
+});
+it("keeps the last free spot in stable order and declines overflow", () => {
+  let garden = initial;
+  expect(available(garden)).toEqual([1, 3, 5, 6, 8, 11]);
+  for (const i of available(garden).slice(0, -1))
+    garden = plant(garden, i, "Rose");
+  expect(available(garden)).toEqual([11]);
+  expect(available(plant(garden, 11, "Daisy"))).toEqual([]);
+});
+it("projects only allowlisted public data with stable depth and no duplicate ghost", () => {
+  const extra = {
+    ...initial,
+    signature: "private",
+    message: "draft",
+    token: "secret",
+  };
+  const scene = sceneFlowers(extra, 2, "Rose");
+  expect(scene).toEqual(sceneFlowers(initial));
+  expect(scene).toHaveLength(6);
+  expect(JSON.parse(JSON.stringify(scene))).toEqual(scene);
+  expect(sceneFlowers({}, 3, "Rose")).toEqual([
+    { id: "3", x: 55, y: 51, species: "Rose", state: "ghost" },
+  ]);
+  expect(scene.map((p) => p.y)).toEqual(
+    scene.map((p) => p.y).sort((a, b) => a - b),
+  );
+  for (const p of scene)
+    expect(Object.keys(p).sort()).toEqual(["id", "species", "state", "x", "y"]);
+});
+it("keeps the point under the lens and clamps at the world edges", () => {
+  const f = frame(390, 844, 9);
+  expect(f.scale).toBe(2);
+  expect(frame(390, 844, -1).scale).toBe(1);
+  const at = { x: 23, y: 100 };
+  const p = world(f, 120, 310, at);
+  expect(focus(f, p, at)).toEqual({ left: 120, top: 310 });
+  expect(focus(f, { x: -1, y: 120 })).toEqual({ left: 0, top: f.h - f.height });
+});

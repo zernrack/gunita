@@ -146,6 +146,7 @@ test("keyboard can plant anonymously without motion or scene artwork", async ({
     page.getByRole("dialog").getByRole("button", { name: /Spot 2/ }),
   ).toBeFocused();
   await page.keyboard.press("Enter");
+  await expect(button(page, "Write a note")).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.getByLabel(/Your message/)).toBeFocused();
   await page.keyboard.type("A fictional note");
