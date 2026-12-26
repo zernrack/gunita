@@ -14,7 +14,7 @@ Record tests and evidence covering the implemented subset; do not require code f
 
 ## Cross-reference the authoritative policies
 
-Read `docs/standards/gunita-baseline.md` for shared product/security constraints and approved task-specific documents. For authorization and reveal logic, review the access-control and new-year-reveal skill references instead of reinventing policy. Verify public/private DTO fields in tests. Report any documented policy that is not yet implemented; never rewrite the expected policy merely to make an existing implementation pass.
+Read `docs/standards/dearbloom-baseline.md` for shared product/security constraints and approved task-specific documents. For authorization and reveal logic, review the access-control and new-year-reveal skill references instead of reinventing policy. Verify public/private DTO fields in tests. Report any documented policy that is not yet implemented; never rewrite the expected policy merely to make an existing implementation pass.
 
 ## Shared cache policy
 

@@ -2,7 +2,7 @@
 
 ## Start with the existing contract
 
-Read AGENTS.md, assigned task, garden and ownership contracts, access control, server selectors/services, installed framework docs and current tests. Use `gunita-access-control` for owner authorization and `gunita-quality-gate` before handoff. Use `gunita-art-direction` and Lavish for significant reveal UI/UX changes when available.
+Read AGENTS.md, assigned task, garden and ownership contracts, access control, server selectors/services, installed framework docs and current tests. Use `dearbloom-access-control` for owner authorization and `dearbloom-quality-gate` before handoff. Use `dearbloom-art-direction` and Lavish for significant reveal UI/UX changes when available.
 
 For the initial season, the default is January 1, 2027, 00:00 Asia/Manila (December 31, 2026, 16:00 UTC). Resolve a configured local time and IANA timezone into an unambiguous server-side UTC instant; don't scatter date literals through UI or assume the viewer's timezone. Preserve an existing configurable schedule. If a timezone/date feature is requested, validate supported zones, resolve ambiguous/nonexistent local times according to a documented policy, and test conversion. Do not automatically change existing gardens' stored reveal times.
 

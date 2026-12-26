@@ -11,7 +11,7 @@
 
 ## Deliver for a design task
 
-Provide the accepted visual direction and rationale; reusable token/component proposals or implemented sources where requested; key screen/state coverage; visual review findings and screenshots/prototype links if available; original asset requirements; and explicit unresolved design decisions. Report Lavish use accurately. Run or request `gunita-quality-gate` for implementation changes when available. Do not begin garden-engine or database work just because it is implied by the prototype.
+Provide the accepted visual direction and rationale; reusable token/component proposals or implemented sources where requested; key screen/state coverage; visual review findings and screenshots/prototype links if available; original asset requirements; and explicit unresolved design decisions. Report Lavish use accurately. Run or request `dearbloom-quality-gate` for implementation changes when available. Do not begin garden-engine or database work just because it is implied by the prototype.
 
 ## Evidence and handoff
 

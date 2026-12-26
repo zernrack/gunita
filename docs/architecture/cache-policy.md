@@ -1,4 +1,4 @@
-# Gunita cache policy
+# Dearbloom cache policy
 
 Task 2.1 configures and locally verifies the vinext KV adapter. No remote namespace, Git connection, deployed binding, propagation time or deployment was verified. No garden data cache has been implemented.
 

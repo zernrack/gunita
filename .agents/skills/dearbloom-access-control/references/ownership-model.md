@@ -6,7 +6,7 @@ Read AGENTS.md, the assigned task, existing schema/migrations, server services, 
 
 Model three distinct actors: public/guest, authorized garden owner, and the trusted server. A public garden slug or flower ID identifies an object; it never proves ownership. Anonymous sender choice affects display only, not validation or abuse enforcement.
 
-Use the existing Neon/Drizzle server-only data layer and Cloudflare Workers runtime. Keep secrets, private payloads and storage operations outside Client Components. Keep API/route handlers thin; validate with Zod and delegate policy to server services/selectors. Use `gunita-new-year-reveal` when message retrieval is involved and `gunita-quality-gate` for code changes.
+Use the existing Neon/Drizzle server-only data layer and Cloudflare Workers runtime. Keep secrets, private payloads and storage operations outside Client Components. Keep API/route handlers thin; validate with Zod and delegate policy to server services/selectors. Use `dearbloom-new-year-reveal` when message retrieval is involved and `dearbloom-quality-gate` for code changes.
 
 ## Public contributions and deletion
 

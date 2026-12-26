@@ -1,13 +1,13 @@
 ---
-name: gunita-quality-gate
-description: Validate Gunita application changes before handoff using sequential Bun lint, formatting, Vitest, Playwright, Next.js and vinext builds, type checking, security and privacy checks, Neon environment isolation, mobile rendering verification, and authorized GH AXI pull request and CI workflows. Use for every Gunita application code change, regression investigation, release-readiness review, or task delivery.
+name: dearbloom-quality-gate
+description: Validate Dearbloom application changes before handoff using sequential Bun lint, formatting, Vitest, Playwright, Next.js and vinext builds, type checking, security and privacy checks, Neon environment isolation, mobile rendering verification, and authorized GH AXI pull request and CI workflows. Use for every Dearbloom application code change, regression investigation, release-readiness review, or task delivery.
 ---
 
-# Gunita Quality Gate
+# Dearbloom Quality Gate
 
 ## Start here
 
-Read the nearest AGENTS.md, assigned task, current implementation and the relevant sections of the shared baseline at `docs/standards/gunita-baseline.md` (paths from the repository root). Treat approved documentation, code contracts, and tests as sources of truth; disclose discrepancies. Follow task scope and security rules.
+Read the nearest AGENTS.md, assigned task, current implementation and the relevant sections of the shared baseline at `docs/standards/dearbloom-baseline.md` (paths from the repository root). Treat approved documentation, code contracts, and tests as sources of truth; disclose discrepancies. Follow task scope and security rules.
 
 ## Workflow
 

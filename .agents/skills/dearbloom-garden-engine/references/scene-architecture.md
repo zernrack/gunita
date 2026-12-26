@@ -4,7 +4,7 @@
 
 Read AGENTS.md, task scope, accepted art-direction decisions, relevant source/tests, and package.json. Check the installed PixiJS version and its documentation before using APIs; do not assume APIs across major versions. Use the existing Next.js App Router / vinext + Vite / Cloudflare Workers setup and Bun. Use PixiJS for the 2.5D environment, Motion for surrounding DOM interactions, and Zustand only if meaningful shared client state requires it.
 
-Use `gunita-art-direction` and discover `lavish` (using the `lavish-axi` CLI) for significant visual or interaction changes. Do not replace the approved identity. If engine-only task scope does not include persistence or real submission, keep fixtures clearly marked as simulations.
+Use `dearbloom-art-direction` and discover `lavish` (using the `lavish-axi` CLI) for significant visual or interaction changes. Do not replace the approved identity. If engine-only task scope does not include persistence or real submission, keep fixtures clearly marked as simulations.
 
 ## Rendering architecture
 
@@ -16,7 +16,7 @@ Use `gunita-art-direction` and discover `lavish` (using the `lavish-axi` CLI) fo
 
 ## Scene contract
 
-Use a small serializable public view model rather than database entities. Establish renderer initialization, resize, update and disposal boundaries. Treat existing implementation and PixiJS version documentation as authoritative; do not introduce APIs or runtime dependencies based on old examples. Use `gunita-art-direction` and the official `lavish` skill (CLI `lavish-axi`) for significant interaction changes.
+Use a small serializable public view model rather than database entities. Establish renderer initialization, resize, update and disposal boundaries. Treat existing implementation and PixiJS version documentation as authoritative; do not introduce APIs or runtime dependencies based on old examples. Use `dearbloom-art-direction` and the official `lavish` skill (CLI `lavish-axi`) for significant interaction changes.
 
 ## Shared cache policy
 

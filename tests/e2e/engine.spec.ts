@@ -135,7 +135,7 @@ test("ten visits release the canvas and keep the landing page clear", async ({
       .first()
       .click();
     await ready(page);
-    await page.getByRole("link", { name: "Back to Gunita" }).click();
+    await page.getByRole("link", { name: "Back to Dearbloom" }).click();
     await expect(page.locator("canvas")).toHaveCount(0);
   }
   expect(errors).toEqual([]);

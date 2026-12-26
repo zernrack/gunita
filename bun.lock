@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "gunita",
+      "name": "dearbloom",
       "dependencies": {
         "@fontsource-variable/pixelify-sans": "^6.0.0",
         "@fontsource-variable/plus-jakarta-sans": "^6.0.0",

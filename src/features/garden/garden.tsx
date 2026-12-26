@@ -125,7 +125,7 @@ export function Garden() {
       <div className={styles.header}>
         <div className="flex items-center justify-between gap-2">
           <Button variant="secondary" size="icon" asChild>
-            <Link href="/" aria-label="Back to Gunita">
+            <Link href="/" aria-label="Back to Dearbloom">
               <PixelIcon name="back" aria-hidden />
             </Link>
           </Button>

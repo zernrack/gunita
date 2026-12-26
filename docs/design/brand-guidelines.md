@@ -1,4 +1,4 @@
-# Gunita · Enchanted Garden
+# Dearbloom · Enchanted Garden
 
 The requested pixel-art revision extends the garden style to both public routes. Specific artwork and typography are implemented choices pending review.
 
@@ -6,11 +6,11 @@ The requested pixel-art revision extends the garden style to both public routes.
 
 Start with a place someone might remember. The low sun, roof of a bahay kubo, terraced hills, palms and bougainvillea frame a clear patch of sky. The same landscape appears closer in the planting scene. Keep the open lawn easy to read. Use stepped botanical silhouettes, layered greens, warm edges and a small amount of movement. Avoid decorative panels over the sky.
 
-The first thing to read is “Let your words bloom.” The first thing to do is explore. Place the flower mark beside the Gunita wordmark in the sky. Reserve the deep green and warm ivory pair for reading and actions. Rose emphasizes a single word, marigold marks the planting action and quieter sage separates supporting details. See [design system](design-system.md) for exact values.
+The first thing to read is “Let your words bloom.” The first thing to do is explore. Place the flower mark beside the Dearbloom wordmark in the sky. Reserve the deep green and warm ivory pair for reading and actions. Rose emphasizes a single word, marigold marks the planting action and quieter sage separates supporting details. See [design system](design-system.md) for exact values.
 
 ## Signature
 
-Use the five-petal flower, golden center and paired leaves in `src/app/icon.svg`. Keep its aspect ratio, with clear space of at least a petal around the lockup. Use the mark alone for browser icons. At page scale use the compact, tightly spaced Pixelify Sans 700 wordmark from `src/app/home.module.css`. Keep Gunita in title case and untranslated. Keep the signature away from textured branches.
+Use the five-petal flower, golden center and paired leaves in `src/app/icon.svg`. Keep its aspect ratio, with clear space of at least a petal around the lockup. Use the mark alone for browser icons. At page scale use the compact, tightly spaced Pixelify Sans 700 wordmark from `src/app/home.module.css`. Keep Dearbloom in title case and untranslated. Keep the signature away from textured branches.
 
 Use locally bundled Pixelify Sans throughout with Plus Jakarta Sans as a glyph fallback. Set “bloom.” upright in rose with a light offset shadow. Custom 16 × 16 pixel icons indicate actions. The original filled flower illustrations represent the botanical choices. Keep the names visible in the picker and attach text to icon-only actions for assistive technology.
 

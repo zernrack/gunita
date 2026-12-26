@@ -16,9 +16,9 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 <!-- END:nextjs-agent-upgrade -->
 
-# Gunita Contributor Guide
+# Dearbloom Contributor Guide
 
-Gunita is a mobile-first, Filipino-inspired memory garden where hosts invite loved ones to plant virtual flowers containing sealed, heartfelt text messages. The garden owner opens the messages on New Year's Day.
+Dearbloom is a mobile-first, Filipino-inspired memory garden where hosts invite loved ones to plant virtual flowers containing sealed, heartfelt text messages. The garden owner opens the messages on New Year's Day.
 
 Tagline: Let your words bloom.
 
@@ -52,7 +52,7 @@ Tagline: Let your words bloom.
 ## UI, UX, and Art Direction
 
 - Prioritize small touchscreens while supporting desktop layouts.
-- Maintain a warm, nostalgic, magical, calm, and distinctly Filipino visual identity. Gunita should feel emotionally meaningful, not like a complex gardening simulator.
+- Maintain a warm, nostalgic, magical, calm, and distinctly Filipino visual identity. Dearbloom should feel emotionally meaningful, not like a complex gardening simulator.
 - Make the garden the focal point. Keep creation, flower selection, message composition, planting, and reveal simple to understand.
 - Preserve the established design system, typography, and visual language. Avoid unnecessary redesigns.
 - Use Kunchen Lavish (skill: `lavish`, CLI: `lavish-axi`) for significant UI/UX design, prototyping, and implementation review when available. Treat Lavish as a development tool, not a runtime dependency.
@@ -60,7 +60,7 @@ Tagline: Let your words bloom.
 - Maintain keyboard operation, visible focus, descriptive labels, readable contrast, and reduced-motion support.
 - Provide meaningful loading, empty, success, and error states. Provide accessible alternatives to canvas-only interactions.
 - Keep the landing page lightweight and free of unnecessary canvas initialization or remote font downloads.
-- Use original or appropriately licensed flower illustrations, textures, fonts, and decorative assets. Do not reproduce Ornami's distinctive artwork or reuse assets unless authorized and suitable for Gunita.
+- Use original or appropriately licensed flower illustrations, textures, fonts, and decorative assets. Do not reproduce Ornami's distinctive artwork or reuse assets unless authorized and suitable for Dearbloom.
 
 ## 2.5D Garden Development
 
@@ -73,7 +73,7 @@ Tagline: Let your words bloom.
 - Respect reduced-motion preferences and provide controls for nonessential ongoing animation where appropriate.
 - Do not send private messages, sender identities that should remain sealed, or owner credentials in public scene data.
 - Ensure crowded gardens remain usable and performant; do not render an unlimited number of expensive effects at once.
-- Follow the `gunita-garden-engine` skill when available.
+- Follow the `dearbloom-garden-engine` skill when available.
 
 ## Database, Infrastructure, and Security
 
@@ -107,12 +107,12 @@ Discover available project and installed skills before implementation. Activate 
 | UI components and theming                   | shadcn                             |
 | Accessibility and UX review                 | web-design-guidelines              |
 | Visual design and significant UI/UX changes | lavish (CLI: lavish-axi)           |
-| Gunita art direction                        | gunita-art-direction               |
-| PixiJS garden rendering and interactions    | gunita-garden-engine               |
-| Ownership and recovery                      | gunita-access-control              |
-| New Year's message reveal                   | gunita-new-year-reveal             |
-| Social sharing and image export             | gunita-social-sharing              |
-| Code validation and delivery                | gunita-quality-gate                |
+| Dearbloom art direction                     | dearbloom-art-direction            |
+| PixiJS garden rendering and interactions    | dearbloom-garden-engine            |
+| Ownership and recovery                      | dearbloom-access-control           |
+| New Year's message reveal                   | dearbloom-new-year-reveal          |
+| Social sharing and image export             | dearbloom-social-sharing           |
+| Code validation and delivery                | dearbloom-quality-gate             |
 | Explicit vinext migration                   | migrate-to-vinext                  |
 | Cloudflare infrastructure                   | Relevant Cloudflare skills         |
 | Neon and Drizzle                            | Relevant installed database skills |
@@ -123,7 +123,7 @@ Discover available project and installed skills before implementation. Activate 
 - Select skills automatically according to their descriptions, availability, and task scope.
 - Prefer project-specific conventions over generic skill guidance, subject to user instructions and security requirements.
 - Avoid loading unrelated or overlapping skills unnecessarily.
-- Activate `gunita-quality-gate` for all application code changes when available. If it does not exist, run the verification procedures in this guide directly.
+- Activate `dearbloom-quality-gate` for all application code changes when available. If it does not exist, run the verification procedures in this guide directly.
 - Use the `lavish` skill (CLI: `lavish-axi`) for significant UI/UX changes when available, including new screens, the design system, garden and flower interactions, or major animations. Prototype or review the design, implement it within the existing architecture, and review the result on mobile and desktop. Routine backend and minor nonvisual fixes do not require Lavish.
 - Use `gh-axi` for supported GitHub operations when available, including PR inspection, authorized PR creation or updates, diff review, and CI verification. Local Git commands remain suitable for local repository inspection and commits.
 - Never perform an unrelated migration simply because a migration skill is installed.
@@ -135,7 +135,7 @@ Discover available project and installed skills before implementation. Activate 
 - Discover project-local skills under `.agents/skills/`.
 - Read the relevant `SKILL.md` and follow its reference routing before implementation.
 - Load specialized files under each skill's `references/` directory only when relevant to the assigned task.
-- Use `docs/standards/gunita-baseline.md` as the shared product and architecture baseline.
+- Use `docs/standards/dearbloom-baseline.md` as the shared product and architecture baseline.
 - Use `docs/design/` for approved branding, design tokens, component conventions, and artwork specifications.
 - Use `docs/product/` for user journeys and product behavior.
 - Use `docs/architecture/cache-policy.md` for cache eligibility, KV isolation, invalidation, and deployment verification.

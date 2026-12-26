@@ -39,7 +39,15 @@ for (const [width, height] of [
   test(`landing and garden fit ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.goto("/");
-    await expect(page).toHaveTitle("Gunita");
+    await expect(page).toHaveTitle("Dearbloom");
+    await expect(page.getByText("Dearbloom", { exact: true })).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "How Dearbloom works" }),
+    ).toBeVisible();
+    await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute(
+      "content",
+      "Dearbloom",
+    );
     await expect(
       page.getByRole("heading", { name: "Let your words bloom." }),
     ).toBeVisible();
@@ -62,6 +70,7 @@ for (const [width, height] of [
       .first()
       .click();
     await expect(page).toHaveURL(/preview\/garden$/);
+    await expect(page).toHaveTitle("Garden preview | Dearbloom");
     await expect(page.getByText(/6 flowers/)).toBeVisible();
     await fits(page);
     await expect(button(page, "Plant a flower")).toBeInViewport({ ratio: 1 });

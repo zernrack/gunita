@@ -14,7 +14,7 @@
 - Pause or reduce background/offscreen work; update only when needed where the design permits, and avoid unnecessary polling. Use measurements rather than claiming a fixed device FPS target without testing. A low-powered touchscreen may need fewer effects or a lighter fallback.
 - Test narrow portrait, typical mobile, landscape/resize, desktop, empty/sparse/crowded gardens, asset failure, viewport changes, navigation/remount, touch and keyboard selection, duplicate/retry behavior, and reduced motion. Observe actual rendering when available.
 - Add focused pure-function tests for placement/DTO boundaries and lifecycle behavior where feasible. Assert public data has no unauthorized private fields, even after the reveal time; the owner-only message path is separate. Do not treat client countdowns or selection events as authorization.
-- Run `gunita-quality-gate` if available. Report observed limitations such as untested mobile hardware, untested WebGL fallback, or unavailable integration; do not claim validation from code inspection alone.
+- Run `dearbloom-quality-gate` if available. Report observed limitations such as untested mobile hardware, untested WebGL fallback, or unavailable integration; do not claim validation from code inspection alone.
 
 ## Review evidence
 
