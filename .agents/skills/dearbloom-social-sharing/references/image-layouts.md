@@ -17,3 +17,5 @@ Use the approved brand and design tokens, asset catalog, and appropriate dimensi
 ## Shared cache policy
 
 Cache only reviewed deterministic public sharing assets. Exclude private content and owner-specific exports from KV and other shared caches even after explicit export consent. Refresh affected public image versions after authorized changes. See `docs/architecture/cache-policy.md`.
+
+A future 3D garden image may depict allowlisted public geometry and flowers. Exclude owner overlays, identities and private text from the public render path.

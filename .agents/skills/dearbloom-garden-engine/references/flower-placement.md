@@ -16,3 +16,7 @@ Document world-space coordinate units, supported species and themes, valid bound
 ## Shared cache policy
 
 Neon transactions own placements and counts. Render the newly confirmed placement from the write result without waiting for KV convergence. If public snapshot caching is added, invalidate affected views after commit and prevent stale reads from undoing the confirmed state. See `docs/architecture/cache-policy.md`.
+
+## Ground interaction
+
+Use the versioned XZ plan in [the garden contract](../../../../docs/architecture/garden-engine.md). Map validated roots to terrain height Y. Raycast against flower volumes before intersecting soil, reject paths and occupied beds, and break ties by authored order. Drag, pinch and cancellation never confirm a tap. Keep List spots equivalent to direct selection. Show rings only during planting.

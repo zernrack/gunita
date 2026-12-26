@@ -32,7 +32,7 @@ Tagline: Let your words bloom.
 - Enforce ownership verification and New Year's Day message restrictions on the server. Only authorized owners may read unlocked messages.
 - For the initial 2027 season, default to January 1, 2027, at midnight in Asia/Manila. Keep the reveal instant configurable, store it in UTC, and compare it with trusted server time.
 - Keep previews honest. Do not present unfinished functionality, simulated submissions, or placeholder data as operational.
-- Do not introduce uploads, albums, traditional user accounts, separate mailboxes, wishing ponds, social feeds, direct messaging, real-time multiplayer, payments, or full 3D environments within the MVP.
+- Do not introduce uploads, albums, traditional user accounts, separate mailboxes, wishing ponds, social feeds, direct messaging, real-time multiplayer, payments, avatars, or unrelated game mechanics within the MVP.
 - Implement only the requested task scope. Do not prematurely introduce persistence, recovery, or other future functionality.
 
 ## Architecture and Style
@@ -62,14 +62,14 @@ Tagline: Let your words bloom.
 - Keep the landing page lightweight and free of unnecessary canvas initialization or remote font downloads.
 - Use original or appropriately licensed flower illustrations, textures, fonts, and decorative assets. Do not reproduce Ornami's distinctive artwork or reuse assets unless authorized and suitable for Dearbloom.
 
-## 2.5D Garden Development
+## 3D Retro Garden Development
 
-- Use PixiJS for the interactive illustrated garden. Do not introduce Three.js or a full 3D framework without explicit approval.
+- Use Three.js and React Three Fiber for the interactive garden. Use Drei only for a justified need. Render original low-poly geometry with pixel-art-inspired textures. Keep DOM typography crisp.
 - Load the garden renderer only on routes and experiences that need it. Initialize browser-dependent rendering in focused Client Components.
-- Keep scene rendering, animation, placement configuration, and business rules separate. Keep flower types, public placement data, and themes serializable.
-- Prefer reusable sprites, texture atlases where useful, efficient asset loading, and bounded particle effects. Optimize for small screens and mobile GPU performance.
-- Dispose of owned textures, event listeners, animation loops, and renderer resources when scenes are destroyed.
-- Provide touch-friendly selection, keyboard-accessible alternatives, and a usable fallback when the renderer is unavailable.
+- Keep scene rendering, bounded orbit controls, animation, deterministic world coordinates, validated XZ ground-plane placement, and business rules separate. Keep flower types, public placement data, and themes serializable.
+- Prefer instanced geometry, shared materials, efficient asset loading, and bounded particle effects. Optimize for small screens and mobile GPU performance.
+- Dispose of owned geometry, materials, textures, event listeners, animation loops, and renderer resources when scenes are destroyed.
+- Provide touch-friendly selection, keyboard-accessible DOM controls and a non-WebGL fallback.
 - Respect reduced-motion preferences and provide controls for nonessential ongoing animation where appropriate.
 - Do not send private messages, sender identities that should remain sealed, or owner credentials in public scene data.
 - Ensure crowded gardens remain usable and performant; do not render an unlimited number of expensive effects at once.
@@ -108,7 +108,7 @@ Discover available project and installed skills before implementation. Activate 
 | Accessibility and UX review                 | web-design-guidelines              |
 | Visual design and significant UI/UX changes | lavish (CLI: lavish-axi)           |
 | Dearbloom art direction                     | dearbloom-art-direction            |
-| PixiJS garden rendering and interactions    | dearbloom-garden-engine            |
+| 3D garden rendering and interactions        | dearbloom-garden-engine            |
 | Ownership and recovery                      | dearbloom-access-control           |
 | New Year's message reveal                   | dearbloom-new-year-reveal          |
 | Social sharing and image export             | dearbloom-social-sharing           |
@@ -163,7 +163,7 @@ Use the actual scripts in package.json. Run required checks sequentially; in par
 For applicable changes:
 
 - Review mobile and desktop layouts. Verify keyboard navigation, visible focus, touch targets, and reduced-motion behavior.
-- Review PixiJS scene initialization, teardown, mobile rendering performance, and fallback behavior.
+- Verify real WebGL rendering, raycasting, camera bounds, resource teardown, mobile performance and fallback behavior. Check route isolation and static asset loading in both Next.js and the vinext Worker build.
 - Exercise the Workers runtime preview when modifying runtime behavior and the relevant environment is available and authorized.
 - Add Vitest coverage for new business rules under `tests/unit`; isolate data used by integration and Playwright tests.
 - Test invalid inputs, authorization failures, token expiry and revocation, duplicate submissions, and abuse controls when those features are implemented.

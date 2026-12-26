@@ -4,7 +4,7 @@ The requested pixel-art revision extends the garden style to both public routes.
 
 ## A garden at first light
 
-Start with a place someone might remember. The low sun, roof of a bahay kubo, terraced hills, palms and bougainvillea frame a clear patch of sky. The same landscape appears closer in the planting scene. Keep the open lawn easy to read. Use stepped botanical silhouettes, layered greens, warm edges and a small amount of movement. Avoid decorative panels over the sky.
+Start with a place someone might remember. The low sun, roof of a bahay kubo, terraced hills, palms and bougainvillea frame a clear patch of sky. In the 3D garden, look down through flowering trees toward bamboo fences, a nipa house and a stream. Use clusters of highlights, thin vines, textured paths and small wildflowers to vary the scale of detail. Contrast the six readable botanical silhouettes against a lighter lawn. Keep the open lawn easy to read. Use stepped botanical silhouettes, layered greens, warm edges and a small amount of movement. Avoid decorative panels over the sky.
 
 The first thing to read is “Let your words bloom.” The first thing to do is explore. Place the flower mark beside the Dearbloom wordmark in the sky. Reserve the deep green and warm ivory pair for reading and actions. Rose emphasizes a single word, marigold marks the planting action and quieter sage separates supporting details. See [design system](design-system.md) for exact values.
 

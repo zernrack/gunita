@@ -29,3 +29,5 @@ Record the branch/diff review, exact checks and outcomes, any missing skills or 
 ## Shared cache policy
 
 Report dry-run scope and failures, local binding evidence, namespace isolation and any missing or unverified bindings. Record remote provisioning and deployment separately. A local simulation or argument check cannot confirm remote readiness. Never provision or deploy without separate authorization. See `docs/architecture/cache-policy.md`.
+
+Audit removed renderer imports, dependencies and unused assets. Report actual WebGL, fallback and device coverage separately. Include before/after, camera and planting evidence and measured payloads.

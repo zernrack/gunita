@@ -19,3 +19,5 @@ Keep one server authorization path for each private read and mutation. Public gu
 ## Shared cache policy
 
 Check authoritative server state on every private operation. Public IDs never authorize private reads. Keep ownership decisions out of KV and bypass framework and shared HTTP caching for all owner responses. See `docs/architecture/cache-policy.md`.
+
+A 3D visual ID and raycast hit identify only a public object. Neither grants access to an owner operation.

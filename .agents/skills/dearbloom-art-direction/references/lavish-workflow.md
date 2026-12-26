@@ -16,3 +16,5 @@ Provide the accepted visual direction and rationale; reusable token/component pr
 ## Evidence and handoff
 
 Resolve the actual installed skill name `lavish` and its CLI `lavish-axi` using local documentation; aliases may exist in other harnesses. Store approved design decisions in project documentation, and record the prototype/review location if available. Compare the implemented landing page with the prototype at narrow mobile and desktop sizes. Document differences, accessibility failures, and unresolved creative decisions rather than assuming a concept is approved. Never install a runtime review tool.
+
+Compare real mobile and desktop captures in Lavish. Include empty and populated scenes, different camera angles and bloom frames. Verify camera and placement interactively in a WebGL browser.
