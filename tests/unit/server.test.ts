@@ -13,7 +13,7 @@ vi.mock("drizzle-orm/neon-http", () => ({ drizzle: vi.fn(() => "database") }));
 const development = {
   APP_ENV: "development",
   APP_URL: "http://localhost:3001",
-  DATABASE_URL: "postgresql://tester@dev.invalid/gunita",
+  DATABASE_URL: "postgresql://tester@dev.invalid/dearbloom",
 };
 
 afterEach(() => {
@@ -57,7 +57,7 @@ it.each(["development", "preview"])(
 it("passes each runtime's own HTTP client to Drizzle", () => {
   expect(createDb(development)).toBe("database");
   expect(neon).toHaveBeenCalledWith(development.DATABASE_URL);
-  const preview = "postgres://tester@preview.invalid/gunita";
+  const preview = "postgres://tester@preview.invalid/dearbloom";
   createDb({ ...development, APP_ENV: "preview", DATABASE_URL: preview });
   expect(neon).toHaveBeenLastCalledWith(preview);
   expect(drizzle).toHaveBeenCalledWith("http-client");

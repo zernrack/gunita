@@ -1,13 +1,13 @@
 ---
-name: gunita-social-sharing
-description: Design and implement privacy-safe social sharing for Gunita, including public garden invite URLs, native share and copy-link fallback, Open Graph metadata, story-ready Satori/Resvg images, accessible download flows, asset licensing and Cloudflare Workers compatibility. Use for share cards, previews, story exports, metadata, sharing bugs, and privacy review of generated images; not public message disclosure.
+name: dearbloom-social-sharing
+description: Design and implement privacy-safe social sharing for Dearbloom, including public garden invite URLs, native share and copy-link fallback, Open Graph metadata, story-ready Satori/Resvg images, accessible download flows, asset licensing and Cloudflare Workers compatibility. Use for share cards, previews, story exports, metadata, sharing bugs, and privacy review of generated images; not public message disclosure.
 ---
 
-# Gunita Social Sharing
+# Dearbloom Social Sharing
 
 ## Start here
 
-Read the nearest AGENTS.md, assigned task, current implementation and the relevant sections of the shared baseline at `docs/standards/gunita-baseline.md` (paths from the repository root). Treat approved documentation, code contracts, and tests as sources of truth; disclose discrepancies. Follow task scope and security rules.
+Read the nearest AGENTS.md, assigned task, current implementation and the relevant sections of the shared baseline at `docs/standards/dearbloom-baseline.md` (paths from the repository root). Treat approved documentation, code contracts, and tests as sources of truth; disclose discrepancies. Follow task scope and security rules.
 
 ## Workflow
 
@@ -15,7 +15,7 @@ Read the nearest AGENTS.md, assigned task, current implementation and the releva
 2. Read metadata-policy first; define an allowlisted public share model and canonical public URL.
 3. Use sharing-workflow for native share, clipboard and accessible download fallbacks.
 4. Read image-layouts for Satori/Resvg exports only when in scope; preserve original/licensed assets and Workers compatibility.
-5. Use `gunita-art-direction` and Lavish for major visual changes; verify private/public boundaries with access-control/reveal and `gunita-quality-gate`.
+5. Use `dearbloom-art-direction` and Lavish for major visual changes; verify private/public boundaries with access-control/reveal and `dearbloom-quality-gate`.
 6. Inspect real generated images and report platform/format limitations without claiming platform posting.
 
 ## Reference routing

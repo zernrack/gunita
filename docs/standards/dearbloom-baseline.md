@@ -1,10 +1,10 @@
-# Gunita — Shared Development Baseline
+# Dearbloom — Shared Development Baseline
 
-This document records the agreed project constraints for the six local Gunita skills. It is not an implementation status report, launch approval, legal privacy notice, or substitute for AGENTS.md. Follow explicit task scope; if project rules, source contracts and documents conflict, report and resolve the discrepancy instead of silently changing the rules.
+This document records the agreed project constraints for the six local Dearbloom skills. It is not an implementation status report, launch approval, legal privacy notice, or substitute for AGENTS.md. Follow explicit task scope; if project rules, source contracts and documents conflict, report and resolve the discrepancy instead of silently changing the rules.
 
 ## Stable product constraints
 
-- Gunita is a mobile-first, Filipino-inspired interactive memory garden. Tagline: Let your words bloom.
+- Dearbloom is a mobile-first, Filipino-inspired interactive memory garden. Tagline: Let your words bloom.
 - One primary action: plant a chosen virtual flower with a heartfelt text message. Memories, gratitude, affection, encouragement and wishes are optional prompts, not separate modules.
 - Garden creation and guest participation are account-free. Verified email is optional owner recovery only.
 - Text-only contributions can be signed or anonymous. No image/video uploads, separate mailboxes, ponds, social feeds, direct messaging, full 3D, real-time multiplayer or payments in the MVP.

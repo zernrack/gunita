@@ -20,7 +20,7 @@ export default function Home() {
     <main className="flex flex-col text-center">
       <section className={styles.dawn}>
         <div className={styles.wordmark} translate="no">
-          Gunita
+          Dearbloom
         </div>
         <h1>
           Let your words <br />
@@ -42,7 +42,7 @@ export default function Home() {
         id="how"
         className="mx-auto flex max-w-5xl flex-col items-center gap-9 px-6 py-16 sm:py-24"
       >
-        <h2 className="text-4xl sm:text-5xl">How Gunita works</h2>
+        <h2 className="text-4xl sm:text-5xl">How Dearbloom works</h2>
         <ol className={`${styles.steps} grid gap-8 sm:grid-cols-3`}>
           {(
             [

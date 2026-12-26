@@ -1,4 +1,4 @@
-# Gunita cache policy
+# Dearbloom cache policy
 
 Task 2.1 configures and locally verifies the vinext KV adapter. No remote namespace, Git connection, deployed binding, propagation time or deployment was verified. No garden data cache has been implemented.
 
@@ -58,14 +58,14 @@ All previews using the preview ID share that namespace. For isolation between in
 These steps require separate authorization. Connecting Git or saving a new Worker can start a build and publish code. Ensure the intended branch contains this change first.
 
 1. In the intended Cloudflare account open **Storage & databases → Workers KV → Create instance**. Create `gunita-cache-preview` and `gunita-cache-production` separately. Copy each namespace ID from the KV list and compare against its label. Reuse only verified dedicated namespaces. Leave development local. See [KV setup](https://developers.cloudflare.com/kv/get-started/).
-2. In **Workers & Pages**, select **Create application → GitHub** for a new Worker, or **gunita → Settings → Builds → Connect** for an existing one. Authorize the Cloudflare Workers & Pages GitHub app for `zernrack/gunita` and select that repository. Use Workers, not Pages. Retain the existing cf configuration. Decline any generated Wrangler migration.
-3. In build settings set the values below. Under **Build variables and secrets** supply both IDs for both build targets. Set `BUN_VERSION=1.5.0` and `NODE_VERSION=26.15.1` to match local verification, subject to availability on the selected build image. cf requires Node 22.19.0 or later. Use Bun for installation with the committed bun.lock. Let bunx honor the Node shebang. Never add `--bun`, production Neon credentials or a custom domain.
+2. In **Workers & Pages**, select **Create application → GitHub** for a new Worker, or **dearbloom → Settings → Builds → Connect** for an existing one. Authorize the Cloudflare Workers & Pages GitHub app for `zernrack/gunita` and select that repository. Use Workers, not Pages. Retain the existing cf configuration. Decline any generated Wrangler migration.
+3. In build settings set the values below. Under **Build variables and secrets** set both `GUNITA_KV_PREVIEW_ID` and `GUNITA_KV_PRODUCTION_ID` separately in **Production** and **Previews Base**. The preview build compares the two IDs and binds only the preview namespace. Runtime variables cannot satisfy this build check. [Existing branch previews](https://developers.cloudflare.com/workers/ci-cd/builds/api-reference/) may retain an earlier copy of the base settings. Check the branch’s own build variables and update them before retrying. Set `BUN_VERSION=1.5.0` and `NODE_VERSION=26.15.1` to match local verification, subject to availability on the selected build image. cf requires Node 22.19.0 or later. Use Bun for installation with the committed bun.lock. Let bunx honor the Node shebang. Never add `--bun`, production Neon credentials or a custom domain.
 4. Under **Settings → Build → Branch control** enable Preview Builds and verify the production branch is main. Restrict builds to trusted sources. The build token needs access to deploy the intended Worker and reference the chosen namespaces. Do not place credentials in the repository. Stop before authorizing any automatic deployment unless the rollout has been approved.
 5. After a separately authorized preview, inspect its effective bindings and build log. Confirm the preview ID, static assets and route behavior before permitting production. Verify the production ID separately. If the Dashboard cannot set build variables before initial publication, leave deployment disabled until configured.
 
 | Workers Builds setting | Value                                    |
 | ---------------------- | ---------------------------------------- |
-| Worker                 | gunita                                   |
+| Worker                 | dearbloom                                |
 | Root                   | /                                        |
 | Production branch      | main                                     |
 | Build command          | Leave empty. cf delegates the Vite build |

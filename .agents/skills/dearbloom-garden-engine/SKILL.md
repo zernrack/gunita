@@ -1,22 +1,22 @@
 ---
-name: gunita-garden-engine
-description: Implement and review Gunita's interactive 2.5D PixiJS memory garden, including client-side renderer lifecycle, original flower sprites, themes, deterministic flower placement, planting feedback, hit testing, touch and keyboard access, mobile performance, cleanup, fallback views, and private/public scene boundaries. Use for garden scenes, flower rendering, animations, resizing, interaction or performance bugs, and Task 3 or later garden tasks.
+name: dearbloom-garden-engine
+description: Implement and review Dearbloom's interactive 2.5D PixiJS memory garden, including client-side renderer lifecycle, original flower sprites, themes, deterministic flower placement, planting feedback, hit testing, touch and keyboard access, mobile performance, cleanup, fallback views, and private/public scene boundaries. Use for garden scenes, flower rendering, animations, resizing, interaction or performance bugs, and Task 3 or later garden tasks.
 ---
 
-# Gunita Garden Engine
+# Dearbloom Garden Engine
 
 ## Start here
 
-Read the nearest AGENTS.md, assigned task, current implementation and the relevant sections of the shared baseline at `docs/standards/gunita-baseline.md` (paths from the repository root). Treat approved documentation, code contracts, and tests as sources of truth; disclose discrepancies. Follow task scope and security rules.
+Read the nearest AGENTS.md, assigned task, current implementation and the relevant sections of the shared baseline at `docs/standards/dearbloom-baseline.md` (paths from the repository root). Treat approved documentation, code contracts, and tests as sources of truth; disclose discrepancies. Follow task scope and security rules.
 
 ## Workflow
 
 1. Inspect current scene/configuration, approved art, framework and PixiJS version; keep the renderer out of unrelated routes.
-2. Use `gunita-art-direction` and the `lavish` skill (CLI `lavish-axi`) for major visual and interaction changes.
+2. Use `dearbloom-art-direction` and the `lavish` skill (CLI `lavish-axi`) for major visual and interaction changes.
 3. Read scene-architecture and flower-placement for model boundaries; keep public DTOs free of private fields.
 4. Read rendering-performance for lifecycle, mobile/keyboard interaction, reduced motion and resource budgets.
 5. Implement only the requested renderer behavior; distinguish fixtures from persisted submissions.
-6. Exercise actual rendering, add focused placement/lifecycle tests and use `gunita-quality-gate`.
+6. Exercise actual rendering, add focused placement/lifecycle tests and use `dearbloom-quality-gate`.
 
 ## Reference routing
 

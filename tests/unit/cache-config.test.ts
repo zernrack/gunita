@@ -35,15 +35,19 @@ it("keeps preview builds isolated even in Vite production mode", () => {
 });
 
 it.each([
-  [undefined, "production"],
-  ["preview", undefined],
-  ["  ", "production"],
-  ["SAME", "same"],
-])("rejects missing or shared namespaces (%s, %s)", (preview, production) => {
-  vi.stubEnv("WORKERS_CI", "1");
-  vi.stubEnv("WORKERS_CI_BRANCH", "main");
-  vi.stubEnv("GUNITA_KV_PREVIEW_ID", preview);
-  vi.stubEnv("GUNITA_KV_PRODUCTION_ID", production);
-  expect(() => binding(true)).toThrow(/distinct/);
-  expect(() => binding()).toThrow(/distinct/);
-});
+  [undefined, "production", "GUNITA_KV_PREVIEW_ID"],
+  ["preview", undefined, "GUNITA_KV_PRODUCTION_ID"],
+  ["  ", "production", "GUNITA_KV_PREVIEW_ID"],
+  [undefined, undefined, "GUNITA_KV_PREVIEW_ID, GUNITA_KV_PRODUCTION_ID"],
+  ["SAME", "same", "Set distinct"],
+] as const)(
+  "rejects missing or shared namespaces (%s, %s)",
+  (preview, production, error) => {
+    vi.stubEnv("WORKERS_CI", "1");
+    vi.stubEnv("WORKERS_CI_BRANCH", "main");
+    vi.stubEnv("GUNITA_KV_PREVIEW_ID", preview);
+    vi.stubEnv("GUNITA_KV_PRODUCTION_ID", production);
+    expect(() => binding(true)).toThrow(error);
+    expect(() => binding()).toThrow(error);
+  },
+);

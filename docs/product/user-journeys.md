@@ -1,6 +1,6 @@
-# Gunita journeys
+# Dearbloom journeys
 
-The [shared baseline](../standards/gunita-baseline.md) defines privacy and season boundaries. The only application routes delivered here are the landing page and the local garden simulation. The design study is fictional and carries no launch or owner approval.
+The [shared baseline](../standards/dearbloom-baseline.md) defines privacy and season boundaries. The only application routes delivered here are the landing page and the local garden simulation. The design study is fictional and carries no launch or owner approval.
 
 ## Implemented
 

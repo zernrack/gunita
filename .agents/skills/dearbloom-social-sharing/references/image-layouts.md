@@ -2,7 +2,7 @@
 
 ## Social images and metadata
 
-- Use established Gunita tokens, typography, and original/appropriately licensed botanical assets. Prefer the visual garden and a readable, brief CTA. Avoid fabricating contribution totals or representing placeholder content as real.
+- Use established Dearbloom tokens, typography, and original/appropriately licensed botanical assets. Prefer the visual garden and a readable, brief CTA. Avoid fabricating contribution totals or representing placeholder content as real.
 - Prepare a portrait story composition at 1080 x 1920 as an initial design size, if requested; keep important text and CTA comfortably inside safe margins for platform overlays. For link previews, use a landscape composition such as 1200 x 630 if the target flow requires it. Verify current target requirements rather than promising universal automatic cropping.
 - Use Satori + an appropriate Resvg renderer when required by the task. Check current package/API support on vinext and Workers, including WASM initialization, fonts, asset resolution and output limits. Avoid assuming native binaries or browser DOM APIs are available in the Worker.
 - Bundle approved fonts/assets and avoid runtime fetches to untrusted user-supplied URLs. Handle long labels, multilingual text, missing glyphs, fallback fonts, emoji/rendering limitations, and user-controlled text safely. Do not render HTML from visitors.

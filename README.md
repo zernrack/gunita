@@ -1,8 +1,10 @@
-# Gunita
+# Dearbloom
 
 **Let your words bloom.**
 
-Gunita is a mobile-first, Filipino-inspired memory garden. The planned experience lets someone share a garden link without registering. Visitors plant flowers containing text messages for the owner to read on New Year's Day. The landing page links to an interactive Enchanted Garden preview at `/preview/garden`. It discards drafts and resets on reload. Creation and owner access remain design studies. See [journeys](docs/product/user-journeys.md) and the [garden specification](docs/design/garden-interaction-spec.md).
+Dearbloom is a mobile-first, Filipino-inspired memory garden. The planned experience lets someone share a garden link without registering. Visitors plant flowers containing text messages for the owner to read on New Year's Day. The landing page links to an interactive Enchanted Garden preview at `/preview/garden`. It discards drafts and resets on reload. Creation and owner access remain design studies. See [journeys](docs/product/user-journeys.md) and the [garden specification](docs/design/garden-interaction-spec.md).
+
+See [naming and deployment compatibility](docs/architecture/system-architecture.md#naming-and-deployment-compatibility) before changing repository or Worker settings.
 
 ## Get started
 

@@ -1,13 +1,13 @@
 ---
-name: gunita-art-direction
-description: Design and review Gunita's mobile-first Filipino-inspired memory garden with Kunchen Lavish, including visual identity, tokens, original botanical assets, themes, responsive screens, flower selection, planting and reveal interaction prototypes, accessibility, and implementation review. Use for Gunita branding, design system, new screens, substantial visual changes, or Task 2; not routine backend work.
+name: dearbloom-art-direction
+description: Design and review Dearbloom's mobile-first Filipino-inspired memory garden with Kunchen Lavish, including visual identity, tokens, original botanical assets, themes, responsive screens, flower selection, planting and reveal interaction prototypes, accessibility, and implementation review. Use for Dearbloom branding, design system, new screens, substantial visual changes, or Task 2; not routine backend work.
 ---
 
-# Gunita Art Direction
+# Dearbloom Art Direction
 
 ## Start here
 
-Read the nearest AGENTS.md, assigned task, current implementation and the relevant sections of the shared baseline at `docs/standards/gunita-baseline.md` (paths from the repository root). Treat approved documentation, code contracts, and tests as sources of truth; disclose discrepancies. Follow task scope and security rules.
+Read the nearest AGENTS.md, assigned task, current implementation and the relevant sections of the shared baseline at `docs/standards/dearbloom-baseline.md` (paths from the repository root). Treat approved documentation, code contracts, and tests as sources of truth; disclose discrepancies. Follow task scope and security rules.
 
 ## Workflow
 
@@ -15,7 +15,7 @@ Read the nearest AGENTS.md, assigned task, current implementation and the releva
 2. Discover the installed `lavish` skill (CLI: `lavish-axi`) and follow its instructions for significant visual work; report unavailability.
 3. Read visual-language and screen-patterns references; select/extend shared tokens and accessible patterns.
 4. Prototype the requested flow with fictional, clearly labeled content; implement only the assigned scope.
-5. Review mobile/desktop rendering, reduced motion and keyboard behavior. Use `gunita-quality-gate` for application changes.
+5. Review mobile/desktop rendering, reduced motion and keyboard behavior. Use `dearbloom-quality-gate` for application changes.
 6. Record approved decisions, prototype evidence, asset requirements and unresolved choices.
 
 ## Reference routing

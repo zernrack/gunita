@@ -21,11 +21,16 @@ function cacheBinding({ isPreview, mode }: ConfigContext) {
 
   const previewId = process.env.GUNITA_KV_PREVIEW_ID?.trim();
   const productionId = process.env.GUNITA_KV_PRODUCTION_ID?.trim();
-  if (
-    !previewId ||
-    !productionId ||
-    previewId.toLowerCase() === productionId.toLowerCase()
-  ) {
+  if (!previewId || !productionId) {
+    const missing = [
+      !previewId && "GUNITA_KV_PREVIEW_ID",
+      !productionId && "GUNITA_KV_PRODUCTION_ID",
+    ].filter(Boolean);
+    throw new Error(
+      `Missing or blank ${preview ? "preview" : "production"} build variables: ${missing.join(", ")}. Check Build variables and secrets for this target.`,
+    );
+  }
+  if (previewId.toLowerCase() === productionId.toLowerCase()) {
     throw new Error(
       "Set distinct GUNITA_KV_PREVIEW_ID and GUNITA_KV_PRODUCTION_ID build variables.",
     );
@@ -35,7 +40,7 @@ function cacheBinding({ isPreview, mode }: ConfigContext) {
 
 export default defineConfig((context) => ({
   worker: defineWorker({
-    name: "gunita",
+    name: "dearbloom",
     entrypoint: "vinext/server/fetch-handler",
     compatibilityDate: "2026-12-25",
     assets: {
