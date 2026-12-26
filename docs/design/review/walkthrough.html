@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>Gunita • Enchanted Garden</title>
+  <style>
+    @import "../../../node_modules/@fontsource-variable/plus-jakarta-sans/index.css";
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #fcf7e9;
+      color: #183f34;
+      font:
+        16px/1.45 "Plus Jakarta Sans Variable",
+        system-ui;
+      margin: auto;
+      max-width: 1480px;
+      padding: 18px;
+    }
+    header,
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    header {
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    strong,
+    h1,
+    h2 {
+      font-family: inherit;
+      line-height: 1.05;
+    }
+    strong {
+      font-size: 30px;
+    }
+    h1 {
+      font-size: clamp(40px, 7vw, 88px);
+      font-weight: 500;
+      letter-spacing: -0.055em;
+      margin: 0;
+    }
+    h2 {
+      font-size: 29px;
+      margin: 0;
+    }
+    em {
+      color: #a33a4c;
+    }
+    button,
+    input,
+    textarea,
+    select {
+      border: 1px solid #809389;
+      padding: 11px 16px;
+      border-radius: 24px;
+      font: inherit;
+      color: inherit;
+      background: #fffcf3;
+      max-width: 100%;
+    }
+    button,
+    select {
+      cursor: pointer;
+    }
+    button:hover,
+    button:first-of-type {
+      background: #174f3f;
+      color: white;
+    }
+    label {
+      display: grid;
+      gap: 6px;
+      margin-block: 14px;
+    }
+    textarea,
+    input {
+      border-radius: 10px;
+      width: 100%;
+    }
+    main {
+      margin: 20px auto 0;
+      min-height: 700px;
+      border-radius: 28px;
+      display: grid;
+      place-items: center;
+      background: #b5dbc6 url(../../../public/art/clearing.webp) center/cover;
+      padding: 18px;
+      container-type: inline-size;
+      text-align: center;
+    }
+    main[data-home] {
+      background-image: url(../../../public/art/dawn.webp);
+      align-items: start;
+      padding-top: 76px;
+    }
+    article {
+      width: min(100%, 425px);
+      padding: 24px;
+      background: #fffaf0;
+      box-shadow: 0 8px 30px #163c3540;
+      border-radius: 24px;
+      overflow-wrap: anywhere;
+    }
+    main button {
+      margin: 4px;
+    }
+    main.phone {
+      max-width: 375px;
+      min-height: 760px;
+    }
+    main.phone[data-home] {
+      background-image: url(../../../public/art/portrait.webp);
+      padding-top: 150px;
+    }
+    main.phone h1 {
+      font-size: 49px;
+    }
+    aside {
+      background: #fffcf3;
+      padding: 12px;
+      border-radius: 16px;
+    }
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: start;
+      gap: 12px;
+    }
+    img {
+      max-width: 100%;
+      width: 65%;
+    }
+    img:nth-child(even) {
+      width: 28%;
+    }
+    .story {
+      background:
+        linear-gradient(#fff1, #fff8),
+        url(../../../public/art/portrait.webp) center/cover;
+      aspect-ratio: 9/16;
+      width: 175px;
+      margin: auto;
+      padding-top: 60px;
+    }
+  </style>
+  <header>
+    <strong>Gunita</strong> Enchanted Garden · Fictional design study · No live
+    actions <button id="width">Switch to mobile</button>
+  </header>
+  <nav>
+    <select aria-label="Design state" id="states"></select
+    ><button id="next">Next state →</button>
+  </nav>
+  <main></main>
+  <script>
+    const pages = {
+      Landing: [
+        "Let your words<br><em>bloom.</em>",
+        "Plant a message for someone you love.<br>They’ll open it on New Year’s Day.",
+        "Explore the garden",
+        "Public garden",
+      ],
+      Create: [
+        "Name your garden",
+        '<label>Public garden name<input value="Lola’s garden"></label>Enchanted Garden · No account needed.<p>Anyone with your link can see the flowers. Only you can open their notes after midnight.</p>',
+        "Preview invitation",
+        "Invitation",
+      ],
+      Invitation: [
+        "Come plant a memory",
+        "Lola’s garden · Public invite<br>gunita.example/g/ilaw",
+        "Copy link · demo",
+        "Copy confirmation",
+      ],
+      "Copy confirmation": [
+        "Link copied · sample",
+        "Only the public address would be copied. No clipboard access in this study.",
+        "Preview story",
+        "Story layout",
+      ],
+      "Story layout": [
+        "Story concept",
+        '<div class="story">Gunita<br><b>Lola’s garden</b><br>Plant a memory<br>Jan 1, 2027</div>Layout only · No export',
+        "Visit garden",
+        "Public garden",
+      ],
+      "Public garden": [
+        "Lola’s garden",
+        "6 flowers · Notes sealed until Jan 1, 2027<br>Only the owner can read them.",
+        "Plant a flower",
+        "Flower choice",
+      ],
+      Empty: [
+        "Lola’s garden",
+        "0 flowers · Be the first to leave a wish.",
+        "Plant a flower",
+        "Flower choice",
+      ],
+      Crowded: [
+        "Lola’s garden",
+        "120 sealed flowers · Showing group 1 of 10",
+        "Next group",
+        "Group 2",
+      ],
+      "Group 2": [
+        "Flowers 13–24",
+        "Daisy · Rose · Tulip · 9 more<br>All sealed for the owner.",
+        "Find a spot",
+        "Flower choice",
+      ],
+      "Flower choice": [
+        "Choose a flower",
+        "<label>Flower<select><option>Rose · Love</option><option>Sunflower · Hope</option><option>Tulip · Admiration</option><option>Sampaguita · Remembrance</option><option>Lavender · Peace</option><option>Daisy · Joy</option></select></label>",
+        "Choose a spot",
+        "Place",
+      ],
+      Place: [
+        "A sunny spot",
+        "Clearing · Spot 4",
+        "Write a message",
+        "Compose",
+      ],
+      Compose: [
+        "Leave a wish",
+        "<label>Fictional message<textarea>Salamat for the slow mornings.</textarea></label><label>Signature<select><option>Anonymous</option><option>Signed · Lu</option></select></label>",
+        "Simulate failure",
+        "Failure",
+      ],
+      Validation: [
+        "A few words first",
+        "Write a message before planting.",
+        "Edit",
+        "Compose",
+      ],
+      Failure: [
+        "Your flower is waiting",
+        "Couldn’t plant this time. Your draft is still here.",
+        "Try again",
+        "Success",
+      ],
+      Success: [
+        "A new flower",
+        "7 flowers · Your note is sealed.",
+        "Back to garden",
+        "Public garden",
+      ],
+      Locked: [
+        "Still sealed",
+        "Your messages open January 1, 2027 at midnight in Manila.",
+        "View reveal study",
+        "New Year",
+      ],
+      "New Year": [
+        "Manigong Bagong Taon!",
+        "Your garden has bloomed. Owner verification required.",
+        "View authorized example",
+        "Authorized reading",
+      ],
+      "Authorized reading": [
+        "A rose for you",
+        "“Salamat for the slow mornings.”<br>Fictional owner view only",
+        "Next example",
+        "Unauthorized",
+      ],
+      Unauthorized: [
+        "Private messages",
+        "Only the garden owner can open these notes.",
+        "Public view",
+        "Public garden",
+      ],
+      Loading: ["Checking access…", "Your notes are still sealed."],
+      Unavailable: [
+        "Garden unavailable",
+        "Please try again in a moment.",
+        "Try again",
+        "Loading",
+      ],
+    };
+    const names = Object.keys(pages),
+      menu = document.querySelector("select"),
+      stage = document.querySelector("main");
+    for (const name of names) menu.add(new Option(name, name));
+    function show(key) {
+      menu.value = key;
+      let [title, copy, action, to] = pages[key],
+        home = key === "Landing",
+        tag = home ? "section" : "article",
+        h = home ? "h1" : "h2";
+      stage.toggleAttribute("data-home", home);
+      stage.innerHTML =
+        "<" +
+        tag +
+        "><" +
+        h +
+        ">" +
+        title +
+        "</" +
+        h +
+        "><p>" +
+        copy +
+        "</p>" +
+        (action ? "<button>" + action + "</button>" : "") +
+        "</" +
+        tag +
+        ">";
+      if (action) stage.querySelector("button").onclick = () => show(to);
+    }
+    menu.onchange = () => show(menu.value);
+    document.querySelector("#next").onclick = () =>
+      show(names[(menu.selectedIndex + 1) % names.length]);
+    document.querySelector("#width").onclick = (e) => {
+      e.target.textContent = stage.classList.toggle("phone")
+        ? "Switch to desktop"
+        : "Switch to mobile";
+    };
+    show("Landing");
+  </script>
+</html>

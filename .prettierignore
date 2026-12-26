@@ -10,3 +10,6 @@ playwright-report
 test-results
 next-env.d.ts
 drizzle
+# Installed skill bundles and the shared reference snapshot
+.agents/skills
+docs/standards/gunita-baseline.md

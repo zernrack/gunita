@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+<path fill="#164e3c" d="M24 47Q5 46 3 31Q17 31 23 42V25H26V41Q33 29 46 30Q44 45 24 47"/>
+<g fill="#b83e54"><path id="p" d="M24 18C6 7 23 -7 29 5Q32 11 24 18"/><use href="#p" transform="rotate(72 24 18)"/><use href="#p" transform="rotate(144 24 18)"/><use href="#p" transform="rotate(216 24 18)"/><use href="#p" transform="rotate(288 24 18)"/></g><circle fill="#ffcb65" cx="24" cy="18" r="5"/></svg>

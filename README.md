@@ -2,7 +2,7 @@
 
 **Let your words bloom.**
 
-Gunita is a mobile-first, Filipino-inspired memory garden. The planned experience lets someone share a garden link without registering. Visitors plant flowers containing text messages for the owner to read on New Year's Day. This repository currently serves a placeholder and provides development infrastructure.
+Gunita is a mobile-first, Filipino-inspired memory garden. The planned experience lets someone share a garden link without registering. Visitors plant flowers containing text messages for the owner to read on New Year's Day. The landing page links to an interactive Enchanted Garden preview at `/preview/garden`. It discards drafts and resets on reload. Creation and owner access remain design studies. See [journeys](docs/product/user-journeys.md) and the [garden specification](docs/design/garden-interaction-spec.md).
 
 ## Get started
 
@@ -15,7 +15,7 @@ bun run dev:vinext
 
 Open [localhost:3001](http://localhost:3001). The homepage and builds work without credentials. For the original Next.js toolchain, run `bun run dev` and open [localhost:3000](http://localhost:3000).
 
-The application uses Next.js App Router, strict TypeScript and Tailwind CSS. vinext and Vite target Cloudflare Workers. The existing Cloudflare configuration uses only static assets. Leave vinext prerendering, CDN and data cache adapters, and image optimization unset. Vite uses PostCSS for Tailwind. Next.js uses its Turbopack rule and may statically render the placeholder independently.
+The application uses Next.js App Router, strict TypeScript and Tailwind CSS. vinext and Vite target Cloudflare Workers. The existing Cloudflare configuration uses only static assets. Leave vinext prerendering, CDN and data cache adapters, and image optimization unset. Vite uses PostCSS for Tailwind. Next.js uses its Turbopack rule and may statically render the landing page independently.
 
 ## Environment and Neon isolation
 
@@ -56,8 +56,8 @@ Use `bun run` before each script name. In particular, `bun run test` invokes Vit
 | typecheck                                | Generate Next.js route types and run TypeScript                     |
 | lint                                     | Run ESLint                                                          |
 | format / format:check                    | Write formatting or check it with Prettier                          |
-| test / test:e2e                          | Run unit tests or the mobile homepage smoke test                    |
+| test / test:e2e                          | Run unit tests or the mobile and desktop garden tests               |
 | db:generate / db:migrate                 | Generate SQL or apply reviewed development migrations               |
 | deploy:vinext                            | Existing remote deployment script. Excluded from local verification |
 
-Run typecheck, lint, format:check and test before both builds. For browser tests, install Chromium once with `bunx --no-install playwright install chromium`, then run `bun run test:e2e`. Alternatively use `PLAYWRIGHT_CHANNEL=chrome bun run test:e2e` with installed Chrome. Playwright starts vinext on port 3199 and checks the title, headline, tagline and computed Tailwind style. No test needs a database.
+Run lint, format:check, test, test:e2e, build, build:vinext and typecheck sequentially. For browser tests, install Chromium once with `bunx --no-install playwright install chromium`, then run `bun run test:e2e`. Alternatively use `PLAYWRIGHT_CHANNEL=chrome bun run test:e2e` with installed Chrome. Playwright starts vinext on port 3199 and checks responsive layouts, placement, draft privacy, keyboard interaction and reduced motion. No test needs a database.

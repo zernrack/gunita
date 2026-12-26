@@ -13,9 +13,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="bg-white font-sans text-zinc-900 antialiased">
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
