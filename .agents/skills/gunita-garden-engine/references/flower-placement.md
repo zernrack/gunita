@@ -12,3 +12,7 @@ Define a public renderer DTO separately from contribution storage. For example, 
 ## Placement requirements
 
 Document world-space coordinate units, supported species and themes, valid bounds/obstacles, stable ordering and collision fallback, deterministic allocation strategy, and the server's authoritative placement result when persistence exists. Write pure placement tests with seeded or fixed inputs, including invalid coordinates, near-capacity conditions and repeated renders. Do not invent a persisted schema or capacity cap until the assigned implementation approves it. Reference the same flower/asset definitions used by the design system.
+
+## Shared cache policy
+
+Neon transactions own placements and counts. Render the newly confirmed placement from the write result without waiting for KV convergence. If public snapshot caching is added, invalidate affected views after commit and prevent stale reads from undoing the confirmed state. See `docs/architecture/cache-policy.md`.

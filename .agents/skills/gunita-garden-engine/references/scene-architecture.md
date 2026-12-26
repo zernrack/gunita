@@ -17,3 +17,7 @@ Use `gunita-art-direction` and discover `lavish` (using the `lavish-axi` CLI) fo
 ## Scene contract
 
 Use a small serializable public view model rather than database entities. Establish renderer initialization, resize, update and disposal boundaries. Treat existing implementation and PixiJS version documentation as authoritative; do not introduce APIs or runtime dependencies based on old examples. Use `gunita-art-direction` and the official `lavish` skill (CLI `lavish-axi`) for significant interaction changes.
+
+## Shared cache policy
+
+Only reviewed, sanitized public DTOs may enter a shared scene cache. Allowlist visual fields before serialization. Never include private text, sender identity, owner credentials or whole database entities. Treat cached counts and positions as potentially stale. See `docs/architecture/cache-policy.md`.

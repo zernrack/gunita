@@ -15,3 +15,7 @@ Validate flower type, message length, optional sender, and public garden status 
 ## Access matrix
 
 Keep one server authorization path for each private read and mutation. Public guests may view only safe garden metadata and, when implemented, submit text contributions to eligible gardens. Only a verified owner may manage that garden. The separate reveal policy additionally controls message content access before and after the stored instant. Cross-garden or revoked/expired access is denied. Public slugs and anonymous mode never confer privileges. Keep the full owner and public DTOs separate. Use safe error responses and test object-level authorization.
+
+## Shared cache policy
+
+Check authoritative server state on every private operation. Public IDs never authorize private reads. Keep ownership decisions out of KV and bypass framework and shared HTTP caching for all owner responses. See `docs/architecture/cache-policy.md`.

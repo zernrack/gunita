@@ -15,3 +15,7 @@ Record tests and evidence covering the implemented subset; do not require code f
 ## Cross-reference the authoritative policies
 
 Read `docs/standards/gunita-baseline.md` for shared product/security constraints and approved task-specific documents. For authorization and reveal logic, review the access-control and new-year-reveal skill references instead of reinventing policy. Verify public/private DTO fields in tests. Report any documented policy that is not yet implemented; never rewrite the expected policy merely to make an existing implementation pass.
+
+## Shared cache policy
+
+Check public cache eligibility field by field. Inspect framework cache entries as well as HTML, RSC and HTTP headers. Exclude private data and decisions. Exercise stale or missing KV data and verify Neon transactions, ownership checks and trusted-time reveal remain independent of it. See `docs/architecture/cache-policy.md`.

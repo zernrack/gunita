@@ -19,3 +19,7 @@ Review at a narrow mobile width (approximately 320px), typical 375–430px mobil
 ## Interaction specification
 
 For each approved flow, record actor, entry, primary action, success/failure states, data visibility, responsive treatment and the implementation status (prototype or functional) in `docs/product/user-journeys.md` or its linked design artifacts. Keep the hero and previews honest: prototypes never send a real message or create a garden. Reuse the same flower labels, tokens and controls across screens.
+
+## Shared cache policy
+
+Future public previews may lag behind Neon. Present counts as snapshots and show planting success only after a confirmed write. Keep simulated planting labeled. Owner reveal UI must wait for fresh server authorization, regardless of cached display state. See `docs/architecture/cache-policy.md`.

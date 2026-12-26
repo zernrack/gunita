@@ -12,3 +12,7 @@
 ## Test the implemented lifecycle
 
 Verify missing, wrong-garden, expired and revoked sessions, invalid/oversized inputs, CSRF controls, retry/duplicates, safe cookie settings, and no leaked credentials or sealed content in serialized responses or cache. Choose and document actual expiry and rotation settings when the relevant task implements them; do not assume a value merely because an example exists.
+
+## Shared cache policy
+
+Never put sessions, owner credentials or authorization results in shared caches. Check revocation against authoritative state on every private request so a stale KV replica cannot prolong access. See `docs/architecture/cache-policy.md`.

@@ -23,3 +23,7 @@ Use isolated data, both toolchains and a Workers preview when available and auth
 ## Gate release
 
 A test that merely changes a frontend timer does not verify authorization. Assert the actual server response before, exactly at and after T, with correct/incorrect and revoked/expired owner sessions and unauthenticated visitors. Inspect initial HTML/RSC/API and cache behavior. Test with trusted clock injection rather than waiting for midnight. Record load test scope separately from boundary correctness.
+
+## Shared cache policy
+
+When public caching exists, repeat the matrix at T − 1 ms, T and T + 1 ms with stale public state suggesting both early opening and continued locking. Check fresh server authorization independently, including revocation. Inspect caches for leakage before and after reveal. See `docs/architecture/cache-policy.md`.

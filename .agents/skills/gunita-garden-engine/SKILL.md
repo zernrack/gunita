@@ -28,6 +28,7 @@ Read only the references needed for the task, starting with the indicated primar
 
 ## Shared project documents
 
+- `docs/architecture/cache-policy.md` — shared caching boundaries and verification.
 - `docs/design/brand-guidelines.md`, `docs/design/design-system.md`, `docs/design/asset-catalog.md` — approved art and tokens.
 - `docs/architecture/system-architecture.md` — accepted renderer architecture.
 - `docs/architecture/data-model.md` — approved persistence and public DTO contracts when implemented.

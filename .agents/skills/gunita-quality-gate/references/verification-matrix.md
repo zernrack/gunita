@@ -27,3 +27,7 @@ For significant UI/UX changes, use `gunita-art-direction` and `lavish` (using `l
 ## Acceptance and reporting
 
 Run actual scripts in the order required by AGENTS.md and package.json. A script missing from the project is unverified, not a pass. A mock database, desktop renderer inspection, successful build or ordinary smoke test is not evidence of live Neon connectivity, device performance, authorization or midnight load safety. Record test scope, results and evidence; distinguish blocking failures from out-of-scope future features. Use `lavish` (CLI `lavish-axi`) for significant visual reviews when available.
+
+## Shared cache policy
+
+Verify kvDataAdapter() and VINEXT_KV_CACHE in Worker output. Exercise local simulation, separate preview and production IDs, and rejection of missing or equal IDs. Test hits, misses, stale reads, expiry and invalidation when applicable. Check public and private boundaries with isolated fixtures. Run both deployment dry runs from the cache policy. See `docs/architecture/cache-policy.md`.

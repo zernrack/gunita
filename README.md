@@ -15,7 +15,7 @@ bun run dev:vinext
 
 Open [localhost:3001](http://localhost:3001). The homepage and builds work without credentials. For the original Next.js toolchain, run `bun run dev` and open [localhost:3000](http://localhost:3000).
 
-The application uses Next.js App Router, strict TypeScript and Tailwind CSS. vinext and Vite target Cloudflare Workers. The existing Cloudflare configuration uses only static assets. Leave vinext prerendering, CDN and data cache adapters, and image optimization unset. Vite uses PostCSS for Tailwind. Next.js uses its Turbopack rule and may statically render the landing page independently.
+The application uses Next.js App Router, strict TypeScript and Tailwind CSS. vinext and Vite target Cloudflare Workers. Workers Static Assets serves artwork. The vinext data adapter uses the simulated VINEXT_KV_CACHE binding locally. Prerendering, CDN adapters and image optimization remain unset. See the [cache policy and Dashboard setup](docs/architecture/cache-policy.md) before connecting GitHub or running any deployment. Remote builds require separate preview and production KV IDs. Vite uses PostCSS for Tailwind. Next.js uses its Turbopack rule and may statically render the landing page independently.
 
 ## Environment and Neon isolation
 
