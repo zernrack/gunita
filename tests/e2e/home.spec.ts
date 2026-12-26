@@ -9,11 +9,25 @@ async function fits(page: Page) {
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
   ).toBe(true);
-  for (const el of await page.locator("button:visible,a:visible").all()) {
-    const box = await el.boundingBox();
-    expect(box?.height).toBeGreaterThanOrEqual(44);
-    expect(box?.width).toBeGreaterThanOrEqual(44);
-  }
+  // A route transition can briefly expose controls before the new styles apply.
+  await expect
+    .poll(() =>
+      page.locator("button:visible,a:visible").evaluateAll((controls) =>
+        controls.flatMap((el) => {
+          const { width, height } = el.getBoundingClientRect();
+          return width < 44 || height < 44
+            ? [
+                {
+                  label: el.getAttribute("aria-label") ?? el.textContent,
+                  width,
+                  height,
+                },
+              ]
+            : [];
+        }),
+      ),
+    )
+    .toEqual([]);
 }
 for (const [width, height] of [
   [320, 568],
@@ -31,6 +45,18 @@ for (const [width, height] of [
     ).toBeVisible();
     await expect(page.getByRole("main")).toHaveCSS("display", "flex");
     await fits(page);
+    await expect(page.locator("h1")).toHaveCSS("font-family", /Pixelify Sans/);
+    await expect(page.locator("section").first()).toHaveCSS(
+      "background-image",
+      width < height ? /valley-tall.png/ : /valley.png/,
+    );
+    await expect(page.locator("canvas")).toHaveCount(0);
+    for (const cta of await page
+      .getByRole("link", { name: "Explore the garden" })
+      .all())
+      expect(
+        await cta.evaluate((el) => el.getBoundingClientRect().height),
+      ).toBeLessThan(80);
     await page
       .getByRole("link", { name: "Explore the garden" })
       .first()
@@ -129,6 +155,7 @@ test("keyboard can plant anonymously without motion or scene artwork", async ({
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.route("**/clearing.webp", (route) => route.abort());
+  await page.route("**/meadow.png", (route) => route.abort());
   await page.goto(preview);
   await expect(page.getByRole("main")).toHaveAttribute("aria-busy", "false");
   const start = button(page, "Plant a flower");

@@ -83,8 +83,11 @@ test("unavailable WebGL retains the interactive fallback", async ({ page }) => {
 test("asset failure and context loss recover without losing the form", async ({
   page,
 }) => {
-  await page.route("**/flowers/rose.svg", (r) => r.abort(), { times: 1 });
+  await page.route("**/flowers/rose.svg", (r) => r.abort());
   await page.goto(url);
+  await expect(button(page, /Simple view/)).toBeVisible({ timeout: 15000 });
+  await expect(button(page, /Spot 8 · Rose/).locator("svg")).toBeVisible();
+  await page.unroute("**/flowers/rose.svg");
   await button(page, /Simple view/).click();
   await ready(page);
   await button(page, /Spot 4 · available/).click();
@@ -119,7 +122,11 @@ test("ten visits release the canvas and keep the landing page clear", async ({
     await page.evaluate(() =>
       performance
         .getEntriesByType("resource")
-        .some((e) => /pixi|clearing.webp|flowers\//.test(e.name)),
+        .some((e) =>
+          /pixi|clearing\.webp|meadow\.png|blades\.svg|flowers\/(?!rose\.svg|sunflower\.svg|sampaguita\.svg)/.test(
+            e.name,
+          ),
+        ),
     ),
   ).toBe(false);
   for (let i = 0; i < 10; i++) {

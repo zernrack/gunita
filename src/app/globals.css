@@ -1,6 +1,6 @@
 @import "tailwindcss" source("../");
 @import "@fontsource-variable/plus-jakarta-sans";
-@import "@fontsource-variable/plus-jakarta-sans/wght-italic.css";
+@import "@fontsource-variable/pixelify-sans";
 
 :root {
   --background: #fff9ec;
@@ -18,15 +18,21 @@
   --success: #22603f;
   --warning: #884906;
   --destructive: #a42837;
-  --radius: 1rem;
-  --shadow: 0 8px 26px #1f372536, 0 2px 4px #2b311629;
+  --radius: 3px;
+  --shadow:
+    0 0 0 2px var(--foreground), 0 4px 0 2px var(--foreground),
+    inset 0 -4px #153c3221;
   --quick: 180ms;
   --bloom: 720ms;
   --ease-garden: cubic-bezier(0.22, 1, 0.36, 1);
 }
 @theme inline {
-  --font-sans: "Plus Jakarta Sans Variable", system-ui, sans-serif;
-  --font-display: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  --font-sans:
+    "Pixelify Sans Variable", "Plus Jakarta Sans Variable", system-ui,
+    sans-serif;
+  --font-display:
+    "Pixelify Sans Variable", "Plus Jakarta Sans Variable", system-ui,
+    sans-serif;
   --color-background: var(--background);
   --color-popover: var(--popover);
   --color-foreground: var(--foreground);
@@ -56,7 +62,7 @@
   h3 {
     @apply font-display text-balance;
     line-height: 1.08;
-    letter-spacing: -0.035em;
+    letter-spacing: -0.025em;
     font-weight: 700;
   }
   button:not(:disabled),
@@ -71,31 +77,32 @@
   box-shadow: 0 0 0 6px white;
 }
 [data-slot="dialog-overlay"] {
-  background: #09251e73;
+  background: #09251e88;
+  backdrop-filter: none;
 }
 [data-slot="dialog-content"] {
   max-width: 30rem;
-  padding: 1.6rem;
+  padding: 1.75rem 1.6rem 1.6rem;
+  gap: 1.25rem;
   max-height: 92dvh;
   overflow: auto;
   overscroll-behavior: contain;
-  border-radius: 1.65rem;
+  border-radius: var(--radius);
+  border: 3px solid var(--foreground);
   box-shadow: var(--shadow);
 }
 [data-slot="dialog-title"] {
   font-size: 1.8rem;
   padding-right: 2rem;
 }
-[data-slot="dialog-description"] {
-  font-size: 1rem;
-}
+
 @media (max-width: 639px) {
   [data-slot="dialog-content"] {
     top: auto;
     bottom: 0;
     translate: -50% 0;
-    border-radius: 1.5rem 1.5rem 0 0;
-    padding: 1.25rem 1rem calc(1.25rem + env(safe-area-inset-bottom));
+    border-radius: 0;
+    padding: 1.75rem 1rem calc(1.25rem + env(safe-area-inset-bottom));
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -105,5 +112,67 @@
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+}
+
+[data-slot="button"] {
+  border-radius: var(--radius);
+  font-size: 1.0625rem;
+}
+[data-slot="button"][data-size="lg"] {
+  font-size: 1.25rem;
+}
+[data-slot="button"]:not([data-variant="ghost"]) {
+  box-shadow: var(--shadow);
+}
+[data-slot="button"]:focus-visible,
+[data-slot="dialog-close"]:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 5px;
+  box-shadow: 0 0 0 8px white;
+}
+[data-slot="button"]:active {
+  transform: translateY(2px);
+}
+
+[data-slot="dialog-content"] [data-slot="button"][data-variant="outline"] {
+  box-shadow: 0 0 0 2px var(--foreground);
+  margin: 3px;
+}
+[data-slot="input"],
+[data-slot="textarea"] {
+  border-width: 2px;
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+[data-slot="dialog-description"],
+[data-slot="field-label"] {
+  font-size: 1.0625rem;
+}
+input[type="checkbox"] {
+  appearance: none;
+  border: 2px solid var(--foreground);
+  background: var(--popover);
+}
+input[type="checkbox"]:checked {
+  background: var(--primary);
+  box-shadow: inset 0 0 0 3px var(--popover);
+}
+@media (max-width: 389px) {
+  [data-slot="button"] {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 420px) {
+  [data-slot="button"][data-size="lg"] {
+    font-size: 1.0625rem;
+    padding-inline: 16px;
+    gap: 8px;
+  }
+}
+@media (forced-colors: active) {
+  input[type="checkbox"] {
+    appearance: auto;
   }
 }
