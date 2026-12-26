@@ -22,6 +22,7 @@ import {
 import {
   beds,
   clearing,
+  clearings,
   nearestBed,
   type PublicFlower,
   species,
@@ -31,6 +32,7 @@ import { blossom } from "./botany";
 import { orbit, type Controls } from "./orbit";
 
 export type SceneProps = {
+  area: number;
   el: HTMLElement;
   controls: RefObject<Controls | null>;
   flowers: PublicFlower[];
@@ -43,8 +45,14 @@ export type SceneProps = {
   ready: () => void;
 };
 
-function Country({ texture }: { texture: ReturnType<typeof turf> }) {
-  const parts = useMemo(() => landscape(), []);
+function Country({
+  texture,
+  area,
+}: {
+  texture: ReturnType<typeof turf>;
+  area: number;
+}) {
+  const parts = useMemo(() => landscape(area), [area]);
 
   const boxes = useRef<InstancedMesh>(null);
   useLayoutEffect(() => {
@@ -54,6 +62,7 @@ function Country({ texture }: { texture: ReturnType<typeof turf> }) {
       batch.setColorAt(i, color);
     });
     batch.instanceMatrix.needsUpdate = true;
+    batch.computeBoundingSphere();
     if (batch.instanceColor) batch.instanceColor.needsUpdate = true;
   }, [parts]);
   return (
@@ -271,7 +280,7 @@ function World(props: SceneProps & { texture: ReturnType<typeof turf> }) {
           }
         }
         if (id < 0 && ray.ray.intersectPlane(plane, point)) {
-          const index = nearestBed(point);
+          const index = nearestBed(point, live.current.area);
           if (
             live.current.planting ||
             live.current.flowers.some(
@@ -337,7 +346,7 @@ function World(props: SceneProps & { texture: ReturnType<typeof turf> }) {
       <fog attach="fog" args={["#ffe6ba", 28, 46]} />
       <hemisphereLight args={["#fff7ed", "#ffc1a1", 1.75]} />
       <directionalLight position={[-8, 14, 5]} color="#fff5d7" intensity={2} />
-      <Country texture={props.texture} />
+      <Country area={props.area} texture={props.texture} />
       <primitive object={garden.group} />
       <Shadows flowers={flowers} />
       {flowers
@@ -356,6 +365,7 @@ function World(props: SceneProps & { texture: ReturnType<typeof turf> }) {
         ))}
       {planting &&
         beds.map(({ x, z }, i) =>
+          !clearings[props.area].slots.includes(i) ||
           flowers.some((f) => f.id === String(i)) ? null : (
             <mesh key={i} rotation-x={-Math.PI / 2} position={[x, 0.035, z]}>
               <ringGeometry args={[0.42, 0.51, 12]} />

@@ -10,13 +10,17 @@ Drag horizontally to orbit or vertically to change elevation. Focus the clearing
 
 1. Choose Plant a flower, then a species. Open roots gain small ground rings. Tap the soil near one or choose List spots. A smaller model and bright ring identify the proposed location. Tap elsewhere to change it. Invalid soil gives guidance. Occupied locations show the sealed dialog. Cancel drops the selection.
 2. Write a note opens the existing accessible sheet. A note needs nonblank text up to 500 UTF-16 units. Anonymous is the default. Signing requires a name of up to 48 units. Invalid fields receive focus. Escape closes and discards the draft.
-3. Plant in preview clears the draft and inserts one local flower. The stem grows for 850ms, with a small overshoot. The count and live status update even with motion disabled. All 24 roots stay available for inspection when full. Reset restores six fictional entries.
+3. Plant in preview clears the draft and inserts one local flower. The stem grows for 850ms, with a small overshoot. The count and live status update even with motion disabled. A full area offers Next area to jump to the next available spot group. Only a full garden offers reset as the main action. Reset restores six fictional entries.
 
 ## Alternative views
 
 List spots exposes numbered locations, species and occupancy, including offscreen or overlapping flowers. It also allows choosing a root first. Keyboard users can complete the entire flow without gestures. The illustrated fallback pans instead of orbiting and retains the same picker, composition, inspection, reset and pause controls. Reduced motion skips growth and continuous movement.
 
-## Expanded planting area
+## Garden areas
+
+Tap the area name above the garden to see available counts and switch areas. Home meadow has 24 spots. Eight other areas have 22 each. All share one count and one reset. Moving keeps a selected species if the destination has room, clears the old ghost and recenters the camera. List spots and the illustrated fallback follow the active area. No stored messages or live presence are involved.
+
+## Home meadow expansion
 
 The [phone](review/expanded390.png) and [desktop](review/expanded1440.png) captures show the two new rows. Spots 13–18 face the house and spots 19–24 face the stream. The path and fence sit beyond them. The illustrated fallback maps the extended root range into the existing meadow so the new row stays above the action bar. All twelve new ring centers were exercised in Chrome at six viewport sizes.
 
