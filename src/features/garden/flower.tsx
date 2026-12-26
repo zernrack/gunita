@@ -1,4 +1,23 @@
-import type { Species } from "./model";
+import { useState } from "react";
+import Image from "next/image";
+import { spritePath, type Species } from "./model";
+
+export function PixelFlower({ flower }: { flower: Species }) {
+  const [failed, setFailed] = useState(false);
+  return failed ? (
+    <Flower flower={flower} />
+  ) : (
+    <Image
+      unoptimized
+      src={spritePath(flower)}
+      width={72}
+      height={96}
+      alt=""
+      style={{ imageRendering: "pixelated" }}
+      onError={() => setFailed(true)}
+    />
+  );
+}
 
 function Petals({
   count,

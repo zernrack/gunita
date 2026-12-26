@@ -1,18 +1,19 @@
 "use client";
 import Link from "next/link";
-import { useRef, useState, useLayoutEffect, useSyncExternalStore } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import {
   ArrowLeft,
   LocateFixed,
   Pause,
   Play,
   Plus,
+  Minus,
   List,
   RotateCcw,
   Sprout,
   LockKeyhole,
 } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -21,9 +22,11 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { Compose } from "./compose";
-import { Flower } from "./flower";
+import { Flower, PixelFlower } from "./flower";
 import {
   initial,
+  clearing,
+  sceneFlowers,
   meanings,
   plant,
   reveal,
@@ -31,8 +34,15 @@ import {
   spots,
   type Species,
 } from "./model";
+import { useGarden } from "./use-garden";
 import styles from "./garden.module.css";
 
+const motionQuery = "(prefers-reduced-motion: reduce)";
+function watchMotion(callback: () => void) {
+  const query = window.matchMedia(motionQuery);
+  query.addEventListener("change", callback);
+  return () => query.removeEventListener("change", callback);
+}
 const subscribe = () => () => {};
 function useReady() {
   return useSyncExternalStore(
@@ -44,41 +54,45 @@ function useReady() {
 type Panel = "choose" | "list" | "compose" | "sealed" | "reset";
 export function Garden() {
   const ready = useReady();
-  const camera = useRef<HTMLDivElement>(null);
-  const drag = useRef<{ start: number; left: number; moved: boolean } | null>(
-    null,
-  );
   const action = useRef<HTMLButtonElement>(null);
   const [flowers, setFlowers] = useState(initial);
   const [selection, setSelection] = useState<Species>();
   const [position, setPosition] = useState<number>();
   const [panel, setPanel] = useState<Panel>();
-  const [viewed, setViewed] = useState<Species>();
+  const [inspected, setInspected] = useState<number>();
+  const viewed = inspected === undefined ? undefined : flowers[inspected];
   const [paused, setPaused] = useState(false);
   const [notice, setNotice] = useState("");
   const [newSpot, setNewSpot] = useState<number>();
-  const reduced = useReducedMotion();
+  const reduced = useSyncExternalStore(
+    watchMotion,
+    () => window.matchMedia(motionQuery).matches,
+    () => false,
+  );
   const count = Object.keys(flowers).length;
   const full = count === spots.length;
-  const quiet = paused || reduced;
-
-  function center(fraction = 0.5) {
-    const el = camera.current;
-    if (el) el.scrollLeft = el.scrollWidth * fraction - el.clientWidth / 2;
+  const quiet = paused || !!reduced;
+  const { host, viewport, layer, controls, mode, retry } = useGarden({
+    flowers: sceneFlowers(flowers, position, selection),
+    quiet,
+    highlight: inspected?.toString(),
+    latest: newSpot?.toString(),
+  });
+  function center(i?: number) {
+    controls.current?.center(i);
   }
-  useLayoutEffect(() => {
-    center();
-  }, []);
   function inspect(index: number) {
     const existing = flowers[index];
     setNotice("");
     if (existing) {
-      setViewed(existing);
+      setInspected(index);
+      center(index);
       setPanel("sealed");
       return;
     }
+    setInspected(undefined);
     setPosition(index);
-    center(spots[index][0] / 100);
+    center(index);
     setPanel(selection ? undefined : "choose");
   }
   function cancel() {
@@ -98,7 +112,7 @@ export function Garden() {
     setFlowers(next);
     setNewSpot(position);
     setNotice(`${selection} planted in preview. Note discarded.`);
-    center(spots[position][0] / 100);
+    center(position);
   }
   function spotLabel(index: number) {
     return `Spot ${index + 1} · ${flowers[index] ? flowers[index] + " · sealed" : "available"}`;
@@ -114,7 +128,8 @@ export function Garden() {
   return (
     <main
       className={styles.garden}
-      data-paused={paused}
+      data-paused={quiet}
+      data-renderer={mode}
       aria-busy={!ready}
       inert={!ready}
     >
@@ -146,40 +161,30 @@ export function Garden() {
         </div>
         <p>Opens January 1, 2027 · Midnight in Manila</p>
       </div>
+      <div ref={host} className={styles.canvas} aria-hidden />
       <div
-        ref={camera}
+        ref={viewport}
         className={styles.camera}
         role="region"
         aria-label="Garden clearing"
         tabIndex={0}
-        onPointerDown={(e) => {
-          drag.current = null;
-          if (e.pointerType === "mouse" && e.button === 0)
-            drag.current = {
-              start: e.clientX,
-              left: e.currentTarget.scrollLeft,
-              moved: false,
-            };
-        }}
-        onPointerMove={(e) => {
-          const d = drag.current;
-          if (!d || !(e.buttons & 1)) return;
-          const delta = e.clientX - d.start;
-          if (Math.abs(delta) > 5 && !d.moved) {
-            d.moved = true;
-            e.currentTarget.setPointerCapture(e.pointerId);
+        onKeyDown={(e) => {
+          if (e.target !== e.currentTarget) return;
+          const moves: Record<string, [number, number]> = {
+            ArrowRight: [80, 0],
+            ArrowLeft: [-80, 0],
+            ArrowUp: [0, -80],
+            ArrowDown: [0, 80],
+          };
+          if (moves[e.key]) {
+            e.preventDefault();
+            e.currentTarget.scrollBy(...moves[e.key]);
           }
-          if (d.moved) e.currentTarget.scrollLeft = d.left - delta;
-        }}
-        onPointerCancel={() => (drag.current = null)}
-        onClickCapture={(e) => {
-          if (e.detail && drag.current?.moved) e.stopPropagation();
-          drag.current = null;
         }}
       >
-        <div className={styles.world}>
+        <div ref={layer} className={styles.world}>
           <div aria-hidden className={styles.light} />
-          {spots.map(([x, y], index) => {
+          {clearing.roots.map(({ x, y }, index) => {
             const flower =
               flowers[index] ?? (index === position ? selection : undefined);
             return (
@@ -187,12 +192,15 @@ export function Garden() {
                 key={index}
                 className={styles.spot}
                 style={{ left: x + "%", top: y + "%" }}
-                data-selected={position === index && !!selection}
+                data-selected={
+                  (position === index && !!selection) || inspected === index
+                }
+                data-flower={!!flower}
+                data-ghost={!!flower && !flowers[index]}
                 aria-label={spotLabel(index)}
                 onClick={() => inspect(index)}
                 onFocus={(e) => {
-                  if (e.currentTarget.matches(":focus-visible"))
-                    center(x / 100);
+                  if (e.currentTarget.matches(":focus-visible")) center(index);
                 }}
               >
                 {flower ? (
@@ -203,7 +211,7 @@ export function Garden() {
                     <motion.span
                       className={styles.bud}
                       initial={
-                        newSpot === index && !quiet
+                        newSpot === index && !quiet && mode !== "pixi"
                           ? { scale: 0.12, rotate: -14 }
                           : false
                       }
@@ -231,7 +239,34 @@ export function Garden() {
           </div>
         </div>
       </div>
+      <div className={styles.load} aria-live="polite">
+        {mode === "loading" ? (
+          "Lighting the garden…"
+        ) : mode === "fallback" ? (
+          <Button variant="secondary" onClick={retry}>
+            Simple view · Retry
+          </Button>
+        ) : null}
+      </div>
       <div className={styles.tools}>
+        <Button
+          size="icon"
+          variant="secondary"
+          title="Zoom in"
+          aria-label="Zoom in"
+          onClick={() => controls.current?.zoom(1.25)}
+        >
+          <Plus aria-hidden />
+        </Button>
+        <Button
+          size="icon"
+          variant="secondary"
+          title="Zoom out"
+          aria-label="Zoom out"
+          onClick={() => controls.current?.zoom(0.8)}
+        >
+          <Minus aria-hidden />
+        </Button>
         <Button
           size="icon"
           variant="secondary"
@@ -324,7 +359,7 @@ export function Garden() {
                       setNotice("");
                     }}
                   >
-                    <Flower flower={name} />
+                    <PixelFlower flower={name} />
                     <b>{name}</b>
                     <span>{meanings[name]}</span>
                   </button>
@@ -357,7 +392,7 @@ export function Garden() {
                 Only the garden owner can open notes on {reveal}.
               </DialogDescription>
               <div className="flex flex-col items-center gap-3">
-                <Flower flower={viewed} />
+                <PixelFlower flower={viewed} />
                 <span className="flex items-center gap-2 font-semibold">
                   <LockKeyhole aria-hidden size={18} />
                   Message sealed
@@ -381,6 +416,7 @@ export function Garden() {
                 onClick={() => {
                   cancel();
                   center();
+                  setInspected(undefined);
                   setFlowers(initial);
                   setNewSpot(undefined);
                   setNotice("Preview reset to six sample flowers.");

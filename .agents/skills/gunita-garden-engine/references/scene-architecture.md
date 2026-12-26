@@ -21,3 +21,7 @@ Use a small serializable public view model rather than database entities. Establ
 ## Shared cache policy
 
 Only reviewed, sanitized public DTOs may enter a shared scene cache. Allowlist visual fields before serialization. Never include private text, sender identity, owner credentials or whole database entities. Treat cached counts and positions as potentially stale. See `docs/architecture/cache-policy.md`.
+
+## Implemented preview
+
+Follow [the renderer contract](../../../../docs/architecture/garden-engine.md) for the shared world projection, HTML hit targets, texture ownership and disposal. Reuse the same camera and accessible planting path across WebGL and fallback. Keep stress fixtures separate from the authored preview allocator.
