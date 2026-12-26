@@ -18,3 +18,7 @@ Task 3.1 renamed Gunita to Dearbloom. The package is now `dearbloom`. The checko
 The owner renamed the existing Cloudflare Worker to `dearbloom`. The explicit name in cloudflare.config.ts matches that Worker independently of the package name. Keep `VINEXT_KV_CACHE`, the build variables `GUNITA_KV_PREVIEW_ID` and `GUNITA_KV_PRODUCTION_ID`, and their isolation tests unchanged. Keep the logical names `gunita-cache-dev` (local simulation), `gunita-cache-preview` and `gunita-cache-production` from the [cache policy](cache-policy.md). Reuse existing resources. The initial provisioning instructions are for first-time setup only.
 
 After merge, the owner can rename the repository to `dearbloom` in GitHub Settings → General. Verify the destination, copy its clone URL, run `git remote set-url origin <verified-url>` and `git fetch origin`. Check the Cloudflare GitHub app's access, the connected repository in the existing Worker's Settings → Builds and a trusted branch preview before relying on automatic builds.
+
+## Decorative sanctuary
+
+Garden owns the in-memory [visit and appearance](../design/living-garden.md). The porch DOM owns fictional public copy. The single canvas receives preset IDs, local effects and visual flowers. No identity, auth data or draft crosses this boundary. Future persistence must validate approved public presets independently of owner access and preserve atomic placement uniqueness by garden, plan version, area and root. The preview adds no Worker binding, storage, API or KV cache entry.

@@ -23,3 +23,8 @@ For the 3D garden, record the renderer's actual initialization/disposal behavior
 ## Mobile 3D review
 
 Bound pixel ratio, batch repeated geometry and profile overdraw and draw calls. Prefer vertex colors, nearest filtering and contact shadows to post-processing. Stop frames offscreen and under reduced motion. Test lost contexts, texture failure and remounts. Dispose manually owned resources and let Fiber release declarative ones. Measure empty, 10, 50, 100 and crowded fixtures. Separate desktop evidence from hardware phone results.
+
+
+## Living garden
+
+Batch accessories, chime and wings. Confirm changing a preset retains the canvas and static landscape. Check animation teardown, pause and real crowded-area performance.

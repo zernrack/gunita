@@ -27,3 +27,8 @@ Only reviewed, sanitized public DTOs may enter a shared scene cache. Allowlist v
 Follow [the renderer contract](../../../../docs/architecture/garden-engine.md) for the shared world projection, raycasting and DOM alternatives, texture ownership and disposal. Reuse the same spot IDs and accessible planting path across WebGL and fallback. Keep stress fixtures separate from the authored preview allocator.
 
 Use one lazy Fiber Canvas. Compose real terrain, instanced low-poly plants, a bounded three-quarter orbit and inexpensive directional lighting with grounded shadows. Keep Three.js object identities out of contracts and effect dependencies stable. Use Drei only for a concrete need.
+
+
+## Living garden
+
+Keep the landmark, decorative Keeper and transient public reactions separate from flower DTOs. See [environment interactions](environment-interactions.md).

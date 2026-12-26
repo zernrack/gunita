@@ -27,3 +27,8 @@ A test that merely changes a frontend timer does not verify authorization. Asser
 ## Shared cache policy
 
 When public caching exists, repeat the matrix at T − 1 ms, T and T + 1 ms with stale public state suggesting both early opening and continued locking. Check fresh server authorization independently, including revocation. Inspect caches for leakage before and after reveal. See `docs/architecture/cache-policy.md`.
+
+
+## Living garden
+
+At both sides of midnight, vary Keeper visibility, door animation and lantern state. Future server authorization must return the same decision regardless of these visuals.

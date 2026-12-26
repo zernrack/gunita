@@ -20,3 +20,8 @@ Neon transactions own placements and counts. Render the newly confirmed placemen
 ## Ground interaction
 
 Use the versioned XZ plan in [the garden contract](../../../../docs/architecture/garden-engine.md). Map validated roots to terrain height Y. Raycast against flower volumes before intersecting soil, reject paths and occupied beds, and break ties by authored order. Drag, pinch and cancellation never confirm a tap. Keep List spots equivalent to direct selection. Show rings only during planting.
+
+
+## Living garden
+
+Preserve plan v4 across nine areas with 200 locations. Keep paths behind the last row, test full-area navigation and never let scenery consume a planting tap.

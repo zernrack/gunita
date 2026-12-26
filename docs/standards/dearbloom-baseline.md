@@ -47,3 +47,7 @@ Create/update the following only when the relevant task establishes the decision
 | `docs/design/social-image-templates.md` | Accepted share image composition and safe fields | Task 9 |
 
 Current AGENTS.md owns project-level instructions and tool routing. Each SKILL.md owns task workflow; its references own specialized guidance. Shared documentation and existing code should agree; when they do not, surface the discrepancy and update the authoritative source only within scope. Use the installed `lavish` skill (CLI `lavish-axi`) for significant UI/UX when available and `gh-axi` for authorized GitHub operations. Local tool versions and actual verification evidence remain authoritative.
+
+## Living garden boundaries
+
+Preserve nine garden areas and 200 configured planting positions. The [bahay kubo and Garden Keeper](../design/living-garden.md) support the one planting action. The Keeper is an optional decorative avatar. No live presence, player control, farming, progression or private access through environmental state. Appearance and greeting are preview-only.

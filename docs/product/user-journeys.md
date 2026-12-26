@@ -27,3 +27,7 @@ The Lavish study `gunita.html` (session `62e4a15a10fbe201`, closed) covered 21 s
 The public [experience reference](https://play-the-last-tree.vercel.app/) was inspected at its entry screen in Chrome. The transferable idea was a clear action within an environment. No game assets or mechanics were imported.
 
 Open decisions include final artwork, crowd grouping, production placement density, real retry semantics and owner and invitation copy. No owner, sharing or reveal logic is implemented.
+
+## Implemented sanctuary preview
+
+From Home meadow, Visit bahay kubo opens a fictional public greeting. View Calendar, switch the lantern or stir the silent wind chime. Garden Keeper opens temporary preset controls including visibility. Return with Escape or Back to garden. Confirming a simulated flower can trigger a celebration in any area. See [Living garden](../design/living-garden.md). None of these gestures identifies an owner or grants access.
